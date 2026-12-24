@@ -4,7 +4,7 @@ slug: 00001-monorepo-skeleton-and-packages-core-modu
 title: "Monorepo skeleton and packages/core module, event, and adapter contracts"
 source: local
 type: feature
-status: draft
+status: ready-to-implement
 specDate: 2026-12-24
 ---
 
@@ -15,7 +15,7 @@ Why: Every module (`board` in v1; `memory` and `orchestrator` in Phase 2) needs 
 User-visible change: Developers get a buildable, testable `npm workspaces` TypeScript (ESM) repository with `packages/core` exporting `ModuleRegistry`, `EventBus`, and transport-agnostic adapter interfaces.
 Scope: Root workspace configuration (`npm workspaces`, TypeScript ESM, `node:test`), `packages/core` manifest/registry, typed in-process event bus, stub-tested `MemoryAdapter` and `RunnerAdapter` interfaces, and unit tests.
 Out of scope: Concrete Phase 2 memory engines, remote worker daemons, network event transport, and any custom coding agent runtime.
-Human-owned decisions: Confirm root `package.json` module type (keep root CJS vs ESM) and `dist/` build layout before implementation; `PROJECT.PRD.md` already locks zero custom coding agent and adapter-only delegation.
+Human-owned decisions: Root `package.json` stays `"type": "commonjs"` with `"type": "module"` per scoped workspace package (`@jpolvora-echosystem/*`); build uses `tsc -b` project references emitting `dist/` + `.d.ts`; `EventBus.publish()` is async via `Promise.allSettled`; root `devDependencies` includes `typescript`, `@types/node`, and `@opencode/cli`. `PROJECT.PRD.md` locks zero custom coding agent and adapter-only delegation.
 
 **PRD traceability (`PROJECT.PRD.md`):**
 - `## Goal` — modular monorepo, adapter-only philosophy, no custom coding agent runtime.
@@ -40,17 +40,17 @@ This slice turns the repository root into an `npm workspaces` monorepo configure
 
 ### Steps
 
-1. Configure root `package.json` (`workspaces`, `type: "module"` or per-package ESM, `engines.node >=22.20.0`, `build`/`test` scripts), `tsconfig.base.json`, and root `.gitignore` entries for `dist/`, `node_modules/`, and local DB artifacts.
-   Done when: `npm run build` and `npm test` execute cleanly across workspaces on Node.js `>=22.20`.
-2. Create `packages/core/package.json`, `packages/core/tsconfig.json`, and `packages/core/src/index.ts` exporting the public API.
-   Done when: `packages/core` compiles to ESM with `.d.ts` declarations and zero runtime dependencies.
+1. Configure root `package.json` (`workspaces: ["packages/*"]`, keep `"type": "commonjs"`, `engines.node >=22.20.0`, `devDependencies` with `typescript`, `@types/node`, and `@opencode/cli`, `build`/`test` scripts), `tsconfig.base.json` (project references), and root `.gitignore` entries for `dist/`, `node_modules/`, and local DB artifacts.
+   Done when: `npm run build` (`tsc -b`) and `npm test` execute cleanly across workspaces on Node.js `>=22.20`.
+2. Create `packages/core/package.json` (`name: "@jpolvora-echosystem/core"`, `"type": "module"`, zero runtime dependencies), `packages/core/tsconfig.json`, and `packages/core/src/index.ts` exporting the public API.
+   Done when: `packages/core` compiles to ESM under `dist/` with `.d.ts` declarations and zero runtime dependencies.
 3. Implement `packages/core/src/manifest.ts` defining `ModuleManifest`, `ModuleLifecycle`, and `ModuleRegistry` (register, duplicate check, dependency validation, lookup, ordered start/stop).
    Done when: duplicate IDs, missing dependencies, and dependency cycles fail deterministically with descriptive errors.
-4. Implement `packages/core/src/events.ts` defining `DomainEvent`, `EventEnvelope`, and `EventBus` (typed `publish`, `subscribe`, unsubscribe, deterministic delivery order, error isolation or propagation policy).
-   Done when: unit tests verify ordered delivery, unsubscribe, and envelope metadata (`id`, `type`, `source`, `timestamp`, `payload`).
+4. Implement `packages/core/src/events.ts` defining `DomainEvent`, `EventEnvelope`, and `EventBus` (typed async `publish` returning `Promise<PromiseSettledResult<void>[]>`, `subscribe`, unsubscribe, deterministic subscription-order invocation, `structuredClone` payload isolation per subscriber).
+   Done when: unit tests verify ordered delivery, async subscriber support, error isolation via `Promise.allSettled`, unsubscribe, payload isolation, and envelope metadata (`id`, `type`, `source`, `timestamp`, `payload`).
 5. Implement `packages/core/src/adapters.ts` defining minimal transport-agnostic interfaces: `AdapterDescriptor`, `MemoryAdapter` (query/record hints stub boundary), and `RunnerAdapter` (dispatch/status/cancel stub boundary).
    Done when: stub-adapter contract tests satisfy both interfaces without coupling to any concrete agent, CLI, or transport.
-6. Add `packages/core/test/*.test.ts` (or compiled `dist/test/*.test.js` executed by `node:test`) covering manifest registry, event bus, and stub adapter contracts.
+6. Add `packages/core/test/*.test.ts` compiled to `dist/test/*.test.js` and executed by `node --test dist/test/*.test.js` covering manifest registry, event bus, and stub adapter contracts.
    Done when: `npm test` exits `0` with all `packages/core` tests passing.
 
 Exact files and symbols:
@@ -73,7 +73,7 @@ Exact files and symbols:
 - AC2: The `packages/core` package shall have zero runtime npm dependencies and export its public types and factories from `packages/core/src/index.ts`.
 - AC3: When a valid `ModuleManifest` is registered in `ModuleRegistry`, the registry shall store it, preserve its declared dependencies, and resolve deterministic topological start and reverse stop orders.
 - AC4: If a module is registered with a duplicate `id`, a missing dependency, or a dependency cycle, then the `ModuleRegistry` shall reject the registration or start-order resolution with a descriptive error naming the offending module id.
-- AC5: When an event is published on `EventBus`, the bus shall deliver an `EventEnvelope` containing `id`, `type`, `source`, ISO-8601 `timestamp`, and `payload` to all active subscribers for that event type in subscription order.
+- AC5: When an event is published on `EventBus`, the bus shall invoke all active subscribers for that event type in subscription order with an `EventEnvelope` containing `id`, `type`, `source`, ISO-8601 `timestamp`, and a `structuredClone`-isolated `payload`, and return the `Promise.allSettled` outcomes without a failing subscriber aborting subsequent subscribers.
 - AC6: When a subscriber invokes its returned unsubscribe function, the `EventBus` shall stop delivering subsequent events to that subscriber without affecting other subscribers.
 - AC7: The `packages/core` adapter interfaces (`AdapterDescriptor`, `MemoryAdapter`, `RunnerAdapter`) shall define transport- and agent-agnostic contracts verified by in-memory stub-adapter tests without referencing any concrete LLM vendor, CLI binary, or coding agent runtime.
 - AC8: When `npm run build && npm test` is executed from the repository root, the build and native `node:test` suites for `packages/core` shall pass with exit code `0`.
@@ -81,7 +81,7 @@ Exact files and symbols:
 ## Invariants & Edge Cases
 
 - **Producers:** `packages/core` event publishers produce immutable `EventEnvelope` records with unique `id` and ISO-8601 UTC `timestamp`.
-- **Consumers:** Subscribers receive envelopes in registration order; mutating a payload object inside a subscriber must not corrupt subsequent subscribers (or contract documents read-only payload).
+- **Consumers:** Subscribers receive envelopes in registration order with `structuredClone`-isolated payloads; mutating a payload object inside one subscriber does not affect subsequent subscribers. Async and throwing subscribers are isolated by `Promise.allSettled`.
 - **Ordering keys:** Module start order is deterministic topological order with lexicographical tie-breaking on `manifest.id`; stop order is the exact reverse.
 - **Legacy data:** `n/a because` this is the initial greenfield monorepo foundation with no persisted legacy state.
 - **Multi-attempt sequences:** Calling `register()` twice with the same `id` always throws without overwriting the existing entry; calling `unsubscribe()` multiple times is an idempotent no-op.
@@ -107,8 +107,10 @@ Exact files and symbols:
 
 | Assumption | Chosen default | Rationale | Confirmed |
 |------------|----------------|-----------|-----------|
-| Root `package.json` module type | Leave root CJS or scope `"type": "module"` per workspace package | Avoids breaking any root Node `.cjs`/`.js` tooling while every workspace package uses ESM | No |
-| TypeScript compilation output | Emit `dist/` with `.d.ts` per package via `tsc -b` or workspace `build` script | Zero extra bundler dependency; works directly with `node:test` | No |
+| Root `package.json` module type & package scope | Keep root `"type": "commonjs"`, set `"type": "module"` per workspace package, scope as `@jpolvora-echosystem/*` | Avoids breaking root `.cjs`/`.js` tooling while every workspace package uses ESM with collision-safe scoped names | Yes |
+| TypeScript compilation output | `tsc -b` with `tsconfig.base.json` project references emitting `dist/` + `.d.ts` (including compiled `dist/test/*.test.js`) | Zero extra bundler dependency; works directly with `node --test` and matches sibling repos | Yes |
+| `EventBus` delivery & error policy | Async `publish()` via `Promise.allSettled` with `structuredClone` payload per subscriber | Supports async listeners natively and isolates failing or mutating subscribers | Yes |
+| Root `devDependencies` | Include `typescript`, `@types/node`, and `@opencode/cli` in `00001` | Keeps `npm run review:dry` working out of the box after `npm install` | Yes |
 | Zero runtime dependencies in `packages/core` | Standard library and TypeScript devDependency only | Matches simplicity and harness-agnostic guarantees | Yes |
 
 ## Definition of Ready (DoR)
