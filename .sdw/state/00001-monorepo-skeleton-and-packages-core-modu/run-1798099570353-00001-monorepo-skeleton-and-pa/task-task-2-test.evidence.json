@@ -1,0 +1,42 @@
+{
+  "taskId": "task-2-test",
+  "status": "success",
+  "acIds": [
+    "AC4",
+    "AC5",
+    "AC6"
+  ],
+  "filesChanged": [
+    "packages/core/test/manifest.test.ts",
+    "packages/core/test/events.test.ts"
+  ],
+  "exactFileWaivers": [
+    {
+      "path": "packages/core/test/adapters.test.ts",
+      "reason": "Assigned criteria are AC4-AC6 only; adapters.test.ts asserts AC7 owned by other tasks per Remaining Acceptance Criteria, so it was intentionally left for those tasks."
+    }
+  ],
+  "writeSetDeclarations": [],
+  "noChange": false,
+  "tests": [
+    {
+      "name": "tsc build of packages/core (packages/core/test/manifest.test.ts and packages/core/test/events.test.ts compile)",
+      "status": "passed",
+      "command": "./node_modules/.bin/tsc -b packages/core --force",
+      "result": "exit 0; BUILD_OK"
+    },
+    {
+      "name": "packages/core/test/events.test.ts AC5-AC6 focused run",
+      "status": "passed",
+      "command": "node --test packages/core/dist/test/events.test.js",
+      "result": "exit 0; 13 tests pass, 0 fail (AC5 envelope/ordering/allSettled/clone-isolation, AC6 unsubscribe semantics)"
+    },
+    {
+      "name": "packages/core/test/manifest.test.ts AC4 focused run",
+      "status": "passed",
+      "command": "node --test packages/core/dist/test/manifest.test.js",
+      "result": "exit 0; 17 tests pass, 0 fail (AC1-AC4 including new AC4 duplicate/missing/cycle rejection)"
+    }
+  ],
+  "summary": "Extended packages/core/test/manifest.test.ts with AC4 negative tests (repeat duplicate attempts never overwriting the exact stored manifest, missing and transitive missing dependencies naming the missing id and resolving once registered, missing dependsOn from sibling spec 00002, two/three-module and self cycles naming all members) and created packages/core/test/events.test.ts pinning AC5 (envelope id/type/source/ISO-8601 timestamp, distinct ids, subscription-order invocation with async subscriber, exact Promise.allSettled outcomes with sync/async failure isolation, structuredClone payload isolation, type filtering, empty publish) and AC6 (unsubscribe stops only that subscriber, middle-unsubscribe order, idempotent repeat unsubscribe, unsubscribe-before-publish, per-type independence, re-subscribe). No production code modified; adapters.test.ts waived to the AC7 owner."
+}
