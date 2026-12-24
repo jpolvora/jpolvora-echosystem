@@ -214,3 +214,132 @@ describe("AC3: ModuleRegistry stores manifests and resolves orders", () => {
     assert.deepEqual(lookup(registry, "board").dependencies, ["core"]);
   });
 });
+
+// AC4 allows rejection at registration OR at start-order resolution, so
+// these helpers accept either point while pinning the exact offending id
+// named in the error and the exact stored state afterwards.
+function registerOrResolveThrows(registry: any): string {
+  try {
+    startOrder(registry);
+  } catch (error: any) {
+    return String(error?.message ?? error);
+  }
+  assert.fail("expected registration or start-order resolution to throw");
+}
+
+async function buildWith(
+  entries: any[],
+): Promise<{ registry: any; registerError?: string; resolutionError?: string }> {
+  const registry = await newRegistry();
+  let registerError: string | undefined;
+  for (const entry of entries) {
+    try {
+      register(registry, entry);
+    } catch (error: any) {
+      registerError = String(error?.message ?? error);
+      break;
+    }
+  }
+  let resolutionError: string | undefined;
+  if (registerError === undefined) {
+    try {
+      startOrder(registry);
+    } catch (error: any) {
+      resolutionError = String(error?.message ?? error);
+    }
+  }
+  return { registry, registerError, resolutionError };
+}
+
+describe("AC4: duplicate, missing-dependency, and cycle rejection", () => {
+  test("duplicate id rejects every repeat attempt and never overwrites the exact stored manifest", async () => {
+    const registry = await newRegistry();
+    register(registry, { id: "board", dependencies: ["core"], version: "1.0.0" });
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      assert.throws(
+        () => register(registry, { id: "board", dependencies: ["assets"], version: "2.0.0" }),
+        (error: any) => {
+          assert.match(String(error?.message ?? error), /duplicate/i);
+          assert.match(String(error?.message ?? error), /board/);
+          return true;
+        },
+      );
+      const stored = lookup(registry, "board");
+      assert.deepEqual(
+        { id: stored.id, dependencies: stored.dependencies, version: stored.version },
+        { id: "board", dependencies: ["core"], version: "1.0.0" },
+      );
+    }
+  });
+
+  test("missing dependency is rejected naming the missing module id, repeatedly, then resolves once registered", async () => {
+    const { registry, registerError, resolutionError } = await buildWith([
+      manifest("board", ["core-contracts-missing"]),
+    ]);
+    const message = registerError ?? resolutionError;
+    assert.ok(message, "missing dependency must throw at registration or resolution");
+    assert.match(message as string, /missing/i);
+    assert.match(message as string, /core-contracts-missing/);
+    assert.match(message as string, /board/);
+    // Failure must be stable across repeated resolution, not corrupt state.
+    assert.equal(registerOrResolveThrows(registry), registerOrResolveThrows(registry));
+    // Registering the missing module turns the same graph into an exact order.
+    register(registry, manifest("core-contracts-missing", []));
+    assert.deepEqual(startOrder(registry), ["core-contracts-missing", "board"]);
+  });
+
+  test("missing transitive dependency names the unregistered leaf module", async () => {
+    const { registerError, resolutionError } = await buildWith([
+      manifest("cli", ["board"]),
+      manifest("board", ["core-leaf-missing"]),
+    ]);
+    const message = registerError ?? resolutionError;
+    assert.ok(message, "transitive missing dependency must throw");
+    assert.match(message as string, /missing/i);
+    assert.match(message as string, /core-leaf-missing/);
+  });
+
+  test("missing dependency declared via the sibling-spec dependsOn alias names the missing id", async () => {
+    // Derived from the named downstream consumer: spec 00002 (packages/board)
+    // declares its core dependency through the dependsOn alias.
+    const { registerError, resolutionError } = await buildWith([
+      { id: "board", dependsOn: ["core-contracts-missing"] },
+    ]);
+    const message = registerError ?? resolutionError;
+    assert.ok(message, "missing dependsOn dependency must throw");
+    assert.match(message as string, /missing/i);
+    assert.match(message as string, /core-contracts-missing/);
+  });
+
+  test("two-module dependency cycle is rejected naming both cycle members", async () => {
+    const { registerError, resolutionError } = await buildWith([
+      manifest("alpha-mod", ["beta-mod"]),
+      manifest("beta-mod", ["alpha-mod"]),
+    ]);
+    const message = registerError ?? resolutionError;
+    assert.ok(message, "dependency cycle must throw");
+    assert.match(message as string, /cycle|cyclic/i);
+    assert.match(message as string, /alpha-mod/);
+    assert.match(message as string, /beta-mod/);
+  });
+
+  test("three-module cycle and self-dependency are rejected naming every cycle member", async () => {
+    const three = await buildWith([
+      manifest("mod-a", ["mod-b"]),
+      manifest("mod-b", ["mod-c"]),
+      manifest("mod-c", ["mod-a"]),
+    ]);
+    const threeMessage = three.registerError ?? three.resolutionError;
+    assert.ok(threeMessage, "three-module cycle must throw");
+    assert.match(threeMessage as string, /cycle|cyclic/i);
+    for (const id of ["mod-a", "mod-b", "mod-c"]) {
+      assert.match(threeMessage as string, new RegExp(id));
+    }
+
+    const self = await buildWith([manifest("self-mod", ["self-mod"])]);
+    const selfMessage = self.registerError ?? self.resolutionError;
+    assert.ok(selfMessage, "self-dependency must throw");
+    assert.match(selfMessage as string, /cycle|cyclic/i);
+    assert.match(selfMessage as string, /self-mod/);
+  });
+});
