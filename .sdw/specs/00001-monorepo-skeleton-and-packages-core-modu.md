@@ -4,10 +4,9 @@ slug: 00001-monorepo-skeleton-and-packages-core-modu
 title: "Monorepo skeleton and packages/core module, event, and adapter contracts"
 source: local
 type: feature
-status: ready-to-implement
+status: implemented
 specDate: 2026-12-24
 ---
-
 # Monorepo skeleton and packages/core module, event, and adapter contracts
 
 Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.
