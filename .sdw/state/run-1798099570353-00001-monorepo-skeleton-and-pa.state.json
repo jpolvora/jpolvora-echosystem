@@ -8,7 +8,7 @@
   "currentStep": 8,
   "totalSteps": 8,
   "createdAt": "2026-12-24T08:06:10.356Z",
-  "updatedAt": "2026-12-24T08:32:27.991Z",
+  "updatedAt": "2026-12-24T08:35:49.057Z",
   "baseCommit": "d884a84ada9342ad824c7addbd90dff59384ae70",
   "refineMode": false,
   "mode": "full",
@@ -45,7 +45,7 @@
     "reason": "pull request not observed as MERGED",
     "integrationBranch": "develop",
     "workBranch": "develop",
-    "at": "2026-12-24T08:29:04.166Z"
+    "at": "2026-12-24T08:34:54.339Z"
   },
   "worktrees": [],
   "worktreeSkipReason": null,
@@ -1796,20 +1796,26 @@
       "step": 8,
       "name": "pr_preparation",
       "status": "in_progress",
-      "timestamp": "2026-12-24T08:29:04.171Z",
-      "completedAt": "2026-12-24T08:29:04.171Z",
+      "timestamp": "2026-12-24T08:34:54.343Z",
+      "completedAt": "2026-12-24T08:34:54.343Z",
       "artifact": null,
       "output": {
         "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain"
       },
       "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
-      "startedAt": "2026-12-24T08:32:27.530Z"
+      "startedAt": "2026-12-24T08:35:48.570Z"
     }
   },
   "errors": [
     {
       "step": 8,
       "timestamp": "2026-12-24T08:29:04.195Z",
+      "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
+      "stepFailure": true
+    },
+    {
+      "step": 8,
+      "timestamp": "2026-12-24T08:34:54.372Z",
       "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
       "stepFailure": true
     }
@@ -1916,7 +1922,7 @@
     "url": "https://github.com/jpolvora/jpolvora-echosystem/pull/1",
     "head": "feature/00001-monorepo-skeleton-and-packages-core-modu",
     "base": "develop",
-    "reused": false,
+    "reused": true,
     "dryRun": false
   },
   "shipStatus": "review_pending",
@@ -1936,6 +1942,6 @@
     "gate": "convergence",
     "step": 8,
     "detail": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
-    "at": "2026-12-24T08:29:04.199Z"
+    "at": "2026-12-24T08:34:54.378Z"
   }
 }
