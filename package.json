@@ -11,7 +11,7 @@
   },
   "scripts": {
     "build": "tsc -b packages/core",
-    "test": "tsc -b packages/core && node --test packages/core/dist/test/",
+    "test": "tsc -b packages/core && node --test packages/core/dist/test/*.test.js",
     "review": "node bin/review-dry-run.cjs",
     "review:dry": "node bin/review-dry-run.cjs"
   },
