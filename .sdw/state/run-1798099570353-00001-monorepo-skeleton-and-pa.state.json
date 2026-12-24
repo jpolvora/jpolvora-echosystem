@@ -4,11 +4,11 @@
   "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
   "specPath": "/home/jone/source/jpolvora-echosystem/.sdw/specs/00001-monorepo-skeleton-and-packages-core-modu.md",
   "projectRoot": "/home/jone/source/jpolvora-echosystem",
-  "status": "paused",
+  "status": "failed",
   "currentStep": 8,
   "totalSteps": 8,
   "createdAt": "2026-12-24T08:06:10.356Z",
-  "updatedAt": "2026-12-24T08:27:18.445Z",
+  "updatedAt": "2026-12-24T08:32:27.991Z",
   "baseCommit": "d884a84ada9342ad824c7addbd90dff59384ae70",
   "refineMode": false,
   "mode": "full",
@@ -40,7 +40,13 @@
     "syncWorkBranchAfterMerge": true,
     "pushSyncedWorkBranch": false
   },
-  "branchingSync": null,
+  "branchingSync": {
+    "status": "skipped",
+    "reason": "pull request not observed as MERGED",
+    "integrationBranch": "develop",
+    "workBranch": "develop",
+    "at": "2026-12-24T08:29:04.166Z"
+  },
   "worktrees": [],
   "worktreeSkipReason": null,
   "runtimeOverrides": null,
@@ -1787,15 +1793,27 @@
       "artifact": null
     },
     "8": {
+      "step": 8,
       "name": "pr_preparation",
       "status": "in_progress",
-      "startedAt": "2026-12-24T08:27:17.971Z",
-      "completedAt": null,
-      "output": null,
-      "artifact": null
+      "timestamp": "2026-12-24T08:29:04.171Z",
+      "completedAt": "2026-12-24T08:29:04.171Z",
+      "artifact": null,
+      "output": {
+        "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain"
+      },
+      "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
+      "startedAt": "2026-12-24T08:32:27.530Z"
     }
   },
-  "errors": [],
+  "errors": [
+    {
+      "step": 8,
+      "timestamp": "2026-12-24T08:29:04.195Z",
+      "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
+      "stepFailure": true
+    }
+  ],
   "enableParallelDAG": true,
   "parallelDag": {
     "enabled": true
@@ -1892,5 +1910,32 @@
     "uncovered": []
   },
   "orderedStepCoverage": [],
-  "codeReviewSkillsRoot": ".agents/skills"
+  "codeReviewSkillsRoot": ".agents/skills",
+  "pullRequest": {
+    "number": "1",
+    "url": "https://github.com/jpolvora/jpolvora-echosystem/pull/1",
+    "head": "feature/00001-monorepo-skeleton-and-packages-core-modu",
+    "base": "develop",
+    "reused": false,
+    "dryRun": false
+  },
+  "shipStatus": "review_pending",
+  "merge": {
+    "requested": true,
+    "attempted": false,
+    "ok": null,
+    "reason": "review did not converge",
+    "branchCleanup": {
+      "enabled": true,
+      "remoteDeleted": false,
+      "localDeleted": false,
+      "skippedReason": "pull request not observed as MERGED"
+    }
+  },
+  "blockedGate": {
+    "gate": "convergence",
+    "step": 8,
+    "detail": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
+    "at": "2026-12-24T08:29:04.199Z"
+  }
 }
