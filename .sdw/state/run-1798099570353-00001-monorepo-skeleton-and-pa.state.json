@@ -4,11 +4,11 @@
   "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
   "specPath": "/home/jone/source/jpolvora-echosystem/.sdw/specs/00001-monorepo-skeleton-and-packages-core-modu.md",
   "projectRoot": "/home/jone/source/jpolvora-echosystem",
-  "status": "failed",
+  "status": "completed",
   "currentStep": 8,
   "totalSteps": 8,
   "createdAt": "2026-12-24T08:06:10.356Z",
-  "updatedAt": "2026-12-24T08:35:49.057Z",
+  "updatedAt": "2026-12-24T08:39:31.538Z",
   "baseCommit": "d884a84ada9342ad824c7addbd90dff59384ae70",
   "refineMode": false,
   "mode": "full",
@@ -41,11 +41,11 @@
     "pushSyncedWorkBranch": false
   },
   "branchingSync": {
-    "status": "skipped",
-    "reason": "pull request not observed as MERGED",
+    "status": "blocked",
+    "reason": "working tree is dirty",
     "integrationBranch": "develop",
     "workBranch": "develop",
-    "at": "2026-12-24T08:34:54.339Z"
+    "at": "2026-12-24T08:39:31.356Z"
   },
   "worktrees": [],
   "worktreeSkipReason": null,
@@ -1795,31 +1795,76 @@
     "8": {
       "step": 8,
       "name": "pr_preparation",
-      "status": "in_progress",
-      "timestamp": "2026-12-24T08:34:54.343Z",
-      "completedAt": "2026-12-24T08:34:54.343Z",
+      "status": "completed",
+      "timestamp": "2026-12-24T08:39:31.381Z",
+      "completedAt": "2026-12-24T08:39:31.396Z",
       "artifact": null,
       "output": {
-        "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain"
-      },
-      "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
-      "startedAt": "2026-12-24T08:35:48.570Z"
+        "title": "feat(00001-monorepo-skeleton-and-packages-core-modu): implement 00001-monorepo-skeleton-and-packages-core-modu",
+        "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
+        "head": "feature/00001-monorepo-skeleton-and-packages-core-modu",
+        "base": "master",
+        "baseCommit": "d884a84ada9342ad824c7addbd90dff59384ae70",
+        "deliveryCommit": "8bc8a5ae6474a109df454927d9a58a1ad4c7f869",
+        "score": 10,
+        "mode": "full",
+        "completedAt": "2026-12-24T08:35:48.573Z",
+        "pollEnabled": true,
+        "scmProvider": "github",
+        "pullRequest": {
+          "number": "1",
+          "url": "https://github.com/jpolvora/jpolvora-echosystem/pull/1",
+          "head": "feature/00001-monorepo-skeleton-and-packages-core-modu",
+          "base": "develop",
+          "reused": true,
+          "dryRun": false
+        },
+        "shipStatus": "awaiting_merge",
+        "pushedBranch": "feature/00001-monorepo-skeleton-and-packages-core-modu",
+        "branchingSync": {
+          "status": "blocked",
+          "reason": "working tree is dirty",
+          "integrationBranch": "develop",
+          "workBranch": "develop",
+          "at": "2026-12-24T08:39:31.356Z"
+        },
+        "merge": {
+          "requested": true,
+          "attempted": true,
+          "ok": false,
+          "reason": null,
+          "settled": true,
+          "status": "awaiting_merge",
+          "error": "GitHub mergePullRequest failed: failed to run git: error: Your local changes to the following files would be overwritten by checkout:\n\t.sdw/state/ship-pr-run-1798099570353-00001-monorepo-skeleton-and-pa.log\nPlease commit your changes or stash them before you switch branches.\nAborting",
+          "durationMs": 4103,
+          "branchCleanup": {
+            "enabled": true,
+            "remoteDeleted": false,
+            "localDeleted": false,
+            "skippedReason": "branch sync did not succeed (status: blocked)"
+          }
+        },
+        "reviewConvergence": {
+          "enabled": true,
+          "converged": true,
+          "rounds": 2,
+          "resolvedThreads": 0,
+          "activeThreads": 0,
+          "pendingThreads": [],
+          "failingChecks": [],
+          "checksStart": {
+            "detected": true,
+            "waitedMs": 6365,
+            "polls": 2
+          },
+          "issuesFixed": [],
+          "preemptions": 0,
+          "supersededChecks": []
+        }
+      }
     }
   },
-  "errors": [
-    {
-      "step": 8,
-      "timestamp": "2026-12-24T08:29:04.195Z",
-      "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
-      "stepFailure": true
-    },
-    {
-      "step": 8,
-      "timestamp": "2026-12-24T08:34:54.372Z",
-      "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
-      "stepFailure": true
-    }
-  ],
+  "errors": [],
   "enableParallelDAG": true,
   "parallelDag": {
     "enabled": true
@@ -1925,23 +1970,46 @@
     "reused": true,
     "dryRun": false
   },
-  "shipStatus": "review_pending",
+  "shipStatus": "awaiting_merge",
   "merge": {
     "requested": true,
-    "attempted": false,
-    "ok": null,
-    "reason": "review did not converge",
+    "attempted": true,
+    "ok": false,
+    "reason": null,
+    "settled": true,
+    "status": "awaiting_merge",
+    "error": "GitHub mergePullRequest failed: failed to run git: error: Your local changes to the following files would be overwritten by checkout:\n\t.sdw/state/ship-pr-run-1798099570353-00001-monorepo-skeleton-and-pa.log\nPlease commit your changes or stash them before you switch branches.\nAborting",
+    "durationMs": 4103,
     "branchCleanup": {
       "enabled": true,
       "remoteDeleted": false,
       "localDeleted": false,
-      "skippedReason": "pull request not observed as MERGED"
+      "skippedReason": "branch sync did not succeed (status: blocked)"
     }
   },
-  "blockedGate": {
-    "gate": "convergence",
-    "step": 8,
-    "detail": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
-    "at": "2026-12-24T08:34:54.378Z"
+  "reviewConvergence": {
+    "enabled": true,
+    "converged": true,
+    "rounds": 2,
+    "resolvedThreads": 0,
+    "activeThreads": 0,
+    "pendingThreads": [],
+    "failingChecks": [],
+    "checksStart": {
+      "detected": true,
+      "waitedMs": 6365,
+      "polls": 2
+    },
+    "issuesFixed": [],
+    "preemptions": 0,
+    "supersededChecks": []
+  },
+  "retroCommand": "node \"/home/jone/source/jpolvora-echosystem/.agents/skills/sdw-retro/scripts/retro.cjs\" run --run-id run-1798099570353-00001-monorepo-skeleton-and-pa --root \"/home/jone/source/jpolvora-echosystem\"",
+  "retro": {
+    "status": "passed",
+    "reportMd": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.md",
+    "reportJson": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+    "error": null,
+    "ranAt": "2026-12-24T08:39:31.409Z"
   }
 }
