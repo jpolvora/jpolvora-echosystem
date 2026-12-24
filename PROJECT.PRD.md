@@ -9,6 +9,7 @@ Build `jpolvora-echosystem` as a modular monorepo composing a complete developme
 1. **Project management module (v1):** A simple issue/ticket/spec/card board that integrates flexibly with the other modules and links to `.sdw/specs/*.md`.
 2. **Memory management module (Phase 2):** Agent and human memory integrated with project management and the `sdw-memory` adapter (vendoring, simplifying, or evolving `github.com/jpolvora/spec-memo`).
 3. **Distributed orchestration module (Phase 2):** Orchestrating `sdw-run` spec implementation runs through a central server and paired LAN/remote worker instances that receive/dispatch jobs, execute runs, deliver work, and notify the server (incorporating `github.com/jpolvora/orchestrator`).
+4. **Gateway & personal user-agent module (Future / Roadmap):** Connects external messaging channels (WhatsApp, Telegram, Slack, etc.) through channel adapters to the ecosystem modules. A lightweight personal user-facing agent with configured module context interprets natural-language requests (e.g., "start running spec-x0123"), routes them via gateway/module adapters (start orchestrator runs, query status, create issues/specs), and pushes completion/status notifications back to the user.
 
 All modules follow `sdw-skills` rules, routes, skills, and specification standards.
 
@@ -39,6 +40,15 @@ All modules follow `sdw-skills` rules, routes, skills, and specification standar
 - Memory management module (vendoring/simplifying/evolving `github.com/jpolvora/spec-memo` + `sdw-memory` adapter integration).
 - Distributed orchestration module (incorporating `github.com/jpolvora/orchestrator` central server + paired LAN/remote workers executing `sdw-run` runs). Planned hybrid protocol: REST/WS for orchestrator ↔ worker fleet coordination (pairing, poll/claim, heartbeat, job lifecycle, git delivery) and ACP (`stdio` JSON-RPC) for worker ↔ local agent CLI delegation, with a plain CLI subprocess fallback adapter for non-ACP CLIs.
 
+### Deferred to Future / Roadmap
+
+- Gateway & personal user-agent module:
+  - Adapter-based integrations for external messengers (WhatsApp, Telegram, Slack, and similar channels).
+  - Lightweight conversational router/user agent with read/action access to configured module contexts (board, memory, orchestrator).
+  - Natural-language intent routing to target modules via specialized adapters (e.g., start an `orchestrator` run such as `start running spec-x0123`, query run/board status, create issues/specs).
+  - Outbound notifications for run progress, completion, failures, and approvals back to the originating messenger channel.
+  - Strictly preserves the core philosophy: routes and delegates to modules/existing agents via adapters rather than introducing a heavy custom coding agent runtime.
+
 ### Out of scope
 
 - Building a custom/proprietary coding agent or heavy LLM harness runtime (delegation to existing agents via adapters only).
@@ -55,6 +65,7 @@ All modules follow `sdw-skills` rules, routes, skills, and specification standar
 - `board-interfaces`: CLI, minimal REST API, and lightweight HTML board UI over the `project-board` module.
 - `memory` *(Phase 2)*: Agent/human working memory (`spec-memo` evolution) and `sdw-memory` adapter integration.
 - `orchestrator` *(Phase 2)*: Central server + paired LAN/remote workers dispatching and reporting `sdw-run` executions (`orchestrator` evolution).
+- `gateway` *(Future / Roadmap)*: Messenger channel adapters (WhatsApp, Telegram, Slack, etc.), personal user-agent intent router across configured modules, action dispatch (start runs, query status, create issues/specs), and completion notifications.
 
 ## Stack
 
@@ -79,7 +90,7 @@ All modules follow `sdw-skills` rules, routes, skills, and specification standar
 - **No custom agent:** Never build an in-house coding agent runtime; delegate runs exclusively to existing external agents/CLIs through adapters (ACP where supported, subprocess fallback otherwise).
 - **Data ownership & git hygiene:** Per-workspace SQLite DB lives outside the git repository by default (never committed as repo state).
 - **Spec immutability from board:** `.sdw/specs/*.md` files remain the canonical git-tracked source of truth for specifications. The board links to specs bidirectionally by reference/slug/path and never overwrites specification prose.
-- **Integration boundary:** `packages/board` must not hard-depend on Phase 2 memory or orchestrator implementations; cross-module integration goes through `packages/core` manifests, events, and service interfaces.
+- **Integration boundary:** `packages/board` must not hard-depend on Phase 2 memory, orchestrator, or future gateway implementations; cross-module integration goes through `packages/core` manifests, events, and service interfaces.
 - **Environment alignment:** Stack aligns with existing sibling repositories (`spec-memo` on Node `>=22` + TS ESM + `better-sqlite3`; `orchestrator` on TS ESM + `better-sqlite3` + `ws`).
 - **Scope discipline:** No Phase 2 vendoring of `spec-memo` or `orchestrator` during v1 implementation unless explicitly added in a future approved spec.
 
