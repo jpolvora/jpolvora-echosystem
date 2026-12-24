@@ -16,6 +16,7 @@
     "review:dry": "node bin/review-dry-run.cjs"
   },
   "devDependencies": {
+    "@opencode/cli": "latest",
     "@types/node": "^22.0.0",
     "typescript": "^5.9.3"
   },
