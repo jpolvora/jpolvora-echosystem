@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "review": "node bin/review-dry-run.cjs",
+    "review:dry": "node bin/review-dry-run.cjs"
   },
   "keywords": [],
   "author": "",

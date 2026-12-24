@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, master, develop]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main, master, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22, 24, 26]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Verify SDW workspace and skills health
+        run: |
+          node .agents/skills/sdw-config/scripts/sdw_config.cjs check
+          node .agents/skills/sdw-doctor/scripts/sdw_doctor.cjs check
+          node .agents/skills/sdw-project/scripts/sdw_project.cjs check
+
+      - name: Validate changed specifications in authoring mode
+        env:
+          VALIDATE_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -e
+          BASE="$VALIDATE_BASE_SHA"
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git rev-parse --verify -q "$BASE^{commit}" >/dev/null 2>&1; then
+            BASE="HEAD^1"
+          fi
+          if ! git rev-parse --verify -q "$BASE^{commit}" >/dev/null 2>&1; then
+            echo "No base commit available for diff; skipping changed-spec check."
+            exit 0
+          fi
+          count=0
+          for spec in $(git diff --name-only "$BASE...HEAD" -- '.sdw/specs/*.md'); do
+            case "$spec" in
+              .sdw/specs/*/*) continue ;;
+              .sdw/specs/index.specs.md|.sdw/specs/constitution.md) continue ;;
+            esac
+            if [ -f "$spec" ]; then
+              spec_status="$(sed -n 's/^status:[[:space:]]*//p' "$spec" | head -1 | tr -d '\r"' | xargs)"
+              case "$spec_status" in
+                implemented|abandoned|completed|archived)
+                  echo "Skipping delivered $spec (status: $spec_status)."
+                  continue ;;
+              esac
+              echo "Validating $spec..."
+              node .agents/skills/sdw-spec/scripts/validate_spec.cjs --mode=authoring --repo-root . "$spec"
+              count=$((count + 1))
+            fi
+          done
+          echo "Validated $count changed specification(s) successfully."
+
+      - name: Install dependencies (when lockfile or workspaces exist)
+        run: |
+          if [ -f package-lock.json ] || node -e "const p=require('./package.json'); process.exit(Array.isArray(p.workspaces) && p.workspaces.length ? 0 : 1)"; then
+            npm ci || npm install
+          else
+            echo "No workspaces or lockfile yet (pre-spec 00001); skipping install."
+          fi
+
+      - name: Build (when build script exists)
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.build ? 0 : 1)"; then
+            npm run build
+          else
+            echo "No build script yet (pre-spec 00001); skipping build."
+          fi
+
+      - name: Run unit test suite (when configured)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if node -e "const p=require('./package.json'); const t=(p.scripts&&p.scripts.test)||''; process.exit(t && !t.includes('no test specified') ? 0 : 1)"; then
+            npm test
+          else
+            echo "No test suite configured yet (pre-spec 00001); skipping npm test."
+          fi

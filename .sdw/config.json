@@ -20,12 +20,12 @@
     "model": null,
     "effort": null
   },
-  "scmCodeReviewEnabled": false,
-  "pushDelivery": false,
-  "autoCleanUpFeatureBranchesAfterMergedPR": false,
+  "scmCodeReviewEnabled": true,
+  "pushDelivery": true,
+  "autoCleanUpFeatureBranchesAfterMergedPR": true,
   "automation": {
-    "autoShip": false,
-    "autoMerge": false
+    "autoShip": true,
+    "autoMerge": true
   },
   "changelogEnabled": true,
   "changelogFile": "{projectRoot}/CHANGELOG.md",
@@ -48,17 +48,17 @@
   "turboBatch": "auto",
   "turboGuardrailMaxAcs": 20,
   "turboGuardrailMaxTargetFiles": 12,
-  "useFeatureBranches": false,
+  "useFeatureBranches": true,
   "branching": {
-    "strategy": "trunk",
+    "strategy": "gitflow",
     "featurePrefix": "feature/",
-    "workBranch": null,
-    "integrationBranch": null,
-    "updateWorkBranch": false,
-    "syncWorkBranchAfterMerge": false,
+    "workBranch": "develop",
+    "integrationBranch": "develop",
+    "updateWorkBranch": true,
+    "syncWorkBranchAfterMerge": true,
     "pushSyncedWorkBranch": false
   },
-  "scmProvider": "none",
+  "scmProvider": "github",
   "implementation": {
     "mode": "subagent",
     "command": null,
