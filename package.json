@@ -3,10 +3,21 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.20.0"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc -b packages/core",
+    "test": "tsc -b packages/core && node --test packages/core/dist/test/",
     "review": "node bin/review-dry-run.cjs",
     "review:dry": "node bin/review-dry-run.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
   },
   "keywords": [],
   "author": "",
