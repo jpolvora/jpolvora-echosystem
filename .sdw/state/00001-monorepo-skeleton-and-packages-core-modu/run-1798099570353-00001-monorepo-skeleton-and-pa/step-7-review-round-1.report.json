@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "blockingCount": 0,
+  "findings": [
+    {
+      "id": "CR-001",
+      "defectClass": "incomplete-state-isolation",
+      "file": "packages/core/src/manifest.ts",
+      "line": 36,
+      "evidence": "ModuleRegistry.register stores `{ ...manifest, dependencies }` and get() returns `{ ...stored, dependencies: [...] }`, which are shallow copies. Only the dependencies array is cloned; nested objects/arrays in extra manifest fields are shared by reference, so later caller edits can rewrite stored state. This contradicts the inline comment claiming 'later caller edits cannot rewrite stored state'.",
+      "suggestedFix": "- this.modules.set(manifest.id, { ...manifest, dependencies });\n+ this.modules.set(manifest.id, { ...manifest, dependencies, /* deep-clone nested fields or document shallow-copy contract */ });\n- return stored ? { ...stored, dependencies: [...declaredDependencies(stored)] } : undefined;\n+ return stored ? structuredClone({ ...stored, dependencies: [...declaredDependencies(stored)] }) : undefined;",
+      "otherLocations": ["packages/core/src/manifest.ts:45"],
+      "severity": "info"
+    },
+    {
+      "id": "CR-002",
+      "defectClass": "leaky-encapsulation",
+      "file": "packages/core/src/manifest.ts",
+      "line": 24,
+      "evidence": "The `modules` field is declared `readonly modules = new Map(...)`, which prevents reassignment but not mutation; external code can call .set/.delete/.clear and bypass register()'s validation (duplicate checks, dependency validation).",
+      "suggestedFix": "- readonly modules = new Map<string, ModuleManifest>();\n+ readonly modules: ReadonlyMap<string, ModuleManifest> = new Map<string, ModuleManifest>();",
+      "otherLocations": [],
+      "severity": "info"
+    },
+    {
+      "id": "CR-003",
+      "defectClass": "unnecessary-dom-lib",
+      "file": "tsconfig.base.json",
+      "line": 6,
+      "evidence": "The base TypeScript config includes \"DOM\" in `lib` for a Node.js-only ESM package. This exposes browser/DOM globals (fetch, WebSocket, document, etc.) to type-checking, which can mask missing Node polyfills and conflicts with the adapters.ts transport-agnostic guard.",
+      "suggestedFix": "- \"lib\": [\"ES2022\", \"DOM\"],\n+ \"lib\": [\"ES2022\"],",
+      "otherLocations": ["packages/core/tsconfig.json"],
+      "severity": "info"
+    }
+  ],
+  "summary": "Build (tsc -b) and all 45 native node:test cases pass with exit code 0; AC1-AC8 are satisfied. No blocking (critical/warning) defects found. Three informational findings remain: shallow-copy state isolation in ModuleRegistry, a publicly mutable modules Map, and an unnecessary DOM lib in the base tsconfig. Environment note: @opencode/cli is listed in devDependencies but not installed in the current node_modules, so npm run review:dry would require a fresh npm install (not part of AC8)."
+}

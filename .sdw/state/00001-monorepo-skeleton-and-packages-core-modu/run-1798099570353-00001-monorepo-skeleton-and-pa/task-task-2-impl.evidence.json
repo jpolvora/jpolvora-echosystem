@@ -1,0 +1,46 @@
+{
+  "taskId": "task-2-impl",
+  "status": "success",
+  "acIds": ["AC4", "AC5", "AC6"],
+  "filesChanged": [],
+  "exactFileWaivers": [
+    {
+      "path": "packages/core/src/manifest.ts",
+      "reason": "Intentionally left unchanged: baseline from task-1-impl already implements AC4 (duplicate-id rejection naming the id without overwriting, missing/transitive and dependsOn-alias dependency errors naming the missing id, and cycle errors naming all cycle members); verified by passing compiled manifest tests, so any edit would be a token edit."
+    },
+    {
+      "path": "packages/core/src/events.ts",
+      "reason": "Intentionally left unchanged: baseline from task-1-impl already implements AC5 (ordered Promise.allSettled publish with id/type/source/ISO-8601 timestamp envelope and per-subscriber structuredClone payload isolation) and AC6 (idempotent unsubscribe removing only that subscription); verified by passing compiled events tests, so any edit would be a token edit."
+    }
+  ],
+  "writeSetDeclarations": [],
+  "noChange": true,
+  "noChangeReason": "AC4-AC6 are already satisfied by the task-1-impl baseline in packages/core/src/manifest.ts and packages/core/src/events.ts; focused compiled tests for both files pass on Node v26.14.0 (>=22.20.0, no .nvmrc present so nvm default was used, NODE_TEST_CONTEXT unset), so no production change was needed and no test or unrelated file was edited.",
+  "tests": [
+    {
+      "name": "npm run build (tsc -b packages/core)",
+      "status": "passed",
+      "command": "npm run build",
+      "result": "exit 0 on Node v26.14.0"
+    },
+    {
+      "name": "packages/core/test/manifest.test.ts (compiled dist/test/manifest.test.js)",
+      "status": "passed",
+      "command": "node --test packages/core/dist/test/manifest.test.js",
+      "result": "exit 0: 17 passed, 0 failed (AC1-AC4 suites, including all AC4 duplicate/missing/cycle cases)"
+    },
+    {
+      "name": "packages/core/test/events.test.ts (compiled dist/test/events.test.js)",
+      "status": "passed",
+      "command": "node --test packages/core/dist/test/events.test.js",
+      "result": "exit 0: 13 passed, 0 failed (AC5 and AC6 suites)"
+    },
+    {
+      "name": "packages/core/test/manifest.test.ts and packages/core/test/events.test.ts combined",
+      "status": "passed",
+      "command": "node --test packages/core/dist/test/manifest.test.js packages/core/dist/test/events.test.js",
+      "result": "exit 0: 30 passed, 0 failed across 6 suites"
+    }
+  ],
+  "summary": "No production change: verified AC4-AC6 already implemented in packages/core/src/manifest.ts and packages/core/src/events.ts by the task-1-impl baseline, and removed build artifacts (node_modules/, packages/core/dist/) created only for verification. Invariants considered: duplicate registration never overwrites stored manifest, resolution is read-only/deterministic and repeats identically on failure, dependsOn alias (sibling spec 00002) is accepted alongside dependencies, per-subscriber structuredClone isolation, subscription-order allSettled outcomes, and idempotent per-type unsubscribe; sibling writers/consumers checked by repo grep for ModuleRegistry/EventBus/resolveStartOrder/publish/subscribe/dependsOn/structuredClone/allSettled/unsubscribe (only packages/core/src, packages/core/test, and dist artifacts found; no other writers of shared state). Differential/corpus check: n/a, no inference/mapping/classification logic changed (diff count n/a). memo was present on PATH; no .nvmrc exists so the nvm default Node v26.14.0 was used. (An initial build probe before installing dev dependencies failed with tsc not found; it was superseded by the passing runs recorded in tests.)"
+}

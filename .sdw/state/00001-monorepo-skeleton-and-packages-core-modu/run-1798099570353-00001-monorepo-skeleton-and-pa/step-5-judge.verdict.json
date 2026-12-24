@@ -1,0 +1,51 @@
+{
+  "score": 10,
+  "verdicts": [
+    {
+      "id": "AC1",
+      "verdict": "verified",
+      "evidence": "package.json:6 declares workspaces [\"packages/*\"], package.json:10 engines.node \">=22.20.0\", package.json:13-14 build/test via tsc and node --test; packages/core/package.json:6 \"type\": \"module\"; tsconfig.base.json:3-4 module/moduleResolution NodeNext. packages/core is the only workspace package, so `tsc -b packages/core` builds all of them."
+    },
+    {
+      "id": "AC2",
+      "verdict": "verified",
+      "evidence": "packages/core/package.json has no `dependencies` field (only engines/scripts); packages/core/src/index.ts:1-5 re-exports ModuleRegistry, EventBus, createEventBus and the ModuleLifecycle/ModuleManifest/DomainEvent/EventEnvelope/EventHandler/AdapterDescriptor/MemoryAdapter/RunnerAdapter types."
+    },
+    {
+      "id": "AC3",
+      "verdict": "verified",
+      "evidence": "packages/core/src/manifest.ts:26-37 register stores a copy with preserved dependencies; :60-98 deterministic Kahn topological order with lexicographic ready-list tie-break; :110-111 resolveStopOrder is the exact reverse. Exercised by packages/core/test/manifest.test.ts (stored-deps, order, reverse-order, frozen-input tests pass)."
+    },
+    {
+      "id": "AC4",
+      "verdict": "verified",
+      "evidence": "packages/core/src/manifest.ts:31 duplicate -> `duplicate module id: ${id}`; :64 missing -> `missing dependency: ${dep} required by ${id}`; :97 cycle -> `dependency cycle detected involving: ...`. All three failure paths throw with the offending id(s), covered by packages/core/test/manifest.test.ts AC4 suite."
+    },
+    {
+      "id": "AC5",
+      "verdict": "verified",
+      "evidence": "packages/core/src/events.ts:41-58 publish builds envelope with id/type/source/ISO timestamp and per-subscriber structuredClone payload, maps handlers in subscription order inside Promise.allSettled so one throwing/rejecting subscriber cannot abort the rest; returns the settled outcomes. Verified by the AC5 suite in packages/core/test/events.test.ts."
+    },
+    {
+      "id": "AC6",
+      "verdict": "verified",
+      "evidence": "packages/core/src/events.ts:19-36 subscribe returns an idempotent unsubscribe that splices only that handler from its type list; packages/core/test/events.test.ts AC6 suite proves later publishes skip it while other subscribers keep receiving in order."
+    },
+    {
+      "id": "AC7",
+      "verdict": "verified",
+      "evidence": "packages/core/src/adapters.ts:1-17 defines AdapterDescriptor, MemoryAdapter (record/query) and RunnerAdapter (dispatch/status/cancel) with no vendor, CLI, runtime or transport references; packages/core/test/adapters.test.ts implements in-memory stubs typed against these interfaces and asserts the source stays vendor/transport-free."
+    },
+    {
+      "id": "AC8",
+      "verdict": "verified",
+      "evidence": "Ran `npm run build` (exit 0) and `npm test` from the repository root on Node v26.14.0 with NODE_TEST_CONTEXT unset: 45 tests, 11 suites, 45 pass, 0 fail, exit 0. Step 4 gate reuse was unavailable (missing-gate), so tests were executed directly for this tree."
+    }
+  ],
+  "qualitativeFindings": {
+    "quality": "Correct and well-isolated implementation: payload cloning per subscriber, idempotent unsubscribe, stable lexicographic topological order, and descriptive errors naming offending ids. Tests are exact-value assertions with real failure-path coverage (throw/reject, duplicate, missing, transitive missing, cycle, self-dependency). Minor weaknesses: the tests carry method-name fallback shims (register ?? registerModule, subscribe ?? on, resolve ?? lookup chains) that tolerate naming variants instead of pinning one API, and ModuleManifest uses `[key: string]: unknown` plus a `dependsOn` alias, which leaves the contract loose rather than exact.",
+    "simplicity": "Partially YAGNI-compliant. The core behaviour is small, but manifest.ts exposes nine methods for three behaviours (register/registerModule, get/lookup/getModule, resolveStartOrder/getStartOrder/startOrder, resolveStopOrder/getStopOrder/stopOrder), events.ts adds an `on` alias for `subscribe`, and the manifest supports both `dependencies` and `dependsOn`. These aliases are speculative API surface with no consumer in the diff. The root `test` script also re-runs `tsc -b packages/core` even though `build` already does it, duplicating compilation when `npm run build && npm test` is used.",
+    "performance": "Efficient for the scale involved: topological sort is O(V+E) with a sorted ready list, registry reads copy only shallow structures, and `structuredClone` per subscriber is the deliberate isolation cost required by AC5. No unnecessary repeated computation beyond the duplicated tsc invocation in the root test script (incremental via project references, so cheap)."
+  },
+  "notes": "8/8 criteria verified; score = round(8/8*10) = 10. Judged on the visible diff plus a direct `npm run build && npm test` run on the current tree (Node v26.14.0), since the Step 4 gate record was unavailable for reuse."
+}

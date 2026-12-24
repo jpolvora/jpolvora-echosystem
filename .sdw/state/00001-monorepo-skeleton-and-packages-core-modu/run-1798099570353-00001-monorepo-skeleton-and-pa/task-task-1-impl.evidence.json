@@ -1,0 +1,48 @@
+{
+  "taskId": "task-1-impl",
+  "status": "success",
+  "acIds": ["AC1", "AC2", "AC3"],
+  "filesChanged": [
+    "package.json",
+    "packages/core/package.json",
+    "packages/core/tsconfig.json",
+    "packages/core/src/index.ts",
+    "packages/core/src/manifest.ts",
+    "packages/core/src/events.ts"
+  ],
+  "exactFileWaivers": [],
+  "writeSetDeclarations": [
+    {
+      "path": "package.json",
+      "reason": "AC1 normatively requires root npm workspaces packages/*, engines.node >=22.20.0, and tsc/node --test scripts; the specification Exact files list names root package.json, and the assigned manifest.test.ts asserts these root fields, so the root change is genuinely required despite being outside the task-1 target-file list."
+    }
+  ],
+  "noChange": false,
+  "tests": [
+    {
+      "name": "direct TS run of packages/core/test/manifest.test.ts (pre-build probe)",
+      "status": "failed",
+      "command": "node --test packages/core/test/manifest.test.ts",
+      "result": "exit 1: ERR_MODULE_NOT_FOUND for ../src/index.js when running uncompiled TS on Node v26.14.0; tests are designed to run from compiled dist/, superseded by the compiled runs below"
+    },
+    {
+      "name": "npm run build (tsc -b packages/core)",
+      "status": "passed",
+      "command": "npm run build",
+      "result": "exit 0"
+    },
+    {
+      "name": "packages/core/test/manifest.test.ts (compiled dist/test/manifest.test.js)",
+      "status": "passed",
+      "command": "node --test packages/core/dist/test/manifest.test.js",
+      "result": "exit 0: 11 passed, 0 failed across AC1/AC2/AC3 suites"
+    },
+    {
+      "name": "root npm test (tsc -b packages/core && node --test packages/core/dist/test/)",
+      "status": "passed",
+      "command": "npm test",
+      "result": "exit 0: 11 passed, 0 failed"
+    }
+  ],
+  "summary": "Added npm-workspaces root config (packages/*, engines >=22.20.0, tsc/node --test scripts, typescript/@types/node devDependencies, root type kept commonjs), zero-runtime-dependency ESM packages/core with tsconfig and index exports, ModuleRegistry (copy-on-register preserving dependencies and frozen-input safety, duplicate-id rejection, deterministic lexicographic topological start order and exact reverse stop order, missing/cycle errors at resolution), and a minimal EventBus/createEventBus so AC2 index exports exist. Invariants considered: root commonjs preserved so .cjs SDW scripts are unaffected, no persisted/legacy state (greenfield, in-memory only), duplicate registration never overwrites, resolution is read-only/deterministic; sibling writers/consumers checked by repo grep for ModuleRegistry/ModuleManifest/EventBus/dependsOn (only manifest.test.ts and sibling spec 00002, whose dependsOn alias is accepted alongside dependencies; no other writers of shared state exist). Differential/corpus check: n/a, no general inference/mapping/classification logic changed (diff count n/a)."
+}

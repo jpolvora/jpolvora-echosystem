@@ -1,0 +1,23 @@
+{
+  "taskId": "task-4-impl",
+  "status": "success",
+  "acIds": [],
+  "filesChanged": [
+    "package.json",
+    "tsconfig.base.json",
+    ".gitignore",
+    "packages/core/tsconfig.json"
+  ],
+  "exactFileWaivers": [],
+  "writeSetDeclarations": [],
+  "noChange": false,
+  "tests": [
+    {
+      "name": "npm run build && npm test",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT npm run build && env -u NODE_TEST_CONTEXT npm test",
+      "result": "exit 0; build via tsc -b packages/core passed, 45 tests pass, 0 fail across packages/core/dist/test/"
+    }
+  ],
+  "summary": "Completed spec Step 1 exact files: root package.json keeps type commonjs, workspaces packages/*, engines >=22.20.0, build/test scripts using tsc -b and node --test, and now declares @opencode/cli (latest, matching sibling repos) alongside typescript and @types/node in devDependencies; created tsconfig.base.json with shared ES2022/NodeNext ESM, declaration and composite project-reference compiler options (preserving the prior lib/types/strict settings) and made packages/core/tsconfig.json extend it while keeping its dist outDir/rootDir and src+test include; created root .gitignore covering node_modules/, dist/, and local SQLite/DB artifacts (*.sqlite, *.sqlite3, *.db plus db journal/shm/wal sidecars). Invariants considered: root commonjs preserved so .cjs SDW scripts and bin/review-dry-run.cjs are unaffected, packages/core stays type module with zero runtime deps, and prior compiler semantics (target/module/lib/types/strict/declaration/composite) moved unchanged into the base config. Sibling writers/producers/consumers checked by grep for tsconfig.base, @opencode/cli, and tsc -b across package.json files, bin/review-dry-run.cjs, packages, and CI (only spec, stale state, and review-dry-run references; no other production consumer or sibling writer of these configs). Differential/corpus check: n/a because no inference, mapping, parsing, or classification logic changed (diff count n/a). Note: @opencode/cli declared but not installed in this run; build/test do not require it and node_modules from the prior task was reused without committing."
+}
