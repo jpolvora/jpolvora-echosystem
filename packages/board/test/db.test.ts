@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, sep } from "node:path";
+import { join, parse, sep } from "node:path";
 import { after, describe, test } from "node:test";
 import { migrateBoardDb, openBoardDb, resolveDefaultDbPath } from "../src/index.js";
 
@@ -47,6 +47,13 @@ describe("AC1: default DB path is outside the workspace git repo", () => {
     const explicit = join(tempRoot("board-db-explicit-"), "explicit.sqlite");
     assert.equal(resolveDefaultDbPath(ws, explicit), explicit);
     assert.equal(resolveDefaultDbPath(ws, { dbPath: explicit }), explicit);
+  });
+
+  test("falls back to the OS temp directory when user-data dirs are inside the workspace", () => {
+    const root = parse(process.cwd()).root;
+    const resolved = resolveDefaultDbPath(root, undefined, { XDG_DATA_HOME: root });
+    assert.ok(isInside(tmpdir(), resolved), `expected fallback under OS temp dir ${tmpdir()}, got ${resolved}`);
+    assert.match(resolved, /jpolvora-echosystem[/\\]boards[/\\][a-f0-9]+\.sqlite$/);
   });
 });
 

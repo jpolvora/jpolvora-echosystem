@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, statSync } from "node:fs";
-import { homedir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
@@ -76,7 +76,7 @@ export function resolveDefaultDbPath(
   if (isInside(absRoot, candidate)) {
     candidate = join(homedir(), ".local", "share", "jpolvora-echosystem", "boards", `${hash}.sqlite`);
     if (isInside(absRoot, candidate)) {
-      candidate = join(resolve(homedir(), "..", "tmp"), "jpolvora-echosystem", "boards", `${hash}.sqlite`);
+      candidate = join(tmpdir(), "jpolvora-echosystem", "boards", `${hash}.sqlite`);
     }
   }
   return candidate;
