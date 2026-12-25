@@ -1,0 +1,580 @@
+{
+  "orchestrator": "sdw-run",
+  "runId": "run-1798182153629-00002-packages-board-sqlite-st",
+  "specSlug": "00002-packages-board-sqlite-store-api-and-sdw-",
+  "specPath": "/home/jone/source/jpolvora-echosystem/.sdw/specs/00002-packages-board-sqlite-store-api-and-sdw-.md",
+  "projectRoot": "/home/jone/source/jpolvora-echosystem",
+  "status": "paused",
+  "currentStep": 8,
+  "totalSteps": 8,
+  "createdAt": "2026-12-25T07:02:37.235Z",
+  "updatedAt": "2026-12-25T07:10:02.525Z",
+  "baseCommit": "8b42a773fd013c45461403906d5c91a773d6694c",
+  "refineMode": false,
+  "mode": "turbo",
+  "turboForced": false,
+  "turboAuto": true,
+  "turboFallback": null,
+  "verification": {
+    "testScope": "affected",
+    "affectedTestCommandPresent": false,
+    "fullTests": false
+  },
+  "dag": {
+    "maxUnits": 5,
+    "maxAcsPerUnit": 8,
+    "maxFilesPerUnit": 5
+  },
+  "deliveryCommitCreated": true,
+  "branch": "feature/00002-packages-board-sqlite-store-api-and-sdw-",
+  "baseBranch": "master",
+  "branchReused": true,
+  "branching": {
+    "strategy": "gitflow",
+    "source": "config",
+    "featurePrefix": "feature/",
+    "featureBranch": "feature/00002-packages-board-sqlite-store-api-and-sdw-",
+    "workBranch": "develop",
+    "integrationBranch": "develop",
+    "updateWorkBranch": true,
+    "syncWorkBranchAfterMerge": true,
+    "pushSyncedWorkBranch": false
+  },
+  "branchingSync": null,
+  "worktrees": [],
+  "worktreePolicy": {
+    "effective": false,
+    "source": "parallel-dag",
+    "skipReason": "turbo",
+    "root": ".sdw/worktrees"
+  },
+  "worktreeSkipReason": "turbo",
+  "runtimeOverrides": null,
+  "scm": {
+    "provider": "github",
+    "resolvedFrom": "config",
+    "cliInstalled": true,
+    "cliAuthenticated": true,
+    "skipped": false,
+    "skipReason": null,
+    "errors": []
+  },
+  "deliveryCommit": "8fcf5f6c4e8fc723eaec6ebde1f428b9cf28e929",
+  "reviewCommit": null,
+  "score": null,
+  "scoreIteration": 0,
+  "reviewIteration": 0,
+  "dagTasks": [
+    {
+      "id": "task-turbo",
+      "title": "Turbo: 00002-packages-board-sqlite-store-api-and-sdw-",
+      "description": "Implement the whole specification in one task (turbo short path: DAG decomposition skipped). Map every acceptance criterion in evidence acEvidence to an existing project-relative file.",
+      "coveredAcs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5",
+        "AC6",
+        "AC7",
+        "AC8",
+        "AC9",
+        "AC10"
+      ],
+      "dependencies": [],
+      "status": "pending",
+      "level": 0,
+      "parallelizable": false,
+      "turbo": true,
+      "targetFiles": [
+        "package.json",
+        "PROJECT.PRD.md",
+        "packages/board/package.json",
+        "packages/board/tsconfig.json",
+        "packages/board/src/types.ts",
+        "packages/board/src/db.ts",
+        "packages/board/src/spec-links.ts",
+        "packages/board/src/service.ts",
+        "packages/board/src/module.ts",
+        "packages/board/src/index.ts",
+        "packages/board/test/db.test.ts",
+        "packages/board/test/service.test.ts",
+        "packages/board/test/spec-links.test.ts"
+      ],
+      "declaredTestFiles": [
+        "packages/board/test/db.test.ts",
+        "packages/board/test/service.test.ts",
+        "packages/board/test/spec-links.test.ts"
+      ],
+      "contextPrompt": "You are implementing the feature \"00002-packages-board-sqlite-store-api-and-sdw-\" in turbo mode. Satisfy every acceptance criterion:\n- AC1: When `resolveDefaultDbPath(workspaceRoot)` is called without an explicit override, the system shall return a SQLite file path outside the workspace git repository (under an OS user-data directory keyed by a deterministic workspace hash).\n- AC2: When `openBoardDb` initializes a new or existing database, the system shall apply schema migrations idempotently with foreign keys enabled so reopening the same DB preserves all cards and spec links.\n- AC3: When `createCard`, `updateCard`, `moveCard`, or `archiveCard` succeeds, the `BoardService` shall persist the updated row with UTC timestamps, increment a deterministic column position on create/move, and publish the matching typed `board.card.*` event through the `packages/core` `EventBus`.\n- AC4: When `listCards` is called with optional filters (`status`, `kind`, `priority`, `specSlug`, `includeArchived`), the `BoardService` shall return matching cards ordered deterministically by column order, `position` ascending, and `createdAt` ascending.\n- AC5: When `linkSpec(cardId, specRef)` is called with a valid spec under `.sdw/specs/`, the `BoardService` shall store the bidirectional link, emit `board.spec.linked`, and make the association queryable from both `getSpecsForCard(cardId)` and `getCardsForSpec(specSlug)`.\n- AC6: While linking, querying, or discovering specifications, the `packages/board` module shall never create, modify, rename, or delete any file under `.sdw/specs/`.\n- AC7: If `linkSpec` receives a path escaping `.sdw/specs/` (e.g., `../secret.md`), an unknown spec file, or a missing `cardId`, then the `BoardService` shall reject the call with a descriptive error and write no database row or event.\n- AC8: If `moveCard` receives an invalid status not in the board's configured columns, then the `BoardService` shall reject the transition without altering the card or emitting an event.\n- AC9: When `packages/board` is registered via `boardManifest` in `packages/core`'s `ModuleRegistry`, the module shall start cleanly with zero hard dependencies on any Phase 2 memory or orchestrator package.\n- AC10: When `npm run build && npm test` is executed from the repository root, the `packages/board` test suite shall pass with exit code `0`.\n\nScoped regression-test exception (turbo): the implementation non-goal \"Does not edit tests\" is waived only for these spec-declared regression test files, which this task must create or modify: packages/board/test/db.test.ts, packages/board/test/service.test.ts, packages/board/test/spec-links.test.ts. All other test files remain out of scope."
+    }
+  ],
+  "artifactsDir": ".sdw/state/00002-packages-board-sqlite-store-api-and-sdw-/run-1798182153629-00002-packages-board-sqlite-st",
+  "steps": {
+    "1": {
+      "name": "derivation",
+      "status": "skipped",
+      "startedAt": "2026-12-25T07:02:37.257Z",
+      "completedAt": "2026-12-25T07:02:37.283Z",
+      "output": {
+        "derivationNeeded": false
+      },
+      "artifact": null
+    },
+    "2": {
+      "name": "refinement",
+      "status": "completed",
+      "startedAt": "2026-12-25T07:02:37.306Z",
+      "completedAt": "2026-12-25T07:02:42.311Z",
+      "output": {
+        "hasGaps": true,
+        "gaps": [
+          {
+            "dimension": "state_persistence",
+            "question": "Where should session state be persisted across runs?",
+            "options": [
+              "(Recommended) Persist to .sdw/state/{runId}.state.json",
+              "Store ephemeral state in memory without writing to disk",
+              "Persist state to repo root .state.json"
+            ],
+            "defaultChoice": "(Recommended) Persist to .sdw/state/{runId}.state.json"
+          }
+        ],
+        "gapsResolved": [
+          {
+            "dimension": "state_persistence",
+            "question": "Where should session state be persisted across runs?",
+            "chosenOption": "(Recommended) Persist to .sdw/state/{runId}.state.json"
+          }
+        ],
+        "blueprint": {
+          "targetFiles": [
+            "packages/board/package.json",
+            "packages/board/tsconfig.json",
+            "packages/board/src/db.ts",
+            "packages/board/src/types.ts",
+            "packages/board/src/spec-links.ts",
+            "packages/board/src/service.ts",
+            "packages/board/src/module.ts",
+            "packages/board/src/index.ts",
+            "packages/board/test/db.test.ts",
+            "packages/board/test/service.test.ts",
+            "packages/board/test/spec-links.test.ts",
+            ".agents/skills/sdw-spec/scripts/validate_spec.cjs"
+          ],
+          "architecturalApproach": "Goal: Deliver `packages/board`, the v1 project management module providing a SQLite-backed issue/ticket/spec card store, programmatic TypeScript API, lifecycle event emission through `packages/core`, and safe bidirectional reference links to canonical `.sdw/specs/*.md` files.",
+          "testPlan": "Passing a path-traversal `specRef` (`../../etc/passwd`) to `linkSpec` fails with a containment error."
+        },
+        "advisory": {
+          "signals": [
+            {
+              "kind": "constitution-delivered-feature",
+              "source": "constitution",
+              "area": "core-contracts",
+              "path": ".sdw/specs/constitution.md",
+              "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
+              "snippet": "Product Constitution - core-contracts"
+            },
+            {
+              "kind": "constitution-delivered-feature",
+              "source": "constitution",
+              "area": "core-contracts",
+              "path": ".sdw/specs/constitution.md",
+              "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
+              "snippet": "00001-monorepo-skeleton-and-packages-core-modu Monorepo skeleton and packages/core module, event, and adapter contracts"
+            }
+          ]
+        }
+      },
+      "artifact": ".sdw/state/00002-packages-board-sqlite-store-api-and-sdw-/run-1798182153629-00002-packages-board-sqlite-st/00002-packages-board-sqlite-store-api-and-sdw--step-2.md"
+    },
+    "3": {
+      "name": "dag_generation",
+      "status": "skipped",
+      "startedAt": null,
+      "completedAt": "2026-12-25T07:02:43.772Z",
+      "output": {
+        "reason": "turbo",
+        "mode": "turbo",
+        "worktreePolicy": {
+          "effective": false,
+          "source": "parallel-dag",
+          "skipReason": "turbo",
+          "root": ".sdw/worktrees"
+        },
+        "acCount": 10,
+        "targetFileCount": 12,
+        "acLimit": 20,
+        "targetFileLimit": 12,
+        "targetFiles": [
+          "PROJECT.PRD.md",
+          "packages/board/package.json",
+          "packages/board/tsconfig.json",
+          "packages/board/src/types.ts",
+          "packages/board/src/db.ts",
+          "packages/board/src/spec-links.ts",
+          "packages/board/src/service.ts",
+          "packages/board/src/module.ts",
+          "packages/board/src/index.ts",
+          "packages/board/test/db.test.ts",
+          "packages/board/test/service.test.ts",
+          "packages/board/test/spec-links.test.ts"
+        ],
+        "guardrail": "pass",
+        "declaredTestFiles": [
+          "packages/board/test/db.test.ts",
+          "packages/board/test/service.test.ts",
+          "packages/board/test/spec-links.test.ts"
+        ],
+        "tasks": [
+          {
+            "id": "task-turbo",
+            "title": "Turbo: 00002-packages-board-sqlite-store-api-and-sdw-",
+            "description": "Implement the whole specification in one task (turbo short path: DAG decomposition skipped). Map every acceptance criterion in evidence acEvidence to an existing project-relative file.",
+            "coveredAcs": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4",
+              "AC5",
+              "AC6",
+              "AC7",
+              "AC8",
+              "AC9",
+              "AC10"
+            ],
+            "dependencies": [],
+            "status": "pending",
+            "level": 0,
+            "parallelizable": false,
+            "turbo": true,
+            "targetFiles": [
+              "PROJECT.PRD.md",
+              "packages/board/package.json",
+              "packages/board/tsconfig.json",
+              "packages/board/src/types.ts",
+              "packages/board/src/db.ts",
+              "packages/board/src/spec-links.ts",
+              "packages/board/src/service.ts",
+              "packages/board/src/module.ts",
+              "packages/board/src/index.ts",
+              "packages/board/test/db.test.ts",
+              "packages/board/test/service.test.ts",
+              "packages/board/test/spec-links.test.ts"
+            ],
+            "declaredTestFiles": [
+              "packages/board/test/db.test.ts",
+              "packages/board/test/service.test.ts",
+              "packages/board/test/spec-links.test.ts"
+            ],
+            "contextPrompt": "You are implementing the feature \"00002-packages-board-sqlite-store-api-and-sdw-\" in turbo mode. Satisfy every acceptance criterion:\n- AC1: When `resolveDefaultDbPath(workspaceRoot)` is called without an explicit override, the system shall return a SQLite file path outside the workspace git repository (under an OS user-data directory keyed by a deterministic workspace hash).\n- AC2: When `openBoardDb` initializes a new or existing database, the system shall apply schema migrations idempotently with foreign keys enabled so reopening the same DB preserves all cards and spec links.\n- AC3: When `createCard`, `updateCard`, `moveCard`, or `archiveCard` succeeds, the `BoardService` shall persist the updated row with UTC timestamps, increment a deterministic column position on create/move, and publish the matching typed `board.card.*` event through the `packages/core` `EventBus`.\n- AC4: When `listCards` is called with optional filters (`status`, `kind`, `priority`, `specSlug`, `includeArchived`), the `BoardService` shall return matching cards ordered deterministically by column order, `position` ascending, and `createdAt` ascending.\n- AC5: When `linkSpec(cardId, specRef)` is called with a valid spec under `.sdw/specs/`, the `BoardService` shall store the bidirectional link, emit `board.spec.linked`, and make the association queryable from both `getSpecsForCard(cardId)` and `getCardsForSpec(specSlug)`.\n- AC6: While linking, querying, or discovering specifications, the `packages/board` module shall never create, modify, rename, or delete any file under `.sdw/specs/`.\n- AC7: If `linkSpec` receives a path escaping `.sdw/specs/` (e.g., `../secret.md`), an unknown spec file, or a missing `cardId`, then the `BoardService` shall reject the call with a descriptive error and write no database row or event.\n- AC8: If `moveCard` receives an invalid status not in the board's configured columns, then the `BoardService` shall reject the transition without altering the card or emitting an event.\n- AC9: When `packages/board` is registered via `boardManifest` in `packages/core`'s `ModuleRegistry`, the module shall start cleanly with zero hard dependencies on any Phase 2 memory or orchestrator package.\n- AC10: When `npm run build && npm test` is executed from the repository root, the `packages/board` test suite shall pass with exit code `0`.\n\nScoped regression-test exception (turbo): the implementation non-goal \"Does not edit tests\" is waived only for these spec-declared regression test files, which this task must create or modify: packages/board/test/db.test.ts, packages/board/test/service.test.ts, packages/board/test/spec-links.test.ts. All other test files remain out of scope."
+          }
+        ],
+        "totalTasks": 1
+      },
+      "artifact": null,
+      "tasks": [
+        {
+          "id": "task-turbo",
+          "title": "Turbo: 00002-packages-board-sqlite-store-api-and-sdw-",
+          "description": "Implement the whole specification in one task (turbo short path: DAG decomposition skipped). Map every acceptance criterion in evidence acEvidence to an existing project-relative file.",
+          "coveredAcs": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4",
+            "AC5",
+            "AC6",
+            "AC7",
+            "AC8",
+            "AC9",
+            "AC10"
+          ],
+          "dependencies": [],
+          "status": "pending",
+          "level": 0,
+          "parallelizable": false,
+          "turbo": true,
+          "targetFiles": [
+            "PROJECT.PRD.md",
+            "packages/board/package.json",
+            "packages/board/tsconfig.json",
+            "packages/board/src/types.ts",
+            "packages/board/src/db.ts",
+            "packages/board/src/spec-links.ts",
+            "packages/board/src/service.ts",
+            "packages/board/src/module.ts",
+            "packages/board/src/index.ts",
+            "packages/board/test/db.test.ts",
+            "packages/board/test/service.test.ts",
+            "packages/board/test/spec-links.test.ts"
+          ],
+          "declaredTestFiles": [
+            "packages/board/test/db.test.ts",
+            "packages/board/test/service.test.ts",
+            "packages/board/test/spec-links.test.ts"
+          ],
+          "contextPrompt": "You are implementing the feature \"00002-packages-board-sqlite-store-api-and-sdw-\" in turbo mode. Satisfy every acceptance criterion:\n- AC1: When `resolveDefaultDbPath(workspaceRoot)` is called without an explicit override, the system shall return a SQLite file path outside the workspace git repository (under an OS user-data directory keyed by a deterministic workspace hash).\n- AC2: When `openBoardDb` initializes a new or existing database, the system shall apply schema migrations idempotently with foreign keys enabled so reopening the same DB preserves all cards and spec links.\n- AC3: When `createCard`, `updateCard`, `moveCard`, or `archiveCard` succeeds, the `BoardService` shall persist the updated row with UTC timestamps, increment a deterministic column position on create/move, and publish the matching typed `board.card.*` event through the `packages/core` `EventBus`.\n- AC4: When `listCards` is called with optional filters (`status`, `kind`, `priority`, `specSlug`, `includeArchived`), the `BoardService` shall return matching cards ordered deterministically by column order, `position` ascending, and `createdAt` ascending.\n- AC5: When `linkSpec(cardId, specRef)` is called with a valid spec under `.sdw/specs/`, the `BoardService` shall store the bidirectional link, emit `board.spec.linked`, and make the association queryable from both `getSpecsForCard(cardId)` and `getCardsForSpec(specSlug)`.\n- AC6: While linking, querying, or discovering specifications, the `packages/board` module shall never create, modify, rename, or delete any file under `.sdw/specs/`.\n- AC7: If `linkSpec` receives a path escaping `.sdw/specs/` (e.g., `../secret.md`), an unknown spec file, or a missing `cardId`, then the `BoardService` shall reject the call with a descriptive error and write no database row or event.\n- AC8: If `moveCard` receives an invalid status not in the board's configured columns, then the `BoardService` shall reject the transition without altering the card or emitting an event.\n- AC9: When `packages/board` is registered via `boardManifest` in `packages/core`'s `ModuleRegistry`, the module shall start cleanly with zero hard dependencies on any Phase 2 memory or orchestrator package.\n- AC10: When `npm run build && npm test` is executed from the repository root, the `packages/board` test suite shall pass with exit code `0`.\n\nScoped regression-test exception (turbo): the implementation non-goal \"Does not edit tests\" is waived only for these spec-declared regression test files, which this task must create or modify: packages/board/test/db.test.ts, packages/board/test/service.test.ts, packages/board/test/spec-links.test.ts. All other test files remain out of scope."
+        }
+      ]
+    },
+    "4": {
+      "name": "implementation",
+      "status": "completed",
+      "startedAt": null,
+      "completedAt": "2026-12-25T07:09:56.669Z",
+      "output": {
+        "tasks": {
+          "task-turbo": {
+            "id": "task-turbo",
+            "title": "Turbo: 00002-packages-board-sqlite-store-api-and-sdw-",
+            "status": "completed",
+            "promptPath": ".sdw/state/00002-packages-board-sqlite-store-api-and-sdw-/run-1798182153629-00002-packages-board-sqlite-st/task-task-turbo.prompt.md",
+            "evidencePath": ".sdw/state/00002-packages-board-sqlite-store-api-and-sdw-/run-1798182153629-00002-packages-board-sqlite-st/task-task-turbo.evidence.json",
+            "workingDir": ".",
+            "coveredAcs": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4",
+              "AC5",
+              "AC6",
+              "AC7",
+              "AC8",
+              "AC9",
+              "AC10"
+            ],
+            "dependencies": [],
+            "sequence": 1,
+            "dispatchedAt": "2026-12-25T07:02:43.784Z",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "commitSha": "5f79ab2756bb8560a2c3edce94392168e5bc02ac",
+            "checkpointTag": "sdw-checkpoint-run-1798182153629-00002-packages-board-sqlite-st-task-turbo",
+            "filesChanged": [
+              "package.json",
+              "packages/board/package.json",
+              "packages/board/tsconfig.json",
+              "packages/board/src/types.ts",
+              "packages/board/src/db.ts",
+              "packages/board/src/spec-links.ts",
+              "packages/board/src/service.ts",
+              "packages/board/src/module.ts",
+              "packages/board/src/index.ts",
+              "packages/board/test/db.test.ts",
+              "packages/board/test/service.test.ts",
+              "packages/board/test/spec-links.test.ts"
+            ],
+            "acIds": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4",
+              "AC5",
+              "AC6",
+              "AC7",
+              "AC8",
+              "AC9",
+              "AC10"
+            ],
+            "acEvidence": {
+              "AC1": "packages/board/test/db.test.ts::resolveDefaultDbPath is deterministic, outside the workspace, and hashed per workspace",
+              "AC2": "packages/board/test/db.test.ts::creates schema, enables foreign keys, and preserves rows across reopen",
+              "AC3": "packages/board/test/service.test.ts::createCard assigns deterministic positions and emits board.card.created after commit",
+              "AC4": "packages/board/test/service.test.ts::orders by column order, then position, then createdAt; filters apply",
+              "AC5": "packages/board/test/service.test.ts::linkSpec is queryable from both directions and emits board.spec.linked (idempotent duplicate)",
+              "AC6": "packages/board/test/spec-links.test.ts::linking, querying, and discovering leave spec files byte-identical and add no files",
+              "AC7": "packages/board/test/service.test.ts::linkSpec rejects traversal, unknown specs, and missing cards with no row and no event (AC7)",
+              "AC8": "packages/board/test/service.test.ts::invalid status leaves the card unchanged and emits no event",
+              "AC9": "packages/board/test/service.test.ts::ModuleRegistry accepts boardManifest and resolves start order",
+              "AC10": "package.json::build and test scripts include packages/board (tsc -b packages/core packages/board; node --test core+board dist tests)"
+            },
+            "summary": "Implemented packages/board: node:sqlite store with XDG-default outside-git DB path keyed by workspace hash (ECHO_BOARD_DB/explicit override), idempotent migrations with foreign keys and cascade, BoardService CRUD/move/archive/list with deterministic positions and typed board.* events emitted via the core EventBus after commit, read-only bidirectional .sdw/specs linking with containment and fail-closed validation, and boardManifest/createBoardModule registration with zero Phase 2 dependencies; added the three declared test suites (30 tests) and wired root build/test scripts to include packages/board.",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-25T07:09:56.654Z"
+          }
+        },
+        "gates": {
+          "faultInjection": {
+            "status": "skipped",
+            "reason": "disabled"
+          }
+        }
+      },
+      "artifact": null,
+      "tasks": {
+        "task-turbo": {
+          "id": "task-turbo",
+          "title": "Turbo: 00002-packages-board-sqlite-store-api-and-sdw-",
+          "status": "completed",
+          "promptPath": ".sdw/state/00002-packages-board-sqlite-store-api-and-sdw-/run-1798182153629-00002-packages-board-sqlite-st/task-task-turbo.prompt.md",
+          "evidencePath": ".sdw/state/00002-packages-board-sqlite-store-api-and-sdw-/run-1798182153629-00002-packages-board-sqlite-st/task-task-turbo.evidence.json",
+          "workingDir": ".",
+          "coveredAcs": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4",
+            "AC5",
+            "AC6",
+            "AC7",
+            "AC8",
+            "AC9",
+            "AC10"
+          ],
+          "dependencies": [],
+          "sequence": 1,
+          "dispatchedAt": "2026-12-25T07:02:43.784Z",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "commitSha": "5f79ab2756bb8560a2c3edce94392168e5bc02ac",
+          "checkpointTag": "sdw-checkpoint-run-1798182153629-00002-packages-board-sqlite-st-task-turbo",
+          "filesChanged": [
+            "package.json",
+            "packages/board/package.json",
+            "packages/board/tsconfig.json",
+            "packages/board/src/types.ts",
+            "packages/board/src/db.ts",
+            "packages/board/src/spec-links.ts",
+            "packages/board/src/service.ts",
+            "packages/board/src/module.ts",
+            "packages/board/src/index.ts",
+            "packages/board/test/db.test.ts",
+            "packages/board/test/service.test.ts",
+            "packages/board/test/spec-links.test.ts"
+          ],
+          "acIds": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4",
+            "AC5",
+            "AC6",
+            "AC7",
+            "AC8",
+            "AC9",
+            "AC10"
+          ],
+          "acEvidence": {
+            "AC1": "packages/board/test/db.test.ts::resolveDefaultDbPath is deterministic, outside the workspace, and hashed per workspace",
+            "AC2": "packages/board/test/db.test.ts::creates schema, enables foreign keys, and preserves rows across reopen",
+            "AC3": "packages/board/test/service.test.ts::createCard assigns deterministic positions and emits board.card.created after commit",
+            "AC4": "packages/board/test/service.test.ts::orders by column order, then position, then createdAt; filters apply",
+            "AC5": "packages/board/test/service.test.ts::linkSpec is queryable from both directions and emits board.spec.linked (idempotent duplicate)",
+            "AC6": "packages/board/test/spec-links.test.ts::linking, querying, and discovering leave spec files byte-identical and add no files",
+            "AC7": "packages/board/test/service.test.ts::linkSpec rejects traversal, unknown specs, and missing cards with no row and no event (AC7)",
+            "AC8": "packages/board/test/service.test.ts::invalid status leaves the card unchanged and emits no event",
+            "AC9": "packages/board/test/service.test.ts::ModuleRegistry accepts boardManifest and resolves start order",
+            "AC10": "package.json::build and test scripts include packages/board (tsc -b packages/core packages/board; node --test core+board dist tests)"
+          },
+          "summary": "Implemented packages/board: node:sqlite store with XDG-default outside-git DB path keyed by workspace hash (ECHO_BOARD_DB/explicit override), idempotent migrations with foreign keys and cascade, BoardService CRUD/move/archive/list with deterministic positions and typed board.* events emitted via the core EventBus after commit, read-only bidirectional .sdw/specs linking with containment and fail-closed validation, and boardManifest/createBoardModule registration with zero Phase 2 dependencies; added the three declared test suites (30 tests) and wired root build/test scripts to include packages/board.",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-25T07:09:56.654Z"
+        }
+      },
+      "gates": {
+        "faultInjection": {
+          "status": "skipped",
+          "reason": "disabled"
+        }
+      },
+      "dispatch": {
+        "activeTaskId": null,
+        "activeTaskIds": [],
+        "sequence": 1,
+        "dispatchedAt": null,
+        "abandonments": [],
+        "baseline": {
+          "dirty": [
+            ".sdw/specs/00002-packages-board-sqlite-store-api-and-sdw-.md"
+          ],
+          "hashes": {
+            ".sdw/specs/00002-packages-board-sqlite-store-api-and-sdw-.md": "7b4194fc7e4fccea613bbfbbb72258b3b1d3bfc3a2e6e6ba137d0c2f18fa1add"
+          },
+          "head": "8b42a773fd013c45461403906d5c91a773d6694c"
+        }
+      }
+    },
+    "5": {
+      "name": "scoring",
+      "status": "skipped",
+      "startedAt": null,
+      "completedAt": "2026-12-25T07:10:01.025Z",
+      "output": {
+        "reason": "turbo",
+        "mode": "turbo"
+      },
+      "artifact": null
+    },
+    "6": {
+      "name": "delivery_commit",
+      "status": "completed",
+      "startedAt": "2026-12-25T07:10:01.323Z",
+      "completedAt": "2026-12-25T07:10:01.618Z",
+      "output": {
+        "deliveryCommit": "8fcf5f6c4e8fc723eaec6ebde1f428b9cf28e929",
+        "deliveryCommitCreated": true
+      },
+      "artifact": null
+    },
+    "7": {
+      "name": "code_review",
+      "status": "skipped",
+      "startedAt": null,
+      "completedAt": "2026-12-25T07:10:01.622Z",
+      "output": {
+        "reason": "turbo",
+        "mode": "turbo"
+      },
+      "artifact": null
+    },
+    "8": {
+      "name": "pr_preparation",
+      "status": "in_progress",
+      "startedAt": "2026-12-25T07:10:01.625Z",
+      "completedAt": null,
+      "output": null,
+      "artifact": null
+    }
+  },
+  "errors": [],
+  "enableParallelDAG": true,
+  "parallelDag": {
+    "enabled": true,
+    "execMode": "sequential",
+    "fallbackReason": "turbo"
+  },
+  "worktreeDecision": {
+    "effective": false,
+    "source": "parallel-dag",
+    "fallbackReason": "turbo"
+  },
+  "step2": {
+    "advisory": {
+      "signals": [
+        {
+          "kind": "constitution-delivered-feature",
+          "source": "constitution",
+          "area": "core-contracts",
+          "path": ".sdw/specs/constitution.md",
+          "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
+          "snippet": "Product Constitution - core-contracts"
+        },
+        {
+          "kind": "constitution-delivered-feature",
+          "source": "constitution",
+          "area": "core-contracts",
+          "path": ".sdw/specs/constitution.md",
+          "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
+          "snippet": "00001-monorepo-skeleton-and-packages-core-modu Monorepo skeleton and packages/core module, event, and adapter contracts"
+        }
+      ]
+    }
+  }
+}
