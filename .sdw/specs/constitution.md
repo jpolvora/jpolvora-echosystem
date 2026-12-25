@@ -1,10 +1,10 @@
 # Product Constitution — jpolvora-echosystem
 <!-- sdw-constitution:managed -->
-- Updated: 2026-12-24 · Specs folded: 1 · Areas: 1
+- Updated: 2026-12-25 · Specs folded: 2 · Areas: 2
 
 ## Project summary
 
-The product is currently delivered by 1 implemented specification(s) across 1 area(s): core-contracts.
+The product is currently delivered by 2 implemented specification(s) across 2 area(s): core-contracts, project-board.
 
 ## Project architecture
 
@@ -94,9 +94,16 @@ The product is currently delivered by 1 implemented specification(s) across 1 ar
 <!-- /sdw-constitution:agent-state -->
 
 
+### project-board
+
+<!-- sdw-constitution:agent-state area:project-board -->
+<!-- /sdw-constitution:agent-state -->
+
+
 ## Implemented specs
 
 | Order | Prefix | Slug | Title | Area |
 |---|---|---|---|---|
 | 1 | 00001 | 00001-monorepo-skeleton-and-packages-core-modu | Monorepo skeleton and packages/core module, event, and adapter contracts | core-contracts |
+| 2 | 00002 | 00002-packages-board-sqlite-store-api-and-sdw- | packages/board SQLite store, API, and .sdw/specs bidirectional linking | project-board |
 <!-- /sdw-constitution:managed -->
