@@ -10,8 +10,8 @@
     "node": ">=22.20.0"
   },
   "scripts": {
-    "build": "tsc -b packages/core",
-    "test": "tsc -b packages/core && node --test packages/core/dist/test/*.test.js",
+    "build": "tsc -b packages/core packages/board",
+    "test": "tsc -b packages/core packages/board && node --test packages/core/dist/test/*.test.js packages/board/dist/test/*.test.js",
     "review": "node bin/review-dry-run.cjs",
     "review:dry": "node bin/review-dry-run.cjs"
   },

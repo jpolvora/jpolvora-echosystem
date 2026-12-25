@@ -1,16 +1,19 @@
 # Product Constitution — jpolvora-echosystem
 <!-- sdw-constitution:managed -->
-- Updated: 2026-12-24 · Specs folded: 1 · Areas: 1
+- Updated: 2026-12-25 · Specs folded: 2 · Areas: 2
 
 ## Project summary
 
-The product is currently delivered by 1 implemented specification(s) across 1 area(s): core-contracts.
+The product is currently delivered by 2 implemented specification(s) across 2 area(s): core-contracts, project-board.
 
 ## Project architecture
 
 - Binding contracts: npm workspaces monorepo; per-package ESM (`"type": "module"`) with root `"type": "commonjs"`; public API via `packages/core/src/index.ts`; `ModuleManifest`/`ModuleRegistry` lifecycle contracts; `DomainEvent`/`EventEnvelope`/`EventBus` async event contract; `AdapterDescriptor`/`MemoryAdapter`/`RunnerAdapter` transport-agnostic adapter boundaries.
 - Current replaceable stack: Node.js >=22.20 LTS standard library, TypeScript 5 with `tsc -b` project references emitting `dist/` + `.d.ts`, native `node:test`; no runtime npm dependencies in `packages/core`.
 - No custom coding agent runtime and no vendor/harness-specific coupling; external agents/CLIs integrate only through adapters.
+- Binding contracts: `@jpolvora-echosystem/board` exports public types and functions from `packages/board/src/index.ts` as ESM, imports only `@jpolvora-echosystem/core` plus Node.js built-ins, and exposes `boardManifest` with `id: "board"` and empty dependencies.
+- Current replaceable stack: TypeScript 5 project references (`tsc -b`), Node.js built-in `node:sqlite` (`DatabaseSync`), `node:test`; no extra runtime dependencies.
+- SQLite is the system of record for cards and links; `EventBus` carries typed domain events (`board.card.*`, `board.spec.*`) to consumers.
 
 ## Areas
 
@@ -94,9 +97,104 @@ The product is currently delivered by 1 implemented specification(s) across 1 ar
 <!-- /sdw-constitution:agent-state -->
 
 
+### project-board
+
+<!-- sdw-constitution:agent-state area:project-board -->
+<!-- synthesized-through: 2 -->
+## Current state
+`@jpolvora-echosystem/board` (`packages/board`) is a TypeScript ESM module providing a per-workspace SQLite-backed card board, programmatic `BoardService`, typed `board.*` events on the `packages/core` `EventBus`, read-only bidirectional links to `.sdw/specs/*.md`, and zero-dependency module registration (`boardManifest`, `id: "board"`, `dependsOn: []`). It uses Node.js built-in `node:sqlite` and stores each workspace database outside the git repository by default.
+
+## Requirements
+- `packages/board` depends only on `@jpolvora-echosystem/core` and Node.js >=22.20 built-ins, with no extra SQLite driver or Phase 2 dependency.
+- The default SQLite path resolves outside the workspace git repository under the OS user-data directory, keyed deterministically by workspace path, with explicit path and `ECHO_BOARD_DB` overrides.
+- Card mutations persist in SQLite with UTC timestamps and deterministic positions, and emit typed lifecycle events only after commit.
+- Spec references resolve inside `.sdw/specs/`, reject escapes or unknown specs, and never create, modify, rename, or delete spec files.
+- The board module registers cleanly in `ModuleRegistry` with no Phase 2 memory or orchestrator dependency.
+
+## Acceptance criteria
+- AC1: default DB path resolves outside the workspace git repo under an OS user-data directory keyed by a deterministic workspace hash.
+- AC2: new and existing databases apply idempotent schema migrations with foreign keys enabled and preserve cards and links on reopen.
+- AC3: card create, update, move, and archive persist UTC timestamps, deterministic positions, and post-commit typed events.
+- AC4: card listing filters by status, kind, priority, spec slug, and archived state, ordered deterministically by column order, position, creation time, and id.
+- AC5: spec linking stores bidirectional links, emits `board.spec.linked`, and supports queries from both card and spec sides.
+- AC6: spec linking, querying, and discovery never mutate files under `.sdw/specs/`.
+- AC7: escaping, unknown, or missing-card spec links reject without writing rows or emitting events.
+- AC8: invalid target statuses reject without altering cards or emitting events.
+- AC9: module registration starts cleanly with zero Phase 2 dependencies.
+- AC10: root `npm run build && npm test` compiles and passes the board suite.
+
+## Architecture & stack
+- Binding contracts: `@jpolvora-echosystem/board` exports public types and functions from `packages/board/src/index.ts` as ESM, imports only `@jpolvora-echosystem/core` plus Node.js built-ins, and exposes `boardManifest` with `id: "board"` and empty dependencies.
+- Current replaceable stack: TypeScript 5 project references (`tsc -b`), Node.js built-in `node:sqlite` (`DatabaseSync`), `node:test`; no extra runtime dependencies.
+- SQLite is the system of record for cards and links; `EventBus` carries typed domain events (`board.card.*`, `board.spec.*`) to consumers.
+
+## Business rules
+- Default board columns are `backlog`, `ready`, `in_progress`, `review`, `done`, configurable per service instance.
+- Cards use UTC ISO-8601 timestamps; positions increment deterministically per column on create and move.
+- Events are emitted only after the SQLite write commits and use typed event names from `BOARD_EVENTS`.
+- Invalid status values, missing cards, escaping spec paths, and unknown spec files fail closed with descriptive errors and no state mutation or event.
+- Duplicate spec links are idempotent no-ops returning the existing link without duplicate events.
+- Specification files are canonical read-only inputs; board code never modifies them.
+
+## Features / behavior
+- Schema migrations create `schema_migrations`, `cards`, and `card_spec_links` with foreign keys and cascade deletion, WAL enabled where supported.
+- `BoardService` supports card create, get, list, update, move, archive, and bidirectional spec link/unlink operations.
+- List filtering supports status/column, kind, priority, spec slug, and archived inclusion with deterministic ordering.
+- Spec helpers resolve paths with containment checks, read frontmatter summaries read-only, and discover available specs without writes.
+- Module factory creates the service lazily, registers the manifest, and closes the database on stop.
+
+## Data & state
+- Per-workspace SQLite DB defaults to `$XDG_DATA_HOME/jpolvora-echosystem/boards/<hash>.sqlite` (with platform user-data fallbacks) and refuses default paths inside the workspace repo.
+- Tables: `cards` stores card fields and archive metadata; `card_spec_links` stores normalized forward-slash spec paths and cached read-only title/status; `schema_migrations` tracks schema versions.
+- Spec discovery and summary reads are best-effort and read-only; unreadable entries are skipped.
+- Events carry cloned payloads through the core event bus and are never used as durable storage.
+
+## Interfaces
+- Database helpers: `resolveDefaultDbPath`, `openBoardDb`, `migrateBoardDb`.
+- Service API: `BoardService`, `createBoardService` with `createCard`, `getCard`, `listCards`, `updateCard`, `moveCard`, `archiveCard`, `linkSpec`, `unlinkSpec`, `getSpecsForCard`, `getCardsForSpec`, `listColumns`, `discoverSpecs`, `listSpecs`, `close`, and `dispose`.
+- Spec helpers: `resolveSpecPath`, `resolveExistingSpecPath`, `readSpecSummary`, `discoverSpecsReadOnly`, and `discoverSpecs`.
+- Module API: `boardManifest`, `createBoardModule`, `registerBoardModule`, and `BoardModule`.
+- Types/constants: `Card`, `CardStatus`, `CardKind`, `CardPriority`, `SpecLink`, `SpecSummary`, `CreateCardInput`, `UpdateCardInput`, `CardFilter`, `DEFAULT_COLUMNS`, `BOARD_EVENTS`, and board event payload types.
+
+## Configuration
+- `ECHO_BOARD_DB`: environment override for the board database path; explicit `dbPath` options take precedence.
+- `XDG_DATA_HOME`: base user-data directory on Linux for the default outside-git DB path, with platform fallbacks.
+- `DEFAULT_COLUMNS`: default ordered board columns.
+- Root build and test scripts compile and execute both `packages/core` and `packages/board`.
+
+## Constraints
+- `packages/board` keeps no runtime dependency beyond `@jpolvora-echosystem/core` and Node.js standard built-ins.
+- Never couple board code to a specific harness, AI agent, or vendor; integrate through core contracts and typed events.
+- Never write to `.sdw/specs/` from board code; enforce containment for all spec references.
+- Phase 2 memory and orchestrator modules remain out of scope.
+- Keep card transitions deterministic and validate configured columns before mutation.
+
+## Vocabulary
+- Card: a board item representing an issue, ticket, spec, or task in a column.
+- Spec link: a stored association between a card and a read-only specification file/slug.
+- Board column: an ordered status bucket from the configured columns list.
+- Event envelope: the typed event emitted via the core `EventBus` after a committed change.
+
+## Target files
+- `package.json`
+- `packages/board/package.json`
+- `packages/board/tsconfig.json`
+- `packages/board/src/types.ts`
+- `packages/board/src/db.ts`
+- `packages/board/src/spec-links.ts`
+- `packages/board/src/service.ts`
+- `packages/board/src/module.ts`
+- `packages/board/src/index.ts`
+- `packages/board/test/db.test.ts`
+- `packages/board/test/service.test.ts`
+- `packages/board/test/spec-links.test.ts`
+<!-- /sdw-constitution:agent-state -->
+
+
 ## Implemented specs
 
 | Order | Prefix | Slug | Title | Area |
 |---|---|---|---|---|
 | 1 | 00001 | 00001-monorepo-skeleton-and-packages-core-modu | Monorepo skeleton and packages/core module, event, and adapter contracts | core-contracts |
+| 2 | 00002 | 00002-packages-board-sqlite-store-api-and-sdw- | packages/board SQLite store, API, and .sdw/specs bidirectional linking | project-board |
 <!-- /sdw-constitution:managed -->

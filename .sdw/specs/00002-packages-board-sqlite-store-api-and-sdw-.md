@@ -4,10 +4,9 @@ slug: 00002-packages-board-sqlite-store-api-and-sdw-
 title: "packages/board SQLite store, API, and .sdw/specs bidirectional linking"
 source: local
 type: feature
-status: draft
+status: implemented
 specDate: 2026-12-24
 ---
-
 # packages/board SQLite store, API, and .sdw/specs bidirectional linking
 
 Goal: Deliver `packages/board`, the v1 project management module providing a SQLite-backed issue/ticket/spec card store, programmatic TypeScript API, lifecycle event emission through `packages/core`, and safe bidirectional reference links to canonical `.sdw/specs/*.md` files.
@@ -41,8 +40,8 @@ Human-owned decisions: SQLite driver is built-in `node:sqlite`; default outside-
 
 ### Steps
 
-1. Create `packages/board/package.json` (depending on `@jpolvora-echosystem/core` or workspace `packages/core` package name, using built-in `node:sqlite` so no extra SQLite runtime dependency is added) and `packages/board/tsconfig.json`.
-   Done when: `npm run build` compiles `packages/board` as TypeScript ESM against `packages/core`.
+1. Create `packages/board/package.json` (depending on `@jpolvora-echosystem/core` or workspace `packages/core` package name, using built-in `node:sqlite` so no extra SQLite runtime dependency is added) and `packages/board/tsconfig.json`. Update the root `package.json` build and test scripts so `npm run build` compiles `packages/board` and `npm test` runs its test suite.
+   Done when: `npm run build` compiles `packages/board` as TypeScript ESM against `packages/core` and `npm test` runs the `packages/board` tests from the repository root.
 2. Implement `packages/board/src/db.ts` resolving the default outside-git per-workspace SQLite DB path (keyed deterministically by workspace path hash, overridable via explicit `dbPath` option or env var), creating parent directories, opening SQLite with WAL/foreign keys enabled, and applying idempotent schema migrations for `cards`, `card_spec_links`, and `schema_migrations`.
    Done when: opening the DB creates schema tables idempotently and refuses a default resolved path inside the workspace git repo unless explicitly passed.
 3. Implement `packages/board/src/types.ts` defining `Card`, `CardStatus`, `CardPriority`, `CardKind` (`issue`, `ticket`, `spec`, `task`), `SpecLink`, `CreateCardInput`, `UpdateCardInput`, `CardFilter`, and board event types (`board.card.created`, `board.card.updated`, `board.card.moved`, `board.card.archived`, `board.spec.linked`, `board.spec.unlinked`).
@@ -57,6 +56,7 @@ Human-owned decisions: SQLite driver is built-in `node:sqlite`; default outside-
    Done when: `npm test` exits `0` with all `packages/board` tests passing using temporary DB and workspace directories.
 
 Exact files and symbols:
+- `package.json` (root build/test scripts)
 - `packages/board/package.json`
 - `packages/board/tsconfig.json`
 - `packages/board/src/types.ts` (`Card`, `CardStatus`, `CardKind`, `CardPriority`, `SpecLink`, `BOARD_EVENTS`, `DEFAULT_COLUMNS`)

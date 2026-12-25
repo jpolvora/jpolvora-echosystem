@@ -1,0 +1,83 @@
+{
+  "taskId": "task-turbo",
+  "status": "success",
+  "acIds": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", "AC8", "AC9", "AC10"],
+  "filesChanged": [
+    "package.json",
+    "packages/board/package.json",
+    "packages/board/tsconfig.json",
+    "packages/board/src/types.ts",
+    "packages/board/src/db.ts",
+    "packages/board/src/spec-links.ts",
+    "packages/board/src/service.ts",
+    "packages/board/src/module.ts",
+    "packages/board/src/index.ts",
+    "packages/board/test/db.test.ts",
+    "packages/board/test/service.test.ts",
+    "packages/board/test/spec-links.test.ts"
+  ],
+  "acEvidence": {
+    "AC1": "packages/board/test/db.test.ts::resolveDefaultDbPath is deterministic, outside the workspace, and hashed per workspace",
+    "AC2": "packages/board/test/db.test.ts::creates schema, enables foreign keys, and preserves rows across reopen",
+    "AC3": "packages/board/test/service.test.ts::createCard assigns deterministic positions and emits board.card.created after commit",
+    "AC4": "packages/board/test/service.test.ts::orders by column order, then position, then createdAt; filters apply",
+    "AC5": "packages/board/test/service.test.ts::linkSpec is queryable from both directions and emits board.spec.linked (idempotent duplicate)",
+    "AC6": "packages/board/test/spec-links.test.ts::linking, querying, and discovering leave spec files byte-identical and add no files",
+    "AC7": "packages/board/test/service.test.ts::linkSpec rejects traversal, unknown specs, and missing cards with no row and no event (AC7)",
+    "AC8": "packages/board/test/service.test.ts::invalid status leaves the card unchanged and emits no event",
+    "AC9": "packages/board/test/service.test.ts::ModuleRegistry accepts boardManifest and resolves start order",
+    "AC10": "package.json::build and test scripts include packages/board (tsc -b packages/core packages/board; node --test core+board dist tests)"
+  },
+  "exactFileWaivers": [
+    {
+      "path": "PROJECT.PRD.md",
+      "reason": "No acceptance criterion requires editing PROJECT.PRD.md: the confirmed SQLite driver, XDG/ECHO_BOARD_DB path, default columns, and discovery decisions are recorded in spec 00002 Assumptions & Open Questions (Confirmed: Yes), and the PRD still lists open questions belonging to sibling specs (e.g. REST bind host for 00003), so a partial PRD edit would leave it internally stale; intentionally left unchanged."
+    }
+  ],
+  "writeSetDeclarations": [
+    {
+      "path": "package.json",
+      "reason": "AC10 and spec Step 1 require npm run build && npm test from the repository root to compile and run the packages/board suite; the root scripts previously built and tested only packages/core, so they were extended to packages/board (tsc -b packages/core packages/board; node --test on core+board dist tests), without which the board suite would never execute from the root."
+    }
+  ],
+  "noChange": false,
+  "tests": [
+    {
+      "name": "TypeScript build of packages/core and packages/board",
+      "status": "passed",
+      "command": "./node_modules/.bin/tsc -b packages/core packages/board --force",
+      "result": "exit 0, no errors"
+    },
+    {
+      "name": "packages/board/test/db.test.ts",
+      "status": "passed",
+      "command": "node --test packages/board/dist/test/db.test.js",
+      "result": "exit 0; 6 tests pass, 0 fail"
+    },
+    {
+      "name": "packages/board/test/service.test.ts",
+      "status": "passed",
+      "command": "node --test packages/board/dist/test/service.test.js",
+      "result": "exit 0; 15 tests pass, 0 fail"
+    },
+    {
+      "name": "packages/board/test/spec-links.test.ts",
+      "status": "passed",
+      "command": "node --test packages/board/dist/test/spec-links.test.js",
+      "result": "exit 0; 9 tests pass, 0 fail"
+    },
+    {
+      "name": "packages/board combined suite (db, service, spec-links)",
+      "status": "passed",
+      "command": "node --test packages/board/dist/test/db.test.js packages/board/dist/test/service.test.js packages/board/dist/test/spec-links.test.js",
+      "result": "exit 0; 30 tests pass, 0 fail"
+    },
+    {
+      "name": "AC10 root build and test (npm run build && npm test)",
+      "status": "passed",
+      "command": "npm run build && npm test",
+      "result": "exit 0; 75 tests pass, 0 fail across packages/core and packages/board"
+    }
+  ],
+  "summary": "Implemented packages/board: node:sqlite store with XDG-default outside-git DB path keyed by workspace hash (ECHO_BOARD_DB/explicit override), idempotent migrations with foreign keys and cascade, BoardService CRUD/move/archive/list with deterministic positions and typed board.* events emitted via the core EventBus after commit, read-only bidirectional .sdw/specs linking with containment and fail-closed validation, and boardManifest/createBoardModule registration with zero Phase 2 dependencies; added the three declared test suites (30 tests) and wired root build/test scripts to include packages/board."
+}
