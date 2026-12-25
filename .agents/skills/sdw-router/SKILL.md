@@ -27,6 +27,7 @@ Always-autoloaded entrypoint and traffic controller routing agent tasks across a
 |---|---|---|
 | Project configuration, environment check, `.sdw/config.json`, dry-run | `sdw-config` | Workspace initialization and settings management |
 | Spec authoring, bugfix specs, grilling, EARS formatting, PRD index, validation, sync, archiving | `sdw-spec` | Specification lifecycle, bugfix/feature authoring, and quality gates |
+| `/sdw-spec grill <spec>` / `/sdw-spec refine <spec>` (sdw-spec grill/refine interview) | `sdw-spec` | Round-based grilling interview on a `draft` or `awaiting-approval` spec; session preparation is the read-only `grill`/`refine` CLI brief |
 | Installation health, missing skill, hybrid/global install check, workspace doctor | `sdw-doctor` | Read-only installation and workspace audit |
 | Monitor active runs/batches, watch run, `sdw-monitor`, live polling, `--until` | `sdw-monitor` | Read-only monitoring of active `sdw-run` and `sdw-batch` sessions |
 | Spec implementation, orchestration, DAG tasks, scoring, review, PR | `sdw-run` | End-to-end implementation and delivery pipeline for one specification |
@@ -38,6 +39,7 @@ Always-autoloaded entrypoint and traffic controller routing agent tasks across a
 | Project creation, new project, create a new project | `sdw-project` | Guided new-project init: `sdw-project init` scaffolds the skeleton from a one-line idea (init subcommand) |
 | Secret scanning, credentials leak check, pre-commit leak gate | `sdw-security-checks` | Pre-commit secrets and credentials leak scanner |
 | Deep working-tree code review, review fix planning, code-review | `sdw-code-review` | Standalone review, executable fix plans, and `sdw-run` Step 7 delegation |
+| Manual ad-hoc adversarial verification, verify implementation, verification plan against the current branch | `sdw-verify` | Manual read-only verification of a specification with explicit plan approval |
 | Unrecognized or general coding / conversation | *(Pass-through)* | Allows standard agent execution without intercepting |
 
 **Rules:** apply [`sdw-rules`](../sdw-rules/SKILL.md) — planning, authorization, and scope — before routing or dispatching anything.
