@@ -379,8 +379,7 @@ async function handleRequest(
       const target = pickString(body, "status", "toStatus", "to", "column", "targetStatus");
       if (!target) {
         // Missing/invalid status must not mutate state.
-        await board.moveCard(cardId, target as string);
-        return;
+        throw new HttpError(400, "status is required to move a card");
       }
       const position = body.position !== undefined ? (body.position as number) : undefined;
       const card = await board.moveCard(cardId, target, position);

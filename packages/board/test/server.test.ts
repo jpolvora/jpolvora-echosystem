@@ -255,6 +255,20 @@ describe("AC7: malformed/oversized/invalid REST requests return 4xx JSON without
     assert.equal(badMove.status, 400);
     assertErrorBody(badMove.body);
 
+    const missingMoveStatus = await jsonRequest(h.handle, `/api/cards/${card.id}/move`, postJson({}));
+    assert.equal(missingMoveStatus.status, 400);
+    assertErrorBody(missingMoveStatus.body);
+    assert.match(missingMoveStatus.body.error, /status is required/i);
+
+    const missingCardMissingStatus = await jsonRequest(
+      h.handle,
+      "/api/cards/does-not-exist/move",
+      postJson({ status: "" }),
+    );
+    assert.equal(missingCardMissingStatus.status, 400);
+    assertErrorBody(missingCardMissingStatus.body);
+    assert.match(missingCardMissingStatus.body.error, /status is required/i);
+
     const missingCardId = await jsonRequest(h.handle, "/api/links", postJson({ specRef: "00001-example-spec.md" }));
     assert.equal(missingCardId.status, 400);
     assert.match(missingCardId.body.error, /cardId is required/i);
