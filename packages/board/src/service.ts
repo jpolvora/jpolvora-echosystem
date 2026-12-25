@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { basename, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
 import { EventBus } from "@jpolvora-echosystem/core";
-import { openBoardDb, resolveDefaultDbPath } from "./db.js";
+import { openBoardDb, resolveBoardDbPath, resolveDefaultDbPath } from "./db.js";
 import {
   discoverSpecsReadOnly,
   readSpecSummary,
@@ -144,9 +144,7 @@ export class BoardService {
     this.eventBus = (options.eventBus ?? options.bus ?? new EventBus()) as BoardEventPublisher;
 
     this.dbPath = options.dbPath
-      ? options.dbPath === ":memory:"
-        ? options.dbPath
-        : resolve(options.dbPath)
+      ? resolveBoardDbPath(options.dbPath, this.workspaceRoot)
       : resolveDefaultDbPath(this.workspaceRoot);
     this.db = openBoardDb(this.dbPath);
   }

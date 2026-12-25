@@ -36,10 +36,26 @@ function homeDataDir(env: Record<string, string | undefined>): string {
 }
 
 /**
+ * Resolve a board DB path against `workspaceRoot` (portable resolution):
+ * the `{projectRoot}` token expands to the absolute workspace root, and
+ * plain relative paths (including `./data/...`) anchor to the workspace
+ * root instead of the process cwd. Absolute paths are unchanged and
+ * `:memory:` is preserved.
+ */
+export function resolveBoardDbPath(dbPath: string, workspaceRoot: string): string {
+  if (dbPath === ":memory:") return dbPath;
+  const absRoot = resolve(workspaceRoot);
+  const expanded = dbPath.split("{projectRoot}").join(absRoot);
+  return resolve(absRoot, expanded);
+}
+
+/**
  * Resolve the default outside-git SQLite path for a workspace:
  * `$XDG_DATA_HOME/jpolvora-echosystem/boards/<sha256(workspaceRoot)>.sqlite`
  * (fallback `~/.local/share/...` on Linux), overridable by an explicit
  * `override` (string path or `{ dbPath }`) or the `ECHO_BOARD_DB` env var.
+ * Overrides go through {@link resolveBoardDbPath}, so `{projectRoot}/data/...`
+ * and relative `data/...` paths resolve inside the workspace from any cwd.
  */
 export function resolveDefaultDbPath(
   workspaceRoot: string | OpenBoardDbOptions,
@@ -61,11 +77,11 @@ export function resolveDefaultDbPath(
   }
 
   if (explicit && explicit.trim() !== "") {
-    return explicit === ":memory:" ? explicit : resolve(explicit);
+    return resolveBoardDbPath(explicit, root);
   }
   const envOverride = effectiveEnv.ECHO_BOARD_DB;
   if (envOverride && envOverride.trim() !== "") {
-    return envOverride === ":memory:" ? envOverride : resolve(envOverride);
+    return resolveBoardDbPath(envOverride, root);
   }
 
   const absRoot = resolve(root);
@@ -168,7 +184,7 @@ export function openBoardDb(
 
   let resolvedPath: string;
   if (dbPath !== undefined) {
-    resolvedPath = dbPath === ":memory:" ? dbPath : resolve(dbPath);
+    resolvedPath = resolveBoardDbPath(dbPath, workspaceRoot ?? process.cwd());
   } else {
     const root = workspaceRoot ?? process.cwd();
     resolvedPath = resolveDefaultDbPath(root, undefined, env);

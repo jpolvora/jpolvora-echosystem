@@ -16,7 +16,7 @@ export type {
   SpecSummary,
   UpdateCardInput,
 } from "./types.js";
-export { openBoardDb, migrateBoardDb, resolveDefaultDbPath } from "./db.js";
+export { openBoardDb, migrateBoardDb, resolveBoardDbPath, resolveDefaultDbPath } from "./db.js";
 export type { OpenBoardDbOptions, ResolveDbPathOptions } from "./db.js";
 export {
   discoverSpecs,
