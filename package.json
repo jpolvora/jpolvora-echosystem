@@ -12,6 +12,10 @@
   "scripts": {
     "build": "tsc -b packages/core packages/board",
     "test": "tsc -b packages/core packages/board && node --test packages/core/dist/test/*.test.js packages/board/dist/test/*.test.js",
+    "prestart": "npm run build",
+    "start": "node --env-file-if-exists=.env packages/board/dist/src/cli.js serve --workspace .",
+    "predebug": "npm run build",
+    "debug": "node --inspect --env-file-if-exists=.env packages/board/dist/src/cli.js serve --workspace .",
     "review": "node bin/review-dry-run.cjs",
     "review:dry": "node bin/review-dry-run.cjs"
   },

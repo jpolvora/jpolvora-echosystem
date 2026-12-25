@@ -239,6 +239,59 @@ describe("AC3: CLI and REST share the same workspace DB", () => {
 });
 
 describe("Step 4: serve prints the listening URL and shuts down on SIGTERM", () => {
+  test("serve falls back to ECHO_BOARD_HOST and ECHO_BOARD_PORT env vars", async () => {
+    const h = makeHarness();
+    const child = spawn(
+      process.execPath,
+      [cliBinPath(), "serve", ...h.globalFlags],
+      {
+        env: { ...cleanEnv(), ECHO_BOARD_HOST: "127.0.0.1", ECHO_BOARD_PORT: "0" },
+        stdio: ["ignore", "pipe", "pipe"],
+      },
+    );
+    let stdout = "";
+    let stderr = "";
+    child.stderr.on("data", (chunk) => { stderr += String(chunk); });
+    const exitPromise = new Promise<number | null>((resolveExit) => {
+      child.on("exit", (code) => resolveExit(code));
+    });
+    try {
+      const url = await new Promise<string>((resolveUrl, rejectUrl) => {
+        const timer = setTimeout(() => rejectUrl(new Error(`timed out waiting for serve URL; stderr=${stderr} stdout=${stdout}`)), 10000);
+        child.stdout.on("data", (chunk) => {
+          stdout += String(chunk);
+          const match = stdout.match(/http:\/\/127\.0\.0\.1:\d+/);
+          if (match) {
+            clearTimeout(timer);
+            resolveUrl(match[0]);
+          }
+        });
+        child.on("exit", (code) => {
+          clearTimeout(timer);
+          rejectUrl(new Error(`serve exited early code=${code} stderr=${stderr}`));
+        });
+      });
+
+      const health = await fetch(`${url}/api/health`);
+      assert.equal(health.status, 200);
+      assert.deepEqual(await health.json(), { ok: true, status: "ok" });
+
+      child.kill("SIGTERM");
+      let exitTimer: ReturnType<typeof setTimeout> | undefined;
+      const code = await Promise.race([
+        exitPromise,
+        new Promise<null>((r) => { exitTimer = setTimeout(() => r(null), 10000); }),
+      ]);
+      if (exitTimer) clearTimeout(exitTimer);
+      assert.equal(code, 0, `serve should exit 0 on SIGTERM; stderr=${stderr}`);
+    } finally {
+      if (child.exitCode === null && !child.killed) child.kill("SIGKILL");
+      else if (child.exitCode === null) {
+        try { child.kill("SIGKILL"); } catch { /* already exiting */ }
+      }
+    }
+  });
+
   test("`serve --port 0` prints URL, serves health, exits 0 on SIGTERM", async () => {
     const h = makeHarness();
     const child = spawn(

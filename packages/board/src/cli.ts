@@ -411,8 +411,10 @@ export async function runCli(
         break;
       }
       case "serve": {
-        const host = firstString(values, "host") ?? "127.0.0.1";
-        const port = parsePort(firstString(values, "port"));
+        const envHost = process.env.ECHO_BOARD_HOST?.trim() || undefined;
+        const envPort = process.env.ECHO_BOARD_PORT?.trim() || undefined;
+        const host = firstString(values, "host") ?? envHost ?? "127.0.0.1";
+        const port = parsePort(firstString(values, "port") ?? envPort);
         const handle = await startBoardServer({ board, host, port });
         serveHandleClose = async () => { await handle.close(); };
         if (asJson) {
