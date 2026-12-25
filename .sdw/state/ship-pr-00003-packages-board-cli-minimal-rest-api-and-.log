@@ -1,0 +1,26 @@
+[sdw-ship-pr] progress log: /home/jone/source/jpolvora-echosystem/.sdw/state/ship-pr-00003-packages-board-cli-minimal-rest-api-and-.log
+[sdw-ship-pr] Evaluating pre-PR requirements...
+[sdw-ship-pr] Evaluating security leak checks...
+[sdw-ship-pr] Run-state gate skipped: --run-id not supplied (standalone ship).
+[sdw-ship-pr] No prepare obligations discovered.
+[sdw-ship-pr] prePrBoard skipped: prePrCommand - prePrCommand is not configured
+[sdw-ship-pr] prePrBoard skipped: build - requiredBuild is false
+[sdw-ship-pr] prePrBoard skipped: tests - runAllTests is false
+[sdw-ship-pr] prePrBoard pass: security - sdw-security-checks found no blocking leak
+[sdw-ship-pr] prePrBoard pass: constitution - sdw-project update --spec 00003-packages-board-cli-minimal-rest-api-and- exited 0
+[sdw-ship-pr] prePrBoard skipped: runState - --run-id not supplied (standalone ship)
+[sdw-ship-pr] prePrBoard pass: discovery - no prepare obligations discovered
+[sdw-ship-pr] Pre-PR board:
+| Check | Status | Evidence |
+| --- | --- | --- |
+| prePrCommand | skipped | prePrCommand is not configured |
+| build | skipped | requiredBuild is false |
+| tests | skipped | runAllTests is false |
+| security | pass | sdw-security-checks found no blocking leak |
+| constitution | pass | sdw-project update --spec 00003-packages-board-cli-minimal-rest-api-and- exited 0 |
+| runState | skipped | --run-id not supplied (standalone ship) |
+| discovery | pass | no prepare obligations discovered |
+[sdw-ship-pr] Working tree is dirty; commit skipped (no approved or run-scoped file is currently dirty).
+[sdw-ship-pr] Pushing branch fix/00003-move-status-guard to remote origin...
+[sdw-ship-pr] Preparing pull request via github...
+[sdw-ship-pr] Pull request created: https://github.com/jpolvora/jpolvora-echosystem/pull/6
