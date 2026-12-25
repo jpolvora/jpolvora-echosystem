@@ -4,10 +4,9 @@ slug: 00003-packages-board-cli-minimal-rest-api-and-
 title: "packages/board CLI, minimal REST API, and lightweight HTML board UI"
 source: local
 type: feature
-status: draft
+status: implemented
 specDate: 2026-12-24
 ---
-
 # packages/board CLI, minimal REST API, and lightweight HTML board UI
 
 Goal: Deliver the three v1 user- and agent-facing interfaces over `packages/board` — a deterministic CLI, a minimal REST API, and a lightweight HTML board UI served from the same process — all backed by the single per-workspace SQLite database and `BoardService` API defined in specification `00002`.
@@ -113,10 +112,10 @@ Exact files and symbols:
 
 | Assumption | Chosen default | Rationale | Confirmed |
 |------------|----------------|-----------|-----------|
-| REST server bind host default | `127.0.0.1` (overridable via `--host`) | Safe loopback default for local-first v1 without auth | No |
-| REST server default port | `4310` (overridable via `--port`; `0` allowed for tests) | Avoids clashing with common `3000`/`8080` dev servers | No |
-| HTTP layer | Node.js `node:http` stdlib | Zero extra runtime dependencies; tiny route surface | No |
-| Frontend rendering | Single self-contained HTML/CSS/JS string served by `renderBoardHtml()` | Zero build pipeline, zero CDN requests, works offline | No |
+| REST server bind host default | `127.0.0.1` (overridable via `--host`) | Safe loopback default for local-first v1 without auth | Yes |
+| REST server default port | `4310` (overridable via `--port`; `0` allowed for tests) | Avoids clashing with common `3000`/`8080` dev servers | Yes |
+| HTTP layer | Node.js `node:http` stdlib | Zero extra runtime dependencies; tiny route surface | Yes |
+| Frontend rendering | Single self-contained HTML/CSS/JS string served by `renderBoardHtml()` | Zero build pipeline, zero CDN requests, works offline | Yes |
 
 ## Definition of Ready (DoR)
 
