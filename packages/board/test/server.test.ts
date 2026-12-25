@@ -443,3 +443,97 @@ describe("00004 AC1/AC2/AC5: GET / serves the dashboard with exact summary count
     assertLabelCount(summary, ["Discovered specs", "Specs discovered", "Spec count", "Specs"], 1, "discovered spec count");
   });
 });
+
+describe("00004 AC9/AC6/AC7: GET / served empties and move/link client calls (producer-derived)", () => {
+  // Producer-derived expectations: cards and links are created through the
+  // named REST producer (POST /api/cards, POST /api/cards/:id/links on
+  // BoardService), so which columns are empty and which endpoints the
+  // served script must call are exact, independently known values.
+  const COLUMNS_00004 = ["backlog", "ready", "in_progress", "review", "done"];
+  const EMPTY_STATE_TEXT_00004 = "No cards in this column yet";
+
+  function servedColumnSections(html: string): { status: string; body: string }[] {
+    const clean = html
+      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[\s\S]*?<\/style>/gi, " ");
+    return [...clean.matchAll(/<section\b[^>]*data-status\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/section>/gi)]
+      .map((m) => ({ status: m[1], body: m[2] }));
+  }
+
+  function servedScriptOf(html: string): string {
+    const match = html.match(/<script\b[^>]*>([\s\S]*?)<\/script>/i);
+    assert.ok(match, "GET / must serve an inline client script");
+    return match[1];
+  }
+
+  test("AC9: GET / shows the exact empty-state placeholder inside each REST-empty column, and not in the populated one", async () => {
+    const h = await makeHarness();
+    const created = await jsonRequest(h.handle, "/api/cards", postJson({ title: "Served backlog card", status: "backlog" }));
+    assert.equal(created.status, 201);
+
+    const res = await fetch(`${h.handle.url}/`);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+
+    const sections = servedColumnSections(html);
+    assert.deepEqual(sections.map((s) => s.status), COLUMNS_00004);
+    for (const section of sections) {
+      if (section.status === "backlog") {
+        assert.ok(section.body.includes("Served backlog card"), "backlog must show the REST-created card");
+        assert.ok(!section.body.includes("empty-state"), "populated backlog column must not contain the empty-state placeholder");
+      } else {
+        assert.ok(
+          section.body.includes("empty-state") && section.body.includes(EMPTY_STATE_TEXT_00004),
+          `${section.status} column (no REST-created active cards) must contain the exact empty-state placeholder "${EMPTY_STATE_TEXT_00004}" inside that column`,
+        );
+        assert.ok(!/<li[^>]*class\s*=\s*["']card(?:["'\s]|$)/.test(section.body), `${section.status} column must not contain a card element`);
+      }
+    }
+  });
+
+  test("AC6/AC7: served GET / script posts move/link and deletes links with form-selected values, refreshing after each", async () => {
+    const h = await makeHarness();
+    const created = await jsonRequest(h.handle, "/api/cards", postJson({ title: "Served move card", status: "backlog" }));
+    assert.equal(created.status, 201);
+    const linked = await jsonRequest(h.handle, `/api/cards/${created.body.id}/links`, postJson({ specRef: "00001-example-spec" }));
+    assert.equal(linked.status, 201);
+
+    const res = await fetch(`${h.handle.url}/`);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    const script = servedScriptOf(html);
+
+    const moveIdx = script.search(/\/move["'`]/);
+    assert.ok(moveIdx >= 0, "served script must call the move endpoint");
+    const moveSegment = script.slice(Math.max(0, moveIdx - 900), moveIdx + 1800);
+    assert.match(moveSegment, /method\s*:\s*["']POST["']/, "served move request must use POST");
+    assert.ok(
+      /status\s*:\s*[\w.$[\]"']+\.value/.test(moveSegment),
+      "served move payload must send the selected status (status: <select>.value)",
+    );
+    assert.ok(/\bload\s*\(/.test(script.slice(moveIdx, moveIdx + 1200)), "served move must refresh the board after success");
+
+    const linkIdxs = [...script.matchAll(/\/links["'`]/g)].map((m) => m.index);
+    const linkIdx = linkIdxs.find((idx) => /method\s*:\s*["']POST["']/.test(script.slice(idx, idx + 500)));
+    assert.ok(linkIdx !== undefined, "served script must call POST /api/cards/:id/links");
+    const linkSegment = script.slice(Math.max(0, linkIdx - 900), linkIdx + 1800);
+    assert.ok(
+      /specRef\s*:\s*[\w.$[\]"']+\.value/.test(linkSegment),
+      "served link payload must send the selected specRef (specRef: <select>.value)",
+    );
+    assert.ok(/\bload\s*\(/.test(script.slice(linkIdx, linkIdx + 1200)), "served link must refresh the board after success");
+
+    const deleteIdx = script.search(/DELETE/);
+    assert.ok(deleteIdx >= 0, "served script must call DELETE to unlink");
+    const deleteSegment = script.slice(Math.max(0, deleteIdx - 900), deleteIdx + 1800);
+    assert.ok(
+      /\/links\//.test(deleteSegment) && /encodeURIComponent/.test(deleteSegment),
+      "served unlink must call DELETE /api/cards/:id/links/:specSlug with encoded segments",
+    );
+    assert.ok(/\bload\s*\(/.test(script.slice(deleteIdx, deleteIdx + 1200)), "served unlink must refresh the board after success");
+
+    // The badge linked through REST is the unlink target in served markup.
+    assert.ok(html.includes("00001-example-spec"), "GET / must display the REST-linked spec badge");
+    assert.ok(html.includes("unlink-spec-button"), "GET / must render the unlink control for the linked badge");
+  });
+});
