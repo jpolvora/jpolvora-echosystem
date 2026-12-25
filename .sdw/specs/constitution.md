@@ -191,6 +191,93 @@ The product is currently delivered by 2 implemented specification(s) across 2 ar
 <!-- /sdw-constitution:agent-state -->
 
 
+### board-interfaces
+
+<!-- sdw-constitution:agent-state area:board-interfaces -->
+<!-- synthesized-through: 3 -->
+## Current state
+`packages/board` exposes three thin interfaces over `BoardService` against the same per-workspace SQLite database: a deterministic CLI (`runCli` with a `board` bin), a minimal `node:http` REST server (`createBoardServer`, `startBoardServer`) that binds to loopback `127.0.0.1` by default on port `4310`, and a dependency-free inline HTML board UI (`renderBoardHtml`, `escapeHtml`). No frontend build step, SPA framework, or external CDN is used.
+
+## Requirements
+- CLI supports `list`, `create`, `show`, `update`, `move`, `archive`, `link`, `unlink`, `specs`, and `serve` with `--workspace`, `--db`, and `--json`.
+- REST server exposes `GET /`, `GET /api/health`, `GET /api/columns`, `GET /api/specs`, card CRUD/move/archive endpoints, and link/unlink endpoints with consistent HTTP status codes.
+- HTML board renders columns, cards, create-card form, move controls, and linked-spec badges with safe text escaping and no external dependencies.
+- CLI, REST API, and UI share one `BoardService`/SQLite state so mutations are immediately visible across interfaces.
+- Errors are consistent: CLI prints descriptive stderr and exits `1`; REST returns JSON `{ error }` with appropriate `4xx` status and never exposes raw stack traces.
+
+## Acceptance criteria
+- AC1: CLI commands delegate to `BoardService` and return exit `0` on success.
+- AC2: `--json` writes valid machine-readable JSON to stdout with no prose.
+- AC3: CLI and REST mutations on the same workspace DB are immediately visible to each other.
+- AC4: server defaults to strict loopback `127.0.0.1` and exposes health, columns, specs, and card endpoints.
+- AC5: `GET /` returns `200 text/html` lightweight board UI with columns, cards, create/move controls, and linked specs, with zero CDN/frontend build dependencies.
+- AC6: HTML rendering escapes card titles, descriptions, and spec references so untrusted strings cannot inject markup.
+- AC7: malformed JSON, oversized bodies, invalid statuses, missing cards, and escaping spec references return `4xx` JSON errors without crashing or mutating state.
+- AC8: unknown CLI flags, missing arguments, or service validation errors write descriptive stderr and exit `1`.
+- AC9: root `npm run build && npm test` passes the CLI, REST, and UI suites.
+
+## Architecture & stack
+- Binding contracts: package exports from `packages/board/src/index.ts` expose `runCli`, `createBoardServer`, `startBoardServer`, `renderBoardHtml`, and `escapeHtml`; package `bin` entry exposes `board`.
+- Current replaceable stack: Node.js built-ins only (`node:util` `parseArgs`, `node:http`, `node:url`, `node:path`); inline HTML/CSS/vanilla JS; native `node:test`; no frontend bundler or runtime dependency added.
+- Interfaces are thin adapters: CLI and REST call `BoardService` methods directly, and the UI fetches `/api/*` endpoints.
+
+## Business rules
+- CLI success exits `0`; validation, usage, or not-found errors write stderr and exit `1`.
+- `--json` output is pure structured data with no extra prose.
+- Server defaults to loopback `127.0.0.1`; non-loopback binding requires an explicit `--host` or option.
+- Request bodies are capped at the configured limit (default 1 MiB); malformed or oversized bodies fail with `4xx` JSON.
+- HTML rendering uses text escaping for untrusted content and client-side DOM uses `textContent`, never `innerHTML` for untrusted data.
+- All interfaces read and write the same per-workspace SQLite state through `BoardService`; no second store exists.
+
+## Features / behavior
+- CLI commands manage cards, links, and spec discovery with text or JSON output; `serve` starts the HTTP server and handles `SIGINT`/`SIGTERM` with graceful close.
+- Server handles health, columns, spec discovery, card list/create/get/update/move/archive, and link/unlink routes; `port: 0` supports ephemeral test ports.
+- UI renders board columns, card cards with linked spec badges, a create-card form, and move controls using fetch calls to the REST API.
+- CLI accepts leading global flags and optional `card`/`cards` group words; error responses map to consistent HTTP status codes.
+
+## Data & state
+- No separate persistence: CLI, server, and UI operate through `BoardService` and its SQLite database path resolution.
+- Server reads request bodies in bounded memory and closes owned board handles on server close.
+- Spec lists and card links come from read-only discovery and existing `BoardService` queries; UI state is fetched from `/api/*` on load.
+- Config overrides (`--workspace`, `--db`) select the workspace root and SQLite path per invocation.
+
+## Interfaces
+- `runCli`, `CliWriter`, `RunCliOptions`; command entry installed as the `board` bin.
+- `createBoardServer`, `startBoardServer`, `BoardServerOptions`, `StartedBoardServer`, `BoardServerHandle`.
+- `renderBoardHtml`, `escapeHtml`, `BoardLikeForUi`, `RenderBoardHtmlOptions`.
+- `DEFAULT_BOARD_HOST`, `DEFAULT_BOARD_PORT`, `DEFAULT_BODY_LIMIT`.
+- REST error shape `{ error: string }`; CLI exit codes `0` and `1`.
+
+## Configuration
+- `DEFAULT_BOARD_HOST`: default bind host `127.0.0.1`, overridable with `--host` or server option.
+- `DEFAULT_BOARD_PORT`: default listen port `4310`, overridable with `--port` or server option (`0` for ephemeral ports).
+- `DEFAULT_BODY_LIMIT`: default request body cap of 1 MiB, overridable with `bodyLimit`, `maxBodyBytes`, `bodySizeLimit`, or `limit`.
+- CLI flags `--workspace` and `--db` select the workspace root and SQLite path; `--json` selects machine output.
+
+## Constraints
+- Keep the interface layer thin over `BoardService`; never duplicate SQL or business rules in CLI, REST, or UI handlers.
+- Use only Node.js standard library and vanilla static HTML/CSS/JS; no SPA framework, bundler, or external CDN.
+- Default to loopback binding; no authentication or TLS termination in v1.
+- Never expose raw stack traces to HTTP clients and never mutate `.sdw/specs/*.md` from interfaces.
+- Phase 2 real-time telemetry, workers, or orchestration remain out of scope.
+
+## Vocabulary
+- Board CLI: deterministic terminal interface over `BoardService` supporting text and JSON output.
+- Board server: minimal loopback-default HTTP API and static UI host for the board.
+- Board UI: single self-contained HTML/CSS/JS view rendered by `renderBoardHtml` and fetching `/api/*`.
+- Interface adapter: CLI, REST, or UI layer that delegates state changes to `BoardService`.
+
+## Target files
+- `packages/board/package.json`
+- `packages/board/src/cli.ts`
+- `packages/board/src/server.ts`
+- `packages/board/src/ui.ts`
+- `packages/board/src/index.ts`
+- `packages/board/test/cli.test.ts`
+- `packages/board/test/server.test.ts`
+<!-- /sdw-constitution:agent-state -->
+
+
 ## Implemented specs
 
 | Order | Prefix | Slug | Title | Area |
