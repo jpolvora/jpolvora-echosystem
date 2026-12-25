@@ -42,9 +42,35 @@ const CLIENT_JS = `
     if (text !== undefined) node.textContent = text;
     return node;
   }
+  function showError(message) {
+    var live = document.getElementById("status-live");
+    if (live) live.textContent = message ? String(message) : "Request failed.";
+  }
+  async function requestJson(url, options) {
+    var res = await fetch(url, options);
+    var data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok) {
+      throw new Error(data && data.error ? data.error : "Request failed (" + res.status + ")");
+    }
+    return data;
+  }
+  function updateSummary(activeCards, specs) {
+    var total = document.getElementById("summary-total");
+    if (total) total.textContent = String(activeCards.length);
+    var specCount = document.getElementById("summary-specs");
+    if (specCount) specCount.textContent = String((specs || []).length);
+    var counters = document.querySelectorAll("[data-column-count]");
+    counters.forEach(function (node) {
+      var column = node.getAttribute("data-column-count");
+      node.textContent = String(activeCards.filter(function (c) { return c.status === column; }).length);
+    });
+  }
   function render(columns, cards, linksByCard, specs) {
     var root = document.getElementById("columns");
     if (!root) return;
+    var activeCards = (cards || []).filter(function (c) { return !c.archived; });
+    updateSummary(activeCards, specs);
     root.replaceChildren();
     var specRoot = document.getElementById("specs");
     if (specRoot) {
@@ -52,7 +78,7 @@ const CLIENT_JS = `
       if (specList) {
         specList.replaceChildren();
         (specs || []).forEach(function (spec) {
-          specList.appendChild(el("li", "spec-item", spec.slug + " - " + spec.title));
+          specList.appendChild(el("li", "spec-item", spec.slug + " - " + (spec.title || "")));
         });
       }
     }
@@ -61,7 +87,11 @@ const CLIENT_JS = `
       section.setAttribute("data-status", column);
       section.appendChild(el("h2", "column-title", column));
       var list = el("ul", "card-list");
-      cards.filter(function (c) { return c.status === column; }).forEach(function (card) {
+      var columnCards = activeCards.filter(function (c) { return c.status === column; });
+      if (columnCards.length === 0) {
+        list.appendChild(el("li", "empty-state", "No cards in this column yet"));
+      }
+      columnCards.forEach(function (card) {
         var item = el("li", "card");
         item.setAttribute("data-card-id", card.id);
         item.appendChild(el("span", "card-title", card.title));
@@ -69,7 +99,24 @@ const CLIENT_JS = `
         item.appendChild(el("span", "card-meta", card.kind + " / " + card.priority + " / " + card.status));
         var links = linksByCard[card.id] || [];
         links.forEach(function (link) {
-          item.appendChild(el("span", "spec-link", link.specSlug || link.slug || link.specPath));
+          var slug = link.specSlug || link.slug || link.specPath || "";
+          item.appendChild(el("span", "spec-link", slug));
+          var unlink = document.createElement("button");
+          unlink.type = "button";
+          unlink.className = "unlink-spec-button";
+          unlink.textContent = "Unlink";
+          unlink.setAttribute("data-card-id", card.id);
+          unlink.setAttribute("data-spec-slug", slug);
+          unlink.addEventListener("click", async function () {
+            try {
+              await requestJson("/api/cards/" + encodeURIComponent(card.id) + "/links/" + encodeURIComponent(slug), { method: "DELETE" });
+            } catch (error) {
+              showError(error && error.message ? error.message : String(error));
+              return;
+            }
+            load().catch(function (error) { showError(error && error.message ? error.message : String(error)); });
+          });
+          item.appendChild(unlink);
         });
         var form = document.createElement("form");
         form.className = "move-card-form";
@@ -87,15 +134,51 @@ const CLIENT_JS = `
         button.type = "submit";
         form.appendChild(select);
         form.appendChild(button);
-        form.addEventListener("submit", function (event) {
+        form.addEventListener("submit", async function (event) {
           event.preventDefault();
-          fetch("/api/cards/" + encodeURIComponent(card.id) + "/move", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ status: select.value })
-          }).then(load).catch(function () {});
+          try {
+            await requestJson("/api/cards/" + encodeURIComponent(card.id) + "/move", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ status: select.value })
+            });
+          } catch (error) {
+            showError(error && error.message ? error.message : String(error));
+            return;
+          }
+          load().catch(function (error) { showError(error && error.message ? error.message : String(error)); });
         });
         item.appendChild(form);
+        var linkForm = document.createElement("form");
+        linkForm.className = "link-spec-form";
+        linkForm.setAttribute("data-card-id", card.id);
+        var linkSelect = document.createElement("select");
+        linkSelect.name = "specRef";
+        (specs || []).forEach(function (spec) {
+          var specOpt = document.createElement("option");
+          specOpt.value = spec.slug;
+          specOpt.textContent = spec.slug;
+          linkSelect.appendChild(specOpt);
+        });
+        var linkButton = el("button", "link-spec-button", "Link spec");
+        linkButton.type = "submit";
+        linkForm.appendChild(linkSelect);
+        linkForm.appendChild(linkButton);
+        linkForm.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          try {
+            await requestJson("/api/cards/" + encodeURIComponent(card.id) + "/links", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ specRef: linkSelect.value })
+            });
+          } catch (error) {
+            showError(error && error.message ? error.message : String(error));
+            return;
+          }
+          load().catch(function (error) { showError(error && error.message ? error.message : String(error)); });
+        });
+        item.appendChild(linkForm);
         list.appendChild(item);
       });
       section.appendChild(list);
@@ -103,17 +186,17 @@ const CLIENT_JS = `
     });
   }
   async function load() {
-    var colsData = await (await fetch("/api/columns")).json();
+    var colsData = await requestJson("/api/columns");
     var columns = Array.isArray(colsData) ? colsData : (colsData.columns || []);
-    var cardsData = await (await fetch("/api/cards?includeArchived=true")).json();
+    var cardsData = await requestJson("/api/cards?includeArchived=true");
     var cards = Array.isArray(cardsData) ? cardsData : (cardsData.cards || []);
-    var specsData = await (await fetch("/api/specs")).json();
+    var specsData = await requestJson("/api/specs");
     var specs = Array.isArray(specsData) ? specsData : (specsData.specs || []);
     var linksByCard = {};
-    await Promise.all(cards.map(async function (card) {
+    var activeCards = cards.filter(function (c) { return !c.archived; });
+    await Promise.all(activeCards.map(async function (card) {
       try {
-        var res = await fetch("/api/cards/" + encodeURIComponent(card.id) + "/links");
-        var data = await res.json();
+        var data = await requestJson("/api/cards/" + encodeURIComponent(card.id) + "/links");
         linksByCard[card.id] = Array.isArray(data) ? data : (data.links || []);
       } catch (e) { linksByCard[card.id] = []; }
     }));
@@ -121,24 +204,72 @@ const CLIENT_JS = `
   }
   var createForm = document.getElementById("create-card-form");
   if (createForm) {
-    createForm.addEventListener("submit", function (event) {
+    createForm.addEventListener("submit", async function (event) {
       event.preventDefault();
       var formData = new FormData(createForm);
-      fetch("/api/cards", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: String(formData.get("title") || ""),
-          description: String(formData.get("description") || ""),
-          status: String(formData.get("status") || ""),
-          kind: String(formData.get("kind") || "issue"),
-          priority: String(formData.get("priority") || "medium")
-        })
-      }).then(function () { createForm.reset(); return load(); }).catch(function () {});
+      try {
+        await requestJson("/api/cards", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: String(formData.get("title") || ""),
+            description: String(formData.get("description") || ""),
+            status: String(formData.get("status") || ""),
+            kind: String(formData.get("kind") || "issue"),
+            priority: String(formData.get("priority") || "medium")
+          })
+        });
+        createForm.reset();
+      } catch (error) {
+        showError(error && error.message ? error.message : String(error));
+        return;
+      }
+      load().catch(function (error) { showError(error && error.message ? error.message : String(error)); });
     });
   }
-  load().catch(function () {});
+  load().catch(function (error) { showError(error && error.message ? error.message : String(error)); });
 })();
+`;
+
+const DASHBOARD_CSS = `
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:system-ui,sans-serif;background:#f3f5f7;color:#17202a;line-height:1.45}
+.dashboard-header{background:#17202a;color:#f8fafc;padding:1.5rem 1rem}
+.dashboard-header h1{margin:0 0 1rem;font-size:1.75rem}
+.summary h2{margin:0 0 .5rem;font-size:1rem}
+.summary-list{display:flex;flex-wrap:wrap;gap:.75rem;list-style:none;margin:0;padding:0}
+.summary-list li{background:#243447;border-radius:.5rem;padding:.5rem .75rem}
+.stat-value{font-weight:700}
+.live-region{margin:0;padding:.5rem 1rem;color:#b91c1c;font-weight:600}
+.live-region:empty{display:none}
+.dashboard-main{padding:1rem}
+.create-card-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;background:#fff;border:1px solid #d5dce3;border-radius:.75rem;padding:1rem;margin-bottom:1rem}
+label{display:flex;flex-direction:column;gap:.25rem;font-weight:600}
+input,select,button{font:inherit}
+input,select{max-width:100%;padding:.4rem;border:1px solid #9aa8b5;border-radius:.375rem;background:#fff;color:inherit}
+button{cursor:pointer;border:1px solid #2563eb;background:#2563eb;color:#fff;border-radius:.375rem;padding:.4rem .75rem}
+button:hover{background:#1d4ed8}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.columns{display:flex;gap:1rem;align-items:flex-start;overflow-x:auto;padding-bottom:1rem}
+.column{flex:0 0 17rem;min-width:16rem;background:#e9eef2;border-radius:.75rem;padding:.75rem}
+.column-title{margin:0 0 .75rem;font-size:1.05rem}
+.card-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.75rem}
+.card{background:#fff;border:1px solid #d5dce3;border-radius:.5rem;padding:.75rem;display:flex;flex-direction:column;gap:.4rem}
+.card-title{font-weight:700;overflow-wrap:anywhere}
+.card-description{margin:0;overflow-wrap:anywhere}
+.card-meta,.empty-state{color:#52606d;font-size:.875rem}
+.spec-link{background:#dbeafe;padding:0 .25rem;border-radius:.25rem;overflow-wrap:anywhere}
+.unlink-spec-button{background:#fff;color:#b91c1c;border-color:#b91c1c;padding:.15rem .5rem}
+.specs-panel{margin-top:1rem}
+.spec-item{overflow-wrap:anywhere}
+@media (max-width:640px){
+.columns{flex-direction:column;overflow-x:hidden;align-items:stretch}
+.column{flex:none;width:100%;min-width:0}
+.create-card-form{flex-direction:column;align-items:stretch}
+.summary-list{flex-direction:column}
+.dashboard-header,.dashboard-main{padding:1rem}
+}
 `;
 
 export function renderBoardHtml(
@@ -180,12 +311,14 @@ export function renderBoardHtml(
     }
   }
 
+  const activeCards = cards.filter((c) => !c.archived);
+
   const linksByCardId: Record<string, readonly SpecLink[]> = {
     ...(options.linksByCardId ?? {}),
     ...(options.links ?? {}),
   };
   if (board?.getSpecsForCard) {
-    for (const card of cards) {
+    for (const card of activeCards) {
       if (!linksByCardId[card.id]) {
         try {
           linksByCardId[card.id] = board.getSpecsForCard(card.id);
@@ -196,23 +329,33 @@ export function renderBoardHtml(
     }
   }
 
-  // Include any non-default column present on cards, preserving order.
-  const extraColumns = [...new Set(cards.map((c) => c.status))].filter(
+  // Include any non-default column present on active cards, preserving order.
+  const extraColumns = [...new Set(activeCards.map((c) => c.status))].filter(
     (s) => !columns.includes(s),
   );
   const allColumns = [...columns, ...extraColumns];
 
+  const specOptions = specs
+    .map(
+      (spec) =>
+        `<option value="${escapeHtml(spec.slug)}">${escapeHtml(spec.slug)}</option>`,
+    )
+    .join("");
+
   const columnHtml = allColumns
     .map((column) => {
-      const columnCards = cards.filter((c) => c.status === column);
+      const columnCards = activeCards.filter((c) => c.status === column);
       const cardsHtml = columnCards
         .map((card) => {
           const links = linksByCardId[card.id] ?? [];
           const badges = links
-            .map(
-              (link) =>
-                `<span class="spec-link">${escapeHtml(link.specSlug || link.slug || link.specPath)}</span>`,
-            )
+            .map((link) => {
+              const slug = link.specSlug || link.slug || link.specPath;
+              return [
+                `<span class="spec-link">${escapeHtml(slug)}</span>`,
+                `<button type="button" class="unlink-spec-button" data-card-id="${escapeHtml(card.id)}" data-spec-slug="${escapeHtml(slug)}">Unlink</button>`,
+              ].join(" ");
+            })
             .join(" ");
           const optionsHtml = allColumns
             .map(
@@ -229,11 +372,15 @@ export function renderBoardHtml(
             `<span class="card-meta">${escapeHtml(card.kind)} / ${escapeHtml(card.priority)} / ${escapeHtml(card.status)}</span>`,
             badges ? `<span class="card-specs">${badges}</span>` : "",
             `<form class="move-card-form" data-card-id="${escapeHtml(card.id)}"><label>Move to <select name="status">${optionsHtml}</select></label><button type="submit" class="move-card-button">Move</button></form>`,
+            `<form class="link-spec-form" data-card-id="${escapeHtml(card.id)}"><label>Link spec <select name="specRef">${specOptions}</select></label><button type="submit" class="link-spec-button">Link spec</button></form>`,
             `</li>`,
           ].join("");
         })
         .join("");
-      return `<section class="column" data-status="${escapeHtml(column)}"><h2 class="column-title">${escapeHtml(column)}</h2><ul class="card-list">${cardsHtml}</ul></section>`;
+      const bodyHtml =
+        cardsHtml ||
+        `<li class="empty-state">No cards in this column yet</li>`;
+      return `<section class="column" data-status="${escapeHtml(column)}"><h2 class="column-title">${escapeHtml(column)}</h2><ul class="card-list">${bodyHtml}</ul></section>`;
     })
     .join("");
 
@@ -248,16 +395,36 @@ export function renderBoardHtml(
     .map((col) => `<option value="${escapeHtml(col)}">${escapeHtml(col)}</option>`)
     .join("");
 
+  const perColumnStats = allColumns
+    .map((column) => {
+      const count = activeCards.filter((c) => c.status === column).length;
+      return `<li><span class="stat-label">${escapeHtml(column)}</span>: <span class="stat-value" data-column-count="${escapeHtml(column)}">${count}</span></li>`;
+    })
+    .join("");
+
   return [
     "<!doctype html>",
     '<html lang="en">',
     "<head>",
     '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
     "<title>Board</title>",
-    "<style>body{font-family:system-ui,sans-serif;margin:1rem}.columns{display:flex;gap:1rem;flex-wrap:wrap}.column{min-width:12rem}.card{border:1px solid #888;padding:.5rem;margin:.5rem 0;list-style:none}.spec-link{background:#ddd;padding:0 .25rem}</style>",
+    `<style>${DASHBOARD_CSS}</style>`,
     "</head>",
     "<body>",
+    '<header class="dashboard-header">',
     "<h1>Board</h1>",
+    '<section class="summary stats" aria-label="Board summary statistics">',
+    '<h2 class="summary-title">Summary statistics</h2>',
+    '<ul class="summary-list">',
+    `<li><span class="stat-label">Total active cards</span>: <span class="stat-value" id="summary-total">${activeCards.length}</span></li>`,
+    `<li><span class="stat-label">Discovered specs</span>: <span class="stat-value" id="summary-specs">${specs.length}</span></li>`,
+    perColumnStats,
+    "</ul>",
+    "</section>",
+    "</header>",
+    '<p id="status-live" class="live-region" role="status" aria-live="polite"></p>',
+    '<main class="dashboard-main">',
     '<form id="create-card-form" class="create-card-form">',
     '<label>Title <input name="title" required></label>',
     '<label>Description <input name="description"></label>',
@@ -266,8 +433,9 @@ export function renderBoardHtml(
     '<label>Priority <input name="priority" value="medium"></label>',
     '<button type="submit">Create card</button>',
     "</form>",
-    `<section id="columns" class="columns">${columnHtml}</section>`,
-    `<section id="specs"><h2>Specs</h2><ul>${specsHtml}</ul></section>`,
+    `<section id="columns" class="columns" aria-label="Board columns">${columnHtml}</section>`,
+    `<section id="specs" class="specs-panel"><h2>Specs</h2><ul>${specsHtml}</ul></section>`,
+    "</main>",
     `<script>${CLIENT_JS}</script>`,
     "</body>",
     "</html>",
