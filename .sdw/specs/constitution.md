@@ -1,10 +1,10 @@
 # Product Constitution — jpolvora-echosystem
 <!-- sdw-constitution:managed -->
-- Updated: 2026-12-25 · Specs folded: 2 · Areas: 2
+- Updated: 2026-12-25 · Specs folded: 3 · Areas: 3
 
 ## Project summary
 
-The product is currently delivered by 2 implemented specification(s) across 2 area(s): core-contracts, project-board.
+The product is currently delivered by 3 implemented specification(s) across 3 area(s): core-contracts, project-board, board-interfaces.
 
 ## Project architecture
 
@@ -14,6 +14,9 @@ The product is currently delivered by 2 implemented specification(s) across 2 ar
 - Binding contracts: `@jpolvora-echosystem/board` exports public types and functions from `packages/board/src/index.ts` as ESM, imports only `@jpolvora-echosystem/core` plus Node.js built-ins, and exposes `boardManifest` with `id: "board"` and empty dependencies.
 - Current replaceable stack: TypeScript 5 project references (`tsc -b`), Node.js built-in `node:sqlite` (`DatabaseSync`), `node:test`; no extra runtime dependencies.
 - SQLite is the system of record for cards and links; `EventBus` carries typed domain events (`board.card.*`, `board.spec.*`) to consumers.
+- Binding contracts: package exports from `packages/board/src/index.ts` expose `runCli`, `createBoardServer`, `startBoardServer`, `renderBoardHtml`, and `escapeHtml`; package `bin` entry exposes `board`.
+- Current replaceable stack: Node.js built-ins only (`node:util` `parseArgs`, `node:http`, `node:url`, `node:path`); inline HTML/CSS/vanilla JS; native `node:test`; no frontend bundler or runtime dependency added.
+- Interfaces are thin adapters: CLI and REST call `BoardService` methods directly, and the UI fetches `/api/*` endpoints.
 
 ## Areas
 
@@ -284,4 +287,5 @@ The product is currently delivered by 2 implemented specification(s) across 2 ar
 |---|---|---|---|---|
 | 1 | 00001 | 00001-monorepo-skeleton-and-packages-core-modu | Monorepo skeleton and packages/core module, event, and adapter contracts | core-contracts |
 | 2 | 00002 | 00002-packages-board-sqlite-store-api-and-sdw- | packages/board SQLite store, API, and .sdw/specs bidirectional linking | project-board |
+| 3 | 00003 | 00003-packages-board-cli-minimal-rest-api-and- | packages/board CLI, minimal REST API, and lightweight HTML board UI | board-interfaces |
 <!-- /sdw-constitution:managed -->
