@@ -12,6 +12,9 @@
       "default": "./dist/src/index.js"
     }
   },
+  "bin": {
+    "board": "./dist/src/cli.js"
+  },
   "engines": {
     "node": ">=22.20.0"
   },

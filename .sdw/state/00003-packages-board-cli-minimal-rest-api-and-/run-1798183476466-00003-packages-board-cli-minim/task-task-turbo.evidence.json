@@ -1,0 +1,59 @@
+{
+  "taskId": "task-turbo",
+  "status": "success",
+  "acIds": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7", "AC8", "AC9"],
+  "filesChanged": [
+    "packages/board/package.json",
+    "packages/board/src/cli.ts",
+    "packages/board/src/server.ts",
+    "packages/board/src/ui.ts",
+    "packages/board/src/index.ts",
+    "packages/board/test/cli.test.ts",
+    "packages/board/test/server.test.ts"
+  ],
+  "acEvidence": {
+    "AC1": "packages/board/test/cli.test.ts::AC1: CLI commands delegate to BoardService and exit 0 on success",
+    "AC2": "packages/board/test/cli.test.ts::AC2: --json writes only valid JSON to stdout",
+    "AC3": "packages/board/test/cli.test.ts::AC3: CLI and REST share the same workspace DB",
+    "AC4": "packages/board/test/server.test.ts::AC4: startBoardServer binds loopback by default and exposes every REST endpoint",
+    "AC5": "packages/board/test/server.test.ts::AC5/AC6: GET / returns an XSS-safe, dependency-free HTML board UI",
+    "AC6": "packages/board/test/server.test.ts::AC5/AC6: GET / returns an XSS-safe, dependency-free HTML board UI",
+    "AC7": "packages/board/test/server.test.ts::AC7: malformed/oversized/invalid REST requests return 4xx JSON without mutating state",
+    "AC8": "packages/board/test/cli.test.ts::AC8: CLI usage and validation errors write to stderr and exit 1",
+    "AC9": "package.json::npm test"
+  },
+  "exactFileWaivers": [
+    {
+      "path": "packages/board/public/index.html",
+      "reason": "Spec Step 3 allows ui.ts (or static public/index.html); implemented a single self-contained renderBoardHtml() in packages/board/src/ui.ts served directly by server.ts, so a second static copy would be stale duplication and is intentionally not created."
+    },
+    {
+      "path": "PROJECT.PRD.md",
+      "reason": "PRD already scopes CLI, minimal REST API, and lightweight HTML board UI in v1 and lists them in success criteria; loopback host, default port, node:http, and inline HTML decisions are recorded as Confirmed: Yes in spec 00003 Assumptions & Open Questions, so no PRD text change is required to satisfy AC1-AC9."
+    }
+  ],
+  "writeSetDeclarations": [],
+  "noChange": false,
+  "noChangeReason": "",
+  "tests": [
+    {
+      "name": "packages/board/test/cli.test.ts",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT npm run build && env -u NODE_TEST_CONTEXT node --test packages/board/dist/test/cli.test.js packages/board/dist/test/server.test.js",
+      "result": "exit 0; 12 tests passed (7 CLI tests in cli.test.ts, 5 server tests), 0 failed"
+    },
+    {
+      "name": "packages/board/test/server.test.ts",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT node --test packages/board/dist/test/server.test.js",
+      "result": "exit 0; 5 tests passed, 0 failed"
+    },
+    {
+      "name": "npm run build && npm test (AC9)",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT npm run build && env -u NODE_TEST_CONTEXT npm test",
+      "result": "exit 0; 88 tests passed, 0 failed (full core+board suites)"
+    }
+  ],
+  "summary": "Implemented packages/board CLI (runCli via util.parseArgs, --json, exit 0/1, board bin, serve with SIGINT/SIGTERM), loopback-default node:http REST server (createBoardServer/startBoardServer, health/columns/specs/cards CRUD/move/archive/link, 1MiB body limit, JSON {error} 4xx), and a dependency-free XSS-escaped HTML UI (renderBoardHtml) all delegating to BoardService on the shared SQLite DB, with cli.test.ts and server.test.ts regression suites."
+}

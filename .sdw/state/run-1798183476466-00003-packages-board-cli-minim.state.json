@@ -1,0 +1,588 @@
+{
+  "orchestrator": "sdw-run",
+  "runId": "run-1798183476466-00003-packages-board-cli-minim",
+  "specSlug": "00003-packages-board-cli-minimal-rest-api-and-",
+  "specPath": "/home/jone/source/jpolvora-echosystem/.sdw/specs/00003-packages-board-cli-minimal-rest-api-and-.md",
+  "projectRoot": "/home/jone/source/jpolvora-echosystem",
+  "status": "paused",
+  "currentStep": 8,
+  "totalSteps": 8,
+  "createdAt": "2026-12-25T07:24:38.294Z",
+  "updatedAt": "2026-12-25T07:30:06.591Z",
+  "baseCommit": "c1f1c959fd5ecc3580ff2a30b98f1d67dc36d64f",
+  "refineMode": false,
+  "mode": "turbo",
+  "turboForced": false,
+  "turboAuto": true,
+  "turboFallback": null,
+  "verification": {
+    "testScope": "affected",
+    "affectedTestCommandPresent": false,
+    "fullTests": false
+  },
+  "dag": {
+    "maxUnits": 5,
+    "maxAcsPerUnit": 8,
+    "maxFilesPerUnit": 5
+  },
+  "deliveryCommitCreated": true,
+  "branch": "feature/00003-packages-board-cli-minimal-rest-api-and-",
+  "baseBranch": "master",
+  "branchReused": true,
+  "branching": {
+    "strategy": "gitflow",
+    "source": "config",
+    "featurePrefix": "feature/",
+    "featureBranch": "feature/00003-packages-board-cli-minimal-rest-api-and-",
+    "workBranch": "develop",
+    "integrationBranch": "develop",
+    "updateWorkBranch": true,
+    "syncWorkBranchAfterMerge": true,
+    "pushSyncedWorkBranch": false
+  },
+  "branchingSync": null,
+  "worktrees": [],
+  "worktreePolicy": {
+    "effective": false,
+    "source": "parallel-dag",
+    "skipReason": "turbo",
+    "root": ".sdw/worktrees"
+  },
+  "worktreeSkipReason": "turbo",
+  "runtimeOverrides": null,
+  "scm": {
+    "provider": "github",
+    "resolvedFrom": "config",
+    "cliInstalled": true,
+    "cliAuthenticated": true,
+    "skipped": false,
+    "skipReason": null,
+    "errors": []
+  },
+  "deliveryCommit": "1c62a96bcdaa2b6eab9e4100264e0345af093ec6",
+  "reviewCommit": null,
+  "score": null,
+  "scoreIteration": 0,
+  "reviewIteration": 0,
+  "dagTasks": [
+    {
+      "id": "task-turbo",
+      "title": "Turbo: 00003-packages-board-cli-minimal-rest-api-and-",
+      "description": "Implement the whole specification in one task (turbo short path: DAG decomposition skipped). Map every acceptance criterion in evidence acEvidence to an existing project-relative file.",
+      "coveredAcs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5",
+        "AC6",
+        "AC7",
+        "AC8",
+        "AC9"
+      ],
+      "dependencies": [],
+      "status": "pending",
+      "level": 0,
+      "parallelizable": false,
+      "turbo": true,
+      "targetFiles": [
+        "packages/board/public/index.html",
+        "PROJECT.PRD.md",
+        "packages/board/package.json",
+        "packages/board/src/cli.ts",
+        "packages/board/src/server.ts",
+        "packages/board/src/ui.ts",
+        "packages/board/src/index.ts",
+        "packages/board/test/cli.test.ts",
+        "packages/board/test/server.test.ts"
+      ],
+      "declaredTestFiles": [
+        "packages/board/test/cli.test.ts",
+        "packages/board/test/server.test.ts"
+      ],
+      "contextPrompt": "You are implementing the feature \"00003-packages-board-cli-minimal-rest-api-and-\" in turbo mode. Satisfy every acceptance criterion:\n- AC1: When the CLI executes `create`, `list`, `show`, `update`, `move`, `archive`, `link`, `unlink`, or `specs` against a workspace, the CLI shall delegate to `BoardService` and return exit code `0` on success.\n- AC2: Where `--json` is passed to a CLI command, the CLI shall write valid machine-readable JSON to stdout with no extraneous prose.\n- AC3: When a card is created or moved via the CLI, the REST API (`GET /api/cards`) opened on the same workspace DB shall immediately return the updated card state, and vice versa.\n- AC4: When `startBoardServer` starts without an explicit `host` option, the server shall bind strictly to `127.0.0.1` loopback and expose `GET /api/health`, `GET /api/columns`, `GET /api/specs`, and `/api/cards` CRUD/move/archive/link endpoints.\n- AC5: When `GET /` is requested on the board server, the server shall return `200 text/html` containing the lightweight HTML board UI (columns, card list, create-card control, move control, and linked spec display) with zero external CDN or frontend build dependencies.\n- AC6: The HTML board UI shall render card titles, descriptions, and spec references via safe text escaping so untrusted strings cannot inject executable markup.\n- AC7: If a REST request contains malformed JSON, a body exceeding the configured size limit, an invalid card status, a missing `cardId`, or a path-escaping spec reference, then the server shall return an appropriate `4xx` JSON error (`{ error: string }`) without crashing or mutating state.\n- AC8: If a CLI command receives unknown flags, missing required arguments, or a `BoardService` validation error, then the CLI shall write a descriptive error message to stderr and exit with code `1`.\n- AC9: When `npm run build && npm test` is executed from the repository root, the CLI, REST API, and HTML UI test suites shall pass with exit code `0`.\n\nScoped regression-test exception (turbo): the implementation non-goal \"Does not edit tests\" is waived only for these spec-declared regression test files, which this task must create or modify: packages/board/test/cli.test.ts, packages/board/test/server.test.ts. All other test files remain out of scope."
+    }
+  ],
+  "artifactsDir": ".sdw/state/00003-packages-board-cli-minimal-rest-api-and-/run-1798183476466-00003-packages-board-cli-minim",
+  "steps": {
+    "1": {
+      "name": "derivation",
+      "status": "skipped",
+      "startedAt": "2026-12-25T07:24:38.311Z",
+      "completedAt": "2026-12-25T07:24:38.318Z",
+      "output": {
+        "derivationNeeded": false
+      },
+      "artifact": null
+    },
+    "2": {
+      "name": "refinement",
+      "status": "completed",
+      "startedAt": "2026-12-25T07:24:38.321Z",
+      "completedAt": "2026-12-25T07:24:41.580Z",
+      "output": {
+        "hasGaps": true,
+        "gaps": [
+          {
+            "dimension": "error_recovery",
+            "question": "What strategy should be used when an unrecoverable failure occurs in a task?",
+            "options": [
+              "(Recommended) Persist failure state to run state file and halt execution immediately",
+              "Roll back changes to base commit and exit",
+              "Skip the failing task and proceed to next task"
+            ],
+            "defaultChoice": "(Recommended) Persist failure state to run state file and halt execution immediately"
+          },
+          {
+            "dimension": "state_persistence",
+            "question": "Where should session state be persisted across runs?",
+            "options": [
+              "(Recommended) Persist to .sdw/state/{runId}.state.json",
+              "Store ephemeral state in memory without writing to disk",
+              "Persist state to repo root .state.json"
+            ],
+            "defaultChoice": "(Recommended) Persist to .sdw/state/{runId}.state.json"
+          }
+        ],
+        "gapsResolved": [
+          {
+            "dimension": "error_recovery",
+            "question": "What strategy should be used when an unrecoverable failure occurs in a task?",
+            "chosenOption": "(Recommended) Persist failure state to run state file and halt execution immediately"
+          },
+          {
+            "dimension": "state_persistence",
+            "question": "Where should session state be persisted across runs?",
+            "chosenOption": "(Recommended) Persist to .sdw/state/{runId}.state.json"
+          }
+        ],
+        "blueprint": {
+          "targetFiles": [
+            "packages/board/src/cli.ts",
+            "packages/board/package.json",
+            "packages/board/src/server.ts",
+            "packages/board/src/ui.ts",
+            "packages/board/public/index.html",
+            "packages/board/test/cli.test.ts",
+            "packages/board/test/server.test.ts",
+            "packages/board/src/index.ts",
+            ".agents/skills/sdw-spec/scripts/validate_spec.cjs"
+          ],
+          "architecturalApproach": "Goal: Deliver the three v1 user- and agent-facing interfaces over `packages/board` — a deterministic CLI, a minimal REST API, and a lightweight HTML board UI served from the same process — all backed by the single per-workspace SQLite database and `BoardService` API defined in specification `00002`.",
+          "testPlan": "Sending malformed JSON to `POST /api/cards` returns `400` with `{ \"error\": ... }`."
+        },
+        "advisory": {
+          "signals": [
+            {
+              "kind": "constitution-delivered-feature",
+              "source": "constitution",
+              "area": "project-board",
+              "path": ".sdw/specs/constitution.md",
+              "specSlug": "00002-packages-board-sqlite-store-api-and-sdw-",
+              "snippet": "Product Constitution - project-board"
+            },
+            {
+              "kind": "constitution-delivered-feature",
+              "source": "constitution",
+              "area": "project-board",
+              "path": ".sdw/specs/constitution.md",
+              "specSlug": "00002-packages-board-sqlite-store-api-and-sdw-",
+              "snippet": "00002-packages-board-sqlite-store-api-and-sdw- packages/board SQLite store, API, and .sdw/specs bidirectional linking"
+            },
+            {
+              "kind": "constitution-delivered-feature",
+              "source": "constitution",
+              "area": "core-contracts",
+              "path": ".sdw/specs/constitution.md",
+              "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
+              "snippet": "Product Constitution - core-contracts"
+            },
+            {
+              "kind": "constitution-delivered-feature",
+              "source": "constitution",
+              "area": "core-contracts",
+              "path": ".sdw/specs/constitution.md",
+              "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
+              "snippet": "00001-monorepo-skeleton-and-packages-core-modu Monorepo skeleton and packages/core module, event, and adapter contracts"
+            }
+          ]
+        }
+      },
+      "artifact": ".sdw/state/00003-packages-board-cli-minimal-rest-api-and-/run-1798183476466-00003-packages-board-cli-minim/00003-packages-board-cli-minimal-rest-api-and--step-2.md"
+    },
+    "3": {
+      "name": "dag_generation",
+      "status": "skipped",
+      "startedAt": null,
+      "completedAt": "2026-12-25T07:24:45.129Z",
+      "output": {
+        "reason": "turbo",
+        "mode": "turbo",
+        "worktreePolicy": {
+          "effective": false,
+          "source": "parallel-dag",
+          "skipReason": "turbo",
+          "root": ".sdw/worktrees"
+        },
+        "acCount": 9,
+        "targetFileCount": 9,
+        "acLimit": 20,
+        "targetFileLimit": 12,
+        "targetFiles": [
+          "packages/board/public/index.html",
+          "PROJECT.PRD.md",
+          "packages/board/package.json",
+          "packages/board/src/cli.ts",
+          "packages/board/src/server.ts",
+          "packages/board/src/ui.ts",
+          "packages/board/src/index.ts",
+          "packages/board/test/cli.test.ts",
+          "packages/board/test/server.test.ts"
+        ],
+        "guardrail": "pass",
+        "declaredTestFiles": [
+          "packages/board/test/cli.test.ts",
+          "packages/board/test/server.test.ts"
+        ],
+        "tasks": [
+          {
+            "id": "task-turbo",
+            "title": "Turbo: 00003-packages-board-cli-minimal-rest-api-and-",
+            "description": "Implement the whole specification in one task (turbo short path: DAG decomposition skipped). Map every acceptance criterion in evidence acEvidence to an existing project-relative file.",
+            "coveredAcs": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4",
+              "AC5",
+              "AC6",
+              "AC7",
+              "AC8",
+              "AC9"
+            ],
+            "dependencies": [],
+            "status": "pending",
+            "level": 0,
+            "parallelizable": false,
+            "turbo": true,
+            "targetFiles": [
+              "packages/board/public/index.html",
+              "PROJECT.PRD.md",
+              "packages/board/package.json",
+              "packages/board/src/cli.ts",
+              "packages/board/src/server.ts",
+              "packages/board/src/ui.ts",
+              "packages/board/src/index.ts",
+              "packages/board/test/cli.test.ts",
+              "packages/board/test/server.test.ts"
+            ],
+            "declaredTestFiles": [
+              "packages/board/test/cli.test.ts",
+              "packages/board/test/server.test.ts"
+            ],
+            "contextPrompt": "You are implementing the feature \"00003-packages-board-cli-minimal-rest-api-and-\" in turbo mode. Satisfy every acceptance criterion:\n- AC1: When the CLI executes `create`, `list`, `show`, `update`, `move`, `archive`, `link`, `unlink`, or `specs` against a workspace, the CLI shall delegate to `BoardService` and return exit code `0` on success.\n- AC2: Where `--json` is passed to a CLI command, the CLI shall write valid machine-readable JSON to stdout with no extraneous prose.\n- AC3: When a card is created or moved via the CLI, the REST API (`GET /api/cards`) opened on the same workspace DB shall immediately return the updated card state, and vice versa.\n- AC4: When `startBoardServer` starts without an explicit `host` option, the server shall bind strictly to `127.0.0.1` loopback and expose `GET /api/health`, `GET /api/columns`, `GET /api/specs`, and `/api/cards` CRUD/move/archive/link endpoints.\n- AC5: When `GET /` is requested on the board server, the server shall return `200 text/html` containing the lightweight HTML board UI (columns, card list, create-card control, move control, and linked spec display) with zero external CDN or frontend build dependencies.\n- AC6: The HTML board UI shall render card titles, descriptions, and spec references via safe text escaping so untrusted strings cannot inject executable markup.\n- AC7: If a REST request contains malformed JSON, a body exceeding the configured size limit, an invalid card status, a missing `cardId`, or a path-escaping spec reference, then the server shall return an appropriate `4xx` JSON error (`{ error: string }`) without crashing or mutating state.\n- AC8: If a CLI command receives unknown flags, missing required arguments, or a `BoardService` validation error, then the CLI shall write a descriptive error message to stderr and exit with code `1`.\n- AC9: When `npm run build && npm test` is executed from the repository root, the CLI, REST API, and HTML UI test suites shall pass with exit code `0`.\n\nScoped regression-test exception (turbo): the implementation non-goal \"Does not edit tests\" is waived only for these spec-declared regression test files, which this task must create or modify: packages/board/test/cli.test.ts, packages/board/test/server.test.ts. All other test files remain out of scope."
+          }
+        ],
+        "totalTasks": 1
+      },
+      "artifact": null,
+      "tasks": [
+        {
+          "id": "task-turbo",
+          "title": "Turbo: 00003-packages-board-cli-minimal-rest-api-and-",
+          "description": "Implement the whole specification in one task (turbo short path: DAG decomposition skipped). Map every acceptance criterion in evidence acEvidence to an existing project-relative file.",
+          "coveredAcs": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4",
+            "AC5",
+            "AC6",
+            "AC7",
+            "AC8",
+            "AC9"
+          ],
+          "dependencies": [],
+          "status": "pending",
+          "level": 0,
+          "parallelizable": false,
+          "turbo": true,
+          "targetFiles": [
+            "packages/board/public/index.html",
+            "PROJECT.PRD.md",
+            "packages/board/package.json",
+            "packages/board/src/cli.ts",
+            "packages/board/src/server.ts",
+            "packages/board/src/ui.ts",
+            "packages/board/src/index.ts",
+            "packages/board/test/cli.test.ts",
+            "packages/board/test/server.test.ts"
+          ],
+          "declaredTestFiles": [
+            "packages/board/test/cli.test.ts",
+            "packages/board/test/server.test.ts"
+          ],
+          "contextPrompt": "You are implementing the feature \"00003-packages-board-cli-minimal-rest-api-and-\" in turbo mode. Satisfy every acceptance criterion:\n- AC1: When the CLI executes `create`, `list`, `show`, `update`, `move`, `archive`, `link`, `unlink`, or `specs` against a workspace, the CLI shall delegate to `BoardService` and return exit code `0` on success.\n- AC2: Where `--json` is passed to a CLI command, the CLI shall write valid machine-readable JSON to stdout with no extraneous prose.\n- AC3: When a card is created or moved via the CLI, the REST API (`GET /api/cards`) opened on the same workspace DB shall immediately return the updated card state, and vice versa.\n- AC4: When `startBoardServer` starts without an explicit `host` option, the server shall bind strictly to `127.0.0.1` loopback and expose `GET /api/health`, `GET /api/columns`, `GET /api/specs`, and `/api/cards` CRUD/move/archive/link endpoints.\n- AC5: When `GET /` is requested on the board server, the server shall return `200 text/html` containing the lightweight HTML board UI (columns, card list, create-card control, move control, and linked spec display) with zero external CDN or frontend build dependencies.\n- AC6: The HTML board UI shall render card titles, descriptions, and spec references via safe text escaping so untrusted strings cannot inject executable markup.\n- AC7: If a REST request contains malformed JSON, a body exceeding the configured size limit, an invalid card status, a missing `cardId`, or a path-escaping spec reference, then the server shall return an appropriate `4xx` JSON error (`{ error: string }`) without crashing or mutating state.\n- AC8: If a CLI command receives unknown flags, missing required arguments, or a `BoardService` validation error, then the CLI shall write a descriptive error message to stderr and exit with code `1`.\n- AC9: When `npm run build && npm test` is executed from the repository root, the CLI, REST API, and HTML UI test suites shall pass with exit code `0`.\n\nScoped regression-test exception (turbo): the implementation non-goal \"Does not edit tests\" is waived only for these spec-declared regression test files, which this task must create or modify: packages/board/test/cli.test.ts, packages/board/test/server.test.ts. All other test files remain out of scope."
+        }
+      ]
+    },
+    "4": {
+      "name": "implementation",
+      "status": "completed",
+      "startedAt": null,
+      "completedAt": "2026-12-25T07:28:59.306Z",
+      "output": {
+        "tasks": {
+          "task-turbo": {
+            "id": "task-turbo",
+            "title": "Turbo: 00003-packages-board-cli-minimal-rest-api-and-",
+            "status": "completed",
+            "promptPath": ".sdw/state/00003-packages-board-cli-minimal-rest-api-and-/run-1798183476466-00003-packages-board-cli-minim/task-task-turbo.prompt.md",
+            "evidencePath": ".sdw/state/00003-packages-board-cli-minimal-rest-api-and-/run-1798183476466-00003-packages-board-cli-minim/task-task-turbo.evidence.json",
+            "workingDir": ".",
+            "coveredAcs": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4",
+              "AC5",
+              "AC6",
+              "AC7",
+              "AC8",
+              "AC9"
+            ],
+            "dependencies": [],
+            "sequence": 1,
+            "dispatchedAt": "2026-12-25T07:24:45.159Z",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "commitSha": "1e76dcb1dfb1711717b2b1e1de6572cc46574768",
+            "checkpointTag": "sdw-checkpoint-run-1798183476466-00003-packages-board-cli-minim-task-turbo",
+            "filesChanged": [
+              "packages/board/package.json",
+              "packages/board/src/cli.ts",
+              "packages/board/src/server.ts",
+              "packages/board/src/ui.ts",
+              "packages/board/src/index.ts",
+              "packages/board/test/cli.test.ts",
+              "packages/board/test/server.test.ts"
+            ],
+            "acIds": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4",
+              "AC5",
+              "AC6",
+              "AC7",
+              "AC8",
+              "AC9"
+            ],
+            "acEvidence": {
+              "AC1": "packages/board/test/cli.test.ts::AC1: CLI commands delegate to BoardService and exit 0 on success",
+              "AC2": "packages/board/test/cli.test.ts::AC2: --json writes only valid JSON to stdout",
+              "AC3": "packages/board/test/cli.test.ts::AC3: CLI and REST share the same workspace DB",
+              "AC4": "packages/board/test/server.test.ts::AC4: startBoardServer binds loopback by default and exposes every REST endpoint",
+              "AC5": "packages/board/test/server.test.ts::AC5/AC6: GET / returns an XSS-safe, dependency-free HTML board UI",
+              "AC6": "packages/board/test/server.test.ts::AC5/AC6: GET / returns an XSS-safe, dependency-free HTML board UI",
+              "AC7": "packages/board/test/server.test.ts::AC7: malformed/oversized/invalid REST requests return 4xx JSON without mutating state",
+              "AC8": "packages/board/test/cli.test.ts::AC8: CLI usage and validation errors write to stderr and exit 1",
+              "AC9": "package.json::npm test"
+            },
+            "summary": "Implemented packages/board CLI (runCli via util.parseArgs, --json, exit 0/1, board bin, serve with SIGINT/SIGTERM), loopback-default node:http REST server (createBoardServer/startBoardServer, health/columns/specs/cards CRUD/move/archive/link, 1MiB body limit, JSON {error} 4xx), and a dependency-free XSS-escaped HTML UI (renderBoardHtml) all delegating to BoardService on the shared SQLite DB, with cli.test.ts and server.test.ts regression suites.",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-25T07:28:59.295Z"
+          }
+        },
+        "gates": {
+          "faultInjection": {
+            "status": "skipped",
+            "reason": "disabled"
+          }
+        }
+      },
+      "artifact": null,
+      "tasks": {
+        "task-turbo": {
+          "id": "task-turbo",
+          "title": "Turbo: 00003-packages-board-cli-minimal-rest-api-and-",
+          "status": "completed",
+          "promptPath": ".sdw/state/00003-packages-board-cli-minimal-rest-api-and-/run-1798183476466-00003-packages-board-cli-minim/task-task-turbo.prompt.md",
+          "evidencePath": ".sdw/state/00003-packages-board-cli-minimal-rest-api-and-/run-1798183476466-00003-packages-board-cli-minim/task-task-turbo.evidence.json",
+          "workingDir": ".",
+          "coveredAcs": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4",
+            "AC5",
+            "AC6",
+            "AC7",
+            "AC8",
+            "AC9"
+          ],
+          "dependencies": [],
+          "sequence": 1,
+          "dispatchedAt": "2026-12-25T07:24:45.159Z",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "commitSha": "1e76dcb1dfb1711717b2b1e1de6572cc46574768",
+          "checkpointTag": "sdw-checkpoint-run-1798183476466-00003-packages-board-cli-minim-task-turbo",
+          "filesChanged": [
+            "packages/board/package.json",
+            "packages/board/src/cli.ts",
+            "packages/board/src/server.ts",
+            "packages/board/src/ui.ts",
+            "packages/board/src/index.ts",
+            "packages/board/test/cli.test.ts",
+            "packages/board/test/server.test.ts"
+          ],
+          "acIds": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4",
+            "AC5",
+            "AC6",
+            "AC7",
+            "AC8",
+            "AC9"
+          ],
+          "acEvidence": {
+            "AC1": "packages/board/test/cli.test.ts::AC1: CLI commands delegate to BoardService and exit 0 on success",
+            "AC2": "packages/board/test/cli.test.ts::AC2: --json writes only valid JSON to stdout",
+            "AC3": "packages/board/test/cli.test.ts::AC3: CLI and REST share the same workspace DB",
+            "AC4": "packages/board/test/server.test.ts::AC4: startBoardServer binds loopback by default and exposes every REST endpoint",
+            "AC5": "packages/board/test/server.test.ts::AC5/AC6: GET / returns an XSS-safe, dependency-free HTML board UI",
+            "AC6": "packages/board/test/server.test.ts::AC5/AC6: GET / returns an XSS-safe, dependency-free HTML board UI",
+            "AC7": "packages/board/test/server.test.ts::AC7: malformed/oversized/invalid REST requests return 4xx JSON without mutating state",
+            "AC8": "packages/board/test/cli.test.ts::AC8: CLI usage and validation errors write to stderr and exit 1",
+            "AC9": "package.json::npm test"
+          },
+          "summary": "Implemented packages/board CLI (runCli via util.parseArgs, --json, exit 0/1, board bin, serve with SIGINT/SIGTERM), loopback-default node:http REST server (createBoardServer/startBoardServer, health/columns/specs/cards CRUD/move/archive/link, 1MiB body limit, JSON {error} 4xx), and a dependency-free XSS-escaped HTML UI (renderBoardHtml) all delegating to BoardService on the shared SQLite DB, with cli.test.ts and server.test.ts regression suites.",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-25T07:28:59.295Z"
+        }
+      },
+      "gates": {
+        "faultInjection": {
+          "status": "skipped",
+          "reason": "disabled"
+        }
+      },
+      "dispatch": {
+        "activeTaskId": null,
+        "activeTaskIds": [],
+        "sequence": 1,
+        "dispatchedAt": null,
+        "abandonments": [],
+        "baseline": {
+          "dirty": [
+            ".sdw/specs/00003-packages-board-cli-minimal-rest-api-and-.md"
+          ],
+          "hashes": {
+            ".sdw/specs/00003-packages-board-cli-minimal-rest-api-and-.md": "3192d7d534e84fb4072a37d8750292de54fe9bf49eb9338f5cb97bf81c5b776d"
+          },
+          "head": "c1f1c959fd5ecc3580ff2a30b98f1d67dc36d64f"
+        }
+      }
+    },
+    "5": {
+      "name": "scoring",
+      "status": "skipped",
+      "startedAt": null,
+      "completedAt": "2026-12-25T07:30:04.628Z",
+      "output": {
+        "reason": "turbo",
+        "mode": "turbo"
+      },
+      "artifact": null
+    },
+    "6": {
+      "name": "delivery_commit",
+      "status": "completed",
+      "startedAt": "2026-12-25T07:30:04.992Z",
+      "completedAt": "2026-12-25T07:30:05.502Z",
+      "output": {
+        "deliveryCommit": "1c62a96bcdaa2b6eab9e4100264e0345af093ec6",
+        "deliveryCommitCreated": true
+      },
+      "artifact": null
+    },
+    "7": {
+      "name": "code_review",
+      "status": "skipped",
+      "startedAt": null,
+      "completedAt": "2026-12-25T07:30:05.508Z",
+      "output": {
+        "reason": "turbo",
+        "mode": "turbo"
+      },
+      "artifact": null
+    },
+    "8": {
+      "name": "pr_preparation",
+      "status": "in_progress",
+      "startedAt": "2026-12-25T07:30:05.521Z",
+      "completedAt": null,
+      "output": null,
+      "artifact": null
+    }
+  },
+  "errors": [],
+  "enableParallelDAG": true,
+  "parallelDag": {
+    "enabled": true,
+    "execMode": "sequential",
+    "fallbackReason": "turbo"
+  },
+  "worktreeDecision": {
+    "effective": false,
+    "source": "parallel-dag",
+    "fallbackReason": "turbo"
+  },
+  "step2": {
+    "advisory": {
+      "signals": [
+        {
+          "kind": "constitution-delivered-feature",
+          "source": "constitution",
+          "area": "project-board",
+          "path": ".sdw/specs/constitution.md",
+          "specSlug": "00002-packages-board-sqlite-store-api-and-sdw-",
+          "snippet": "Product Constitution - project-board"
+        },
+        {
+          "kind": "constitution-delivered-feature",
+          "source": "constitution",
+          "area": "project-board",
+          "path": ".sdw/specs/constitution.md",
+          "specSlug": "00002-packages-board-sqlite-store-api-and-sdw-",
+          "snippet": "00002-packages-board-sqlite-store-api-and-sdw- packages/board SQLite store, API, and .sdw/specs bidirectional linking"
+        },
+        {
+          "kind": "constitution-delivered-feature",
+          "source": "constitution",
+          "area": "core-contracts",
+          "path": ".sdw/specs/constitution.md",
+          "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
+          "snippet": "Product Constitution - core-contracts"
+        },
+        {
+          "kind": "constitution-delivered-feature",
+          "source": "constitution",
+          "area": "core-contracts",
+          "path": ".sdw/specs/constitution.md",
+          "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
+          "snippet": "00001-monorepo-skeleton-and-packages-core-modu Monorepo skeleton and packages/core module, event, and adapter contracts"
+        }
+      ]
+    }
+  }
+}

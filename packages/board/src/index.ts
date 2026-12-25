@@ -33,3 +33,9 @@ export type {
 } from "./service.js";
 export { boardManifest, createBoardModule, registerBoardModule } from "./module.js";
 export type { BoardModule } from "./module.js";
+export { runCli } from "./cli.js";
+export type { CliWriter, RunCliOptions } from "./cli.js";
+export { createBoardServer, startBoardServer } from "./server.js";
+export type { BoardServerHandle, BoardServerOptions, StartedBoardServer } from "./server.js";
+export { escapeHtml, renderBoardHtml } from "./ui.js";
+export type { BoardLikeForUi, RenderBoardHtmlOptions } from "./ui.js";
