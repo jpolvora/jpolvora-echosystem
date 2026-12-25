@@ -4,11 +4,11 @@
   "specSlug": "00002-packages-board-sqlite-store-api-and-sdw-",
   "specPath": "/home/jone/source/jpolvora-echosystem/.sdw/specs/00002-packages-board-sqlite-store-api-and-sdw-.md",
   "projectRoot": "/home/jone/source/jpolvora-echosystem",
-  "status": "paused",
+  "status": "failed",
   "currentStep": 8,
   "totalSteps": 8,
   "createdAt": "2026-12-25T07:02:37.235Z",
-  "updatedAt": "2026-12-25T07:10:02.525Z",
+  "updatedAt": "2026-12-25T07:14:52.403Z",
   "baseCommit": "8b42a773fd013c45461403906d5c91a773d6694c",
   "refineMode": false,
   "mode": "turbo",
@@ -527,7 +527,7 @@
       "name": "code_review",
       "status": "skipped",
       "startedAt": null,
-      "completedAt": "2026-12-25T07:10:01.622Z",
+      "completedAt": "2026-12-25T07:14:51.449Z",
       "output": {
         "reason": "turbo",
         "mode": "turbo"
@@ -539,11 +539,28 @@
       "status": "in_progress",
       "startedAt": "2026-12-25T07:10:01.625Z",
       "completedAt": null,
-      "output": null,
-      "artifact": null
+      "output": {
+        "error": "GitHub checkPrStatus failed: error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
+      },
+      "artifact": null,
+      "step": 8,
+      "error": "GitHub checkPrStatus failed: error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com"
     }
   },
-  "errors": [],
+  "errors": [
+    {
+      "step": 8,
+      "timestamp": "2026-12-25T07:11:11.067Z",
+      "error": "GitHub checkPrStatus failed: error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com",
+      "stepFailure": true
+    },
+    {
+      "step": 8,
+      "timestamp": "2026-12-25T07:11:11.086Z",
+      "error": "GitHub checkPrStatus failed: error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com",
+      "stepFailure": true
+    }
+  ],
   "enableParallelDAG": true,
   "parallelDag": {
     "enabled": true,
@@ -576,5 +593,11 @@
         }
       ]
     }
+  },
+  "blockedGate": {
+    "gate": "convergence",
+    "step": 8,
+    "detail": "GitHub checkPrStatus failed: error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com",
+    "at": "2026-12-25T07:11:11.091Z"
   }
 }
