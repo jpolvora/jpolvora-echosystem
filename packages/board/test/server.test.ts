@@ -347,3 +347,99 @@ describe("AC3: REST and CLI observers see each other's writes on the same DB", (
     assert.equal(fetched.body.status, "done");
   });
 });
+
+describe("00004 AC1/AC2/AC5: GET / serves the dashboard with exact summary counts from REST-created cards", () => {
+  // Producer-derived expectations: cards are created through the named REST
+  // producer (POST /api/cards on BoardService) and the harness workspace
+  // contains exactly one discovered spec (00001-example-spec), so every
+  // dashboard statistic below is an exact, independently known value.
+  function summaryTextOf(html: string): string {
+    const clean = html
+      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[\s\S]*?<\/style>/gi, " ");
+    const idx = clean.search(/summary|stats/i);
+    assert.ok(idx >= 0, "GET / must contain a summary statistics region");
+    return clean
+      .slice(idx, idx + 3000)
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function assertLabelCount(text: string, labels: string[], count: number, what: string): void {
+    const ok = labels.some((label) => {
+      const esc = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return (
+        new RegExp(`${esc}\\D{0,24}${count}(?!\\d)`, "i").test(text) ||
+        new RegExp(`(?<!\\d)${count}\\D{0,24}${esc}`, "i").test(text)
+      );
+    });
+    assert.ok(ok, `${what} must show exact count ${count} next to [${labels.join(" | ")}]; summary text was: ${text}`);
+  }
+
+  test("GET / is 200 text/html; charset=utf-8 with header, exact stats, viewport, inline-only assets, and a live region", async () => {
+    const h = await makeHarness();
+    for (const [title, status] of [
+      ["Dashboard alpha", "backlog"],
+      ["Dashboard beta", "backlog"],
+      ["Dashboard gamma", "done"],
+    ] as const) {
+      const created = await jsonRequest(h.handle, "/api/cards", postJson({ title, status }));
+      assert.equal(created.status, 201);
+    }
+
+    const res = await fetch(`${h.handle.url}/`);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get("content-type") ?? "", /text\/html;\s*charset=utf-8/i);
+    const html = await res.text();
+
+    assert.match(html.trimStart(), /^<!doctype html>/i);
+    assert.match(
+      html,
+      /<meta\b[^>]*\bname\s*=\s*["']viewport["'][^>]*\bcontent\s*=\s*["'][^"']*width\s*=\s*device-width/i,
+      "dashboard must be viewport-aware",
+    );
+    assert.match(html, /<style\b[^>]*>[\s\S]*?\{[\s\S]*?<\/style>/i, "inline CSS required");
+    assert.match(html, /<script\b[^>]*>[\s\S]*?<\/script>/i, "inline vanilla JS required");
+    assert.ok(!/https?:\/\//i.test(html), "no external network assets");
+    assert.ok(!/<link\b/i.test(html), "no <link> external assets");
+    assert.ok(!/<script\b[^>]*\bsrc\s*=/i.test(html), "no external <script src> assets");
+    assert.ok(!/(?:href|src)\s*=\s*["'][^"']*\bcdn\b/i.test(html), "no CDN assets");
+
+    const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/i);
+    assert.ok(header, "GET / must render a <header> with the board title");
+    assert.ok(
+      header[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").includes("Board"),
+      "header must display the board title (Board)",
+    );
+
+    const summary = summaryTextOf(html);
+    assertLabelCount(summary, ["Total active cards", "Active cards", "Total cards"], 3, "total active cards");
+    assertLabelCount(summary, ["backlog"], 2, "per-column count for backlog");
+    assertLabelCount(summary, ["ready"], 0, "per-column count for ready");
+    assertLabelCount(summary, ["in_progress"], 0, "per-column count for in_progress");
+    assertLabelCount(summary, ["review"], 0, "per-column count for review");
+    assertLabelCount(summary, ["done"], 1, "per-column count for done");
+    assertLabelCount(summary, ["Discovered specs", "Specs discovered", "Spec count", "Specs"], 1, "discovered spec count");
+
+    assert.match(
+      html,
+      /(?:aria-live\s*=\s*["'](?:polite|assertive)["']|role\s*=\s*["'](?:status|alert)["'])/i,
+      "GET / must contain an accessible live region for mutation errors (AC5)",
+    );
+  });
+
+  test("GET / on a fresh workspace pins empty-state stats to exact zeros (specs = the one harness spec)", async () => {
+    const h = await makeHarness();
+    const res = await fetch(`${h.handle.url}/`);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+
+    const summary = summaryTextOf(html);
+    assertLabelCount(summary, ["Total active cards", "Active cards", "Total cards"], 0, "total active cards");
+    for (const column of ["backlog", "ready", "in_progress", "review", "done"]) {
+      assertLabelCount(summary, [column], 0, `per-column count for ${column}`);
+    }
+    assertLabelCount(summary, ["Discovered specs", "Specs discovered", "Spec count", "Specs"], 1, "discovered spec count");
+  });
+});
