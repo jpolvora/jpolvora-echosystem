@@ -1,0 +1,2015 @@
+{
+  "orchestrator": "sdw-run",
+  "runId": "run-1798099570353-00001-monorepo-skeleton-and-pa",
+  "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
+  "specPath": "/home/jone/source/jpolvora-echosystem/.sdw/specs/00001-monorepo-skeleton-and-packages-core-modu.md",
+  "projectRoot": "/home/jone/source/jpolvora-echosystem",
+  "status": "completed",
+  "currentStep": 8,
+  "totalSteps": 8,
+  "createdAt": "2026-12-24T08:06:10.356Z",
+  "updatedAt": "2026-12-24T08:39:31.538Z",
+  "baseCommit": "d884a84ada9342ad824c7addbd90dff59384ae70",
+  "refineMode": false,
+  "mode": "full",
+  "turboForced": false,
+  "turboAuto": false,
+  "turboFallback": null,
+  "verification": {
+    "testScope": "affected",
+    "affectedTestCommandPresent": false,
+    "fullTests": false
+  },
+  "dag": {
+    "maxUnits": 5,
+    "maxAcsPerUnit": 8,
+    "maxFilesPerUnit": 5
+  },
+  "deliveryCommitCreated": true,
+  "branch": "feature/00001-monorepo-skeleton-and-packages-core-modu",
+  "baseBranch": "master",
+  "branchReused": true,
+  "branching": {
+    "strategy": "gitflow",
+    "source": "config",
+    "featurePrefix": "feature/",
+    "featureBranch": "feature/00001-monorepo-skeleton-and-packages-core-modu",
+    "workBranch": "develop",
+    "integrationBranch": "develop",
+    "updateWorkBranch": true,
+    "syncWorkBranchAfterMerge": true,
+    "pushSyncedWorkBranch": false
+  },
+  "branchingSync": {
+    "status": "blocked",
+    "reason": "working tree is dirty",
+    "integrationBranch": "develop",
+    "workBranch": "develop",
+    "at": "2026-12-24T08:39:31.356Z"
+  },
+  "worktrees": [],
+  "worktreeSkipReason": null,
+  "runtimeOverrides": null,
+  "scm": {
+    "provider": "github",
+    "resolvedFrom": "config",
+    "cliInstalled": true,
+    "cliAuthenticated": true,
+    "skipped": false,
+    "skipReason": null,
+    "errors": []
+  },
+  "deliveryCommit": "8bc8a5ae6474a109df454927d9a58a1ad4c7f869",
+  "reviewCommit": "8bc8a5ae6474a109df454927d9a58a1ad4c7f869",
+  "score": 10,
+  "scoreIteration": 2,
+  "reviewIteration": 0,
+  "dagTasks": [
+    {
+      "id": "task-1-test",
+      "role": "test_author",
+      "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Core Logic & Foundation)",
+      "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+      "coveredAcs": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "level": 0,
+      "parallelizable": false,
+      "dependencies": [],
+      "status": "pending",
+      "targetFiles": [
+        "packages/core/test/manifest.test.ts",
+        "packages/core/test/events.test.ts",
+        "packages/core/test/adapters.test.ts"
+      ],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+      "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+      "contextPrompt": "You are authoring tests for Task 1 of \"00001-monorepo-skeleton-and-packages-core-modu\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC1: The monorepo root shall declare `npm workspaces` including `packages/*`, require Node.js `>=22.20.0` in `engines`, and build all workspace packages as TypeScript ESM modules.\n- AC2: The `packages/core` package shall have zero runtime npm dependencies and export its public types and factories from `packages/core/src/index.ts`.\n- AC3: When a valid `ModuleManifest` is registered in `ModuleRegistry`, the registry shall store it, preserve its declared dependencies, and resolve deterministic topological start and reverse stop orders.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+    },
+    {
+      "id": "task-1-impl",
+      "role": "implementation",
+      "title": "00001-monorepo-skeleton-and-packages-core-modu — Core Logic & Foundation",
+      "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+      "coveredAcs": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ],
+      "level": 1,
+      "parallelizable": false,
+      "dependencies": [
+        "task-1-test"
+      ],
+      "status": "pending",
+      "targetFiles": [
+        "packages/core/package.json",
+        "packages/core/tsconfig.json",
+        "packages/core/src/index.ts",
+        "packages/core/src/manifest.ts",
+        "packages/core/src/events.ts",
+        "package.json"
+      ],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+      "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+      "contextPrompt": "You are implementing Task 1 for \"00001-monorepo-skeleton-and-packages-core-modu\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC1: The monorepo root shall declare `npm workspaces` including `packages/*`, require Node.js `>=22.20.0` in `engines`, and build all workspace packages as TypeScript ESM modules.\n- AC2: The `packages/core` package shall have zero runtime npm dependencies and export its public types and factories from `packages/core/src/index.ts`.\n- AC3: When a valid `ModuleManifest` is registered in `ModuleRegistry`, the registry shall store it, preserve its declared dependencies, and resolve deterministic topological start and reverse stop orders.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+    },
+    {
+      "id": "task-2-test",
+      "role": "test_author",
+      "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Workflows & Integration)",
+      "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+      "coveredAcs": [
+        "AC4",
+        "AC5",
+        "AC6"
+      ],
+      "level": 2,
+      "parallelizable": false,
+      "dependencies": [
+        "task-1-impl"
+      ],
+      "status": "pending",
+      "targetFiles": [],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+      "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+      "contextPrompt": "You are authoring tests for Task 2 of \"00001-monorepo-skeleton-and-packages-core-modu\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC4: If a module is registered with a duplicate `id`, a missing dependency, or a dependency cycle, then the `ModuleRegistry` shall reject the registration or start-order resolution with a descriptive error naming the offending module id.\n- AC5: When an event is published on `EventBus`, the bus shall invoke all active subscribers for that event type in subscription order with an `EventEnvelope` containing `id`, `type`, `source`, ISO-8601 `timestamp`, and a `structuredClone`-isolated `payload`, and return the `Promise.allSettled` outcomes without a failing subscriber aborting subsequent subscribers.\n- AC6: When a subscriber invokes its returned unsubscribe function, the `EventBus` shall stop delivering subsequent events to that subscriber without affecting other subscribers.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+    },
+    {
+      "id": "task-2-impl",
+      "role": "implementation",
+      "title": "00001-monorepo-skeleton-and-packages-core-modu — Workflows & Integration",
+      "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+      "coveredAcs": [
+        "AC4",
+        "AC5",
+        "AC6"
+      ],
+      "level": 3,
+      "parallelizable": false,
+      "dependencies": [
+        "task-2-test"
+      ],
+      "status": "pending",
+      "targetFiles": [
+        "packages/core/src/manifest.ts",
+        "packages/core/src/events.ts"
+      ],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+      "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+      "contextPrompt": "You are implementing Task 2 for \"00001-monorepo-skeleton-and-packages-core-modu\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC4: If a module is registered with a duplicate `id`, a missing dependency, or a dependency cycle, then the `ModuleRegistry` shall reject the registration or start-order resolution with a descriptive error naming the offending module id.\n- AC5: When an event is published on `EventBus`, the bus shall invoke all active subscribers for that event type in subscription order with an `EventEnvelope` containing `id`, `type`, `source`, ISO-8601 `timestamp`, and a `structuredClone`-isolated `payload`, and return the `Promise.allSettled` outcomes without a failing subscriber aborting subsequent subscribers.\n- AC6: When a subscriber invokes its returned unsubscribe function, the `EventBus` shall stop delivering subsequent events to that subscriber without affecting other subscribers.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+    },
+    {
+      "id": "task-3-test",
+      "role": "test_author",
+      "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Task 3)",
+      "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+      "coveredAcs": [
+        "AC7",
+        "AC8"
+      ],
+      "level": 4,
+      "parallelizable": false,
+      "dependencies": [
+        "task-2-impl"
+      ],
+      "status": "pending",
+      "targetFiles": [
+        "packages/core/test/adapters.test.ts"
+      ],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+      "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+      "contextPrompt": "You are authoring tests for Task 3 of \"00001-monorepo-skeleton-and-packages-core-modu\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC7: The `packages/core` adapter interfaces (`AdapterDescriptor`, `MemoryAdapter`, `RunnerAdapter`) shall define transport- and agent-agnostic contracts verified by in-memory stub-adapter tests without referencing any concrete LLM vendor, CLI binary, or coding agent runtime.\n- AC8: When `npm run build && npm test` is executed from the repository root, the build and native `node:test` suites for `packages/core` shall pass with exit code `0`.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+    },
+    {
+      "id": "task-3-impl",
+      "role": "implementation",
+      "title": "00001-monorepo-skeleton-and-packages-core-modu — Task 3",
+      "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+      "coveredAcs": [
+        "AC7",
+        "AC8"
+      ],
+      "level": 5,
+      "parallelizable": false,
+      "dependencies": [
+        "task-3-test"
+      ],
+      "status": "pending",
+      "targetFiles": [
+        "packages/core/src/adapters.ts",
+        "packages/core/src/index.ts"
+      ],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+      "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+      "contextPrompt": "You are implementing Task 3 for \"00001-monorepo-skeleton-and-packages-core-modu\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC7: The `packages/core` adapter interfaces (`AdapterDescriptor`, `MemoryAdapter`, `RunnerAdapter`) shall define transport- and agent-agnostic contracts verified by in-memory stub-adapter tests without referencing any concrete LLM vendor, CLI binary, or coding agent runtime.\n- AC8: When `npm run build && npm test` is executed from the repository root, the build and native `node:test` suites for `packages/core` shall pass with exit code `0`.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+    },
+    {
+      "id": "task-4-impl",
+      "role": "implementation",
+      "title": "00001-monorepo-skeleton-and-packages-core-modu — Exact Files Overflow",
+      "description": "Execute the declared Exact files assigned to this overflow task unit.",
+      "coveredAcs": [],
+      "overflowUnit": true,
+      "level": 6,
+      "parallelizable": false,
+      "dependencies": [
+        "task-3-impl"
+      ],
+      "status": "pending",
+      "targetFiles": [
+        "package.json",
+        "tsconfig.base.json",
+        ".gitignore",
+        "packages/core/tsconfig.json"
+      ],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+      "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+      "contextPrompt": "You are implementing the declared Exact files assigned to the overflow task for \"00001-monorepo-skeleton-and-packages-core-modu\": package.json\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+    }
+  ],
+  "artifactsDir": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa",
+  "steps": {
+    "1": {
+      "name": "derivation",
+      "status": "skipped",
+      "startedAt": "2026-12-24T08:06:10.367Z",
+      "completedAt": "2026-12-24T08:06:10.371Z",
+      "output": {
+        "derivationNeeded": false
+      },
+      "artifact": null
+    },
+    "2": {
+      "name": "refinement",
+      "status": "completed",
+      "startedAt": "2026-12-24T08:06:10.374Z",
+      "completedAt": "2026-12-24T08:06:12.060Z",
+      "output": {
+        "hasGaps": true,
+        "gaps": [
+          {
+            "dimension": "state_persistence",
+            "question": "Where should session state be persisted across runs?",
+            "options": [
+              "(Recommended) Persist to .sdw/state/{runId}.state.json",
+              "Store ephemeral state in memory without writing to disk",
+              "Persist state to repo root .state.json"
+            ],
+            "defaultChoice": "(Recommended) Persist to .sdw/state/{runId}.state.json"
+          }
+        ],
+        "gapsResolved": [
+          {
+            "dimension": "state_persistence",
+            "question": "Where should session state be persisted across runs?",
+            "chosenOption": "(Recommended) Persist to .sdw/state/{runId}.state.json"
+          }
+        ],
+        "blueprint": {
+          "targetFiles": [
+            "packages/core/package.json",
+            "packages/core/tsconfig.json",
+            "packages/core/src/index.ts",
+            "packages/core/src/manifest.ts",
+            "packages/core/src/events.ts",
+            "packages/core/src/adapters.ts",
+            "packages/core/test/manifest.test.ts",
+            "packages/core/test/events.test.ts",
+            "packages/core/test/adapters.test.ts",
+            ".agents/skills/sdw-spec/scripts/validate_spec.cjs"
+          ],
+          "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+          "testPlan": "Registering two modules with identical `id` throws a duplicate-module error."
+        }
+      },
+      "artifact": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-2.md"
+    },
+    "3": {
+      "name": "dag_generation",
+      "status": "completed",
+      "startedAt": "2026-12-24T08:06:12.062Z",
+      "completedAt": "2026-12-24T08:06:13.294Z",
+      "output": {
+        "complexity": {
+          "acCount": 8,
+          "touchpoints": [
+            "cli",
+            "state",
+            "vcs",
+            "pr",
+            "ui"
+          ],
+          "level": "complex",
+          "isComplex": true
+        },
+        "execMode": "sequential",
+        "taskCount": 3,
+        "totalTasks": 7,
+        "levels": [
+          [
+            "task-1-test"
+          ],
+          [
+            "task-1-impl"
+          ],
+          [
+            "task-2-test"
+          ],
+          [
+            "task-2-impl"
+          ],
+          [
+            "task-3-test"
+          ],
+          [
+            "task-3-impl"
+          ],
+          [
+            "task-4-impl"
+          ]
+        ],
+        "fileDisjointness": {
+          "disjoint": true,
+          "disjointPairs": [
+            [
+              "task-1-test",
+              "task-1-impl"
+            ],
+            [
+              "task-1-test",
+              "task-2-test"
+            ],
+            [
+              "task-1-impl",
+              "task-2-test"
+            ]
+          ],
+          "overlappingPairs": []
+        },
+        "taskFileDisjointness": {
+          "disjoint": true,
+          "disjointPairs": [
+            [
+              "task-1-test",
+              "task-1-impl"
+            ],
+            [
+              "task-1-test",
+              "task-2-test"
+            ],
+            [
+              "task-1-test",
+              "task-2-impl"
+            ],
+            [
+              "task-1-test",
+              "task-3-test"
+            ],
+            [
+              "task-1-test",
+              "task-3-impl"
+            ],
+            [
+              "task-1-test",
+              "task-4-impl"
+            ],
+            [
+              "task-1-impl",
+              "task-2-test"
+            ],
+            [
+              "task-1-impl",
+              "task-2-impl"
+            ],
+            [
+              "task-1-impl",
+              "task-3-test"
+            ],
+            [
+              "task-1-impl",
+              "task-3-impl"
+            ],
+            [
+              "task-1-impl",
+              "task-4-impl"
+            ],
+            [
+              "task-2-test",
+              "task-2-impl"
+            ],
+            [
+              "task-2-test",
+              "task-3-test"
+            ],
+            [
+              "task-2-test",
+              "task-3-impl"
+            ],
+            [
+              "task-2-test",
+              "task-4-impl"
+            ],
+            [
+              "task-2-impl",
+              "task-3-test"
+            ],
+            [
+              "task-2-impl",
+              "task-3-impl"
+            ],
+            [
+              "task-2-impl",
+              "task-4-impl"
+            ],
+            [
+              "task-3-test",
+              "task-3-impl"
+            ],
+            [
+              "task-3-test",
+              "task-4-impl"
+            ],
+            [
+              "task-3-impl",
+              "task-4-impl"
+            ]
+          ],
+          "overlappingPairs": []
+        },
+        "exactFileCoverage": {
+          "exactFiles": [
+            "package.json",
+            "packages/core/package.json",
+            "packages/core/tsconfig.json",
+            "packages/core/src/manifest.ts",
+            "packages/core/src/events.ts",
+            "packages/core/src/adapters.ts",
+            "packages/core/src/index.ts",
+            "packages/core/test/manifest.test.ts",
+            "packages/core/test/events.test.ts",
+            "packages/core/test/adapters.test.ts"
+          ],
+          "entries": [
+            {
+              "path": "package.json",
+              "tasks": [
+                "task-4-impl"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/core/package.json",
+              "tasks": [
+                "task-1-impl"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/core/tsconfig.json",
+              "tasks": [
+                "task-1-impl"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/core/src/manifest.ts",
+              "tasks": [
+                "task-1-impl"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/core/src/events.ts",
+              "tasks": [
+                "task-1-impl"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/core/src/adapters.ts",
+              "tasks": [
+                "task-3-impl"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/core/src/index.ts",
+              "tasks": [
+                "task-3-impl"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/core/test/manifest.test.ts",
+              "tasks": [
+                "task-1-test"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/core/test/events.test.ts",
+              "tasks": [
+                "task-1-test"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/core/test/adapters.test.ts",
+              "tasks": [
+                "task-3-test"
+              ],
+              "status": "assigned"
+            }
+          ],
+          "uncovered": []
+        },
+        "orderedStepCoverage": [],
+        "tasks": [
+          {
+            "id": "task-1-test",
+            "role": "test_author",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Core Logic & Foundation)",
+            "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+            "coveredAcs": [
+              "AC1",
+              "AC2",
+              "AC3"
+            ],
+            "level": 0,
+            "parallelizable": false,
+            "dependencies": [],
+            "status": "pending",
+            "targetFiles": [
+              "packages/core/test/manifest.test.ts",
+              "packages/core/test/events.test.ts",
+              "packages/core/test/adapters.test.ts"
+            ],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+            "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+            "contextPrompt": "You are authoring tests for Task 1 of \"00001-monorepo-skeleton-and-packages-core-modu\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC1: The monorepo root shall declare `npm workspaces` including `packages/*`, require Node.js `>=22.20.0` in `engines`, and build all workspace packages as TypeScript ESM modules.\n- AC2: The `packages/core` package shall have zero runtime npm dependencies and export its public types and factories from `packages/core/src/index.ts`.\n- AC3: When a valid `ModuleManifest` is registered in `ModuleRegistry`, the registry shall store it, preserve its declared dependencies, and resolve deterministic topological start and reverse stop orders.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+          },
+          {
+            "id": "task-1-impl",
+            "role": "implementation",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Core Logic & Foundation",
+            "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+            "coveredAcs": [
+              "AC1",
+              "AC2",
+              "AC3"
+            ],
+            "level": 1,
+            "parallelizable": false,
+            "dependencies": [
+              "task-1-test"
+            ],
+            "status": "pending",
+            "targetFiles": [
+              "packages/core/package.json",
+              "packages/core/tsconfig.json",
+              "packages/core/src/index.ts",
+              "packages/core/src/manifest.ts",
+              "packages/core/src/events.ts",
+              "package.json"
+            ],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+            "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+            "contextPrompt": "You are implementing Task 1 for \"00001-monorepo-skeleton-and-packages-core-modu\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC1: The monorepo root shall declare `npm workspaces` including `packages/*`, require Node.js `>=22.20.0` in `engines`, and build all workspace packages as TypeScript ESM modules.\n- AC2: The `packages/core` package shall have zero runtime npm dependencies and export its public types and factories from `packages/core/src/index.ts`.\n- AC3: When a valid `ModuleManifest` is registered in `ModuleRegistry`, the registry shall store it, preserve its declared dependencies, and resolve deterministic topological start and reverse stop orders.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+          },
+          {
+            "id": "task-2-test",
+            "role": "test_author",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Workflows & Integration)",
+            "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+            "coveredAcs": [
+              "AC4",
+              "AC5",
+              "AC6"
+            ],
+            "level": 2,
+            "parallelizable": false,
+            "dependencies": [
+              "task-1-impl"
+            ],
+            "status": "pending",
+            "targetFiles": [],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+            "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+            "contextPrompt": "You are authoring tests for Task 2 of \"00001-monorepo-skeleton-and-packages-core-modu\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC4: If a module is registered with a duplicate `id`, a missing dependency, or a dependency cycle, then the `ModuleRegistry` shall reject the registration or start-order resolution with a descriptive error naming the offending module id.\n- AC5: When an event is published on `EventBus`, the bus shall invoke all active subscribers for that event type in subscription order with an `EventEnvelope` containing `id`, `type`, `source`, ISO-8601 `timestamp`, and a `structuredClone`-isolated `payload`, and return the `Promise.allSettled` outcomes without a failing subscriber aborting subsequent subscribers.\n- AC6: When a subscriber invokes its returned unsubscribe function, the `EventBus` shall stop delivering subsequent events to that subscriber without affecting other subscribers.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+          },
+          {
+            "id": "task-2-impl",
+            "role": "implementation",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Workflows & Integration",
+            "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+            "coveredAcs": [
+              "AC4",
+              "AC5",
+              "AC6"
+            ],
+            "level": 3,
+            "parallelizable": false,
+            "dependencies": [
+              "task-2-test"
+            ],
+            "status": "pending",
+            "targetFiles": [
+              "packages/core/src/manifest.ts",
+              "packages/core/src/events.ts"
+            ],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+            "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+            "contextPrompt": "You are implementing Task 2 for \"00001-monorepo-skeleton-and-packages-core-modu\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC4: If a module is registered with a duplicate `id`, a missing dependency, or a dependency cycle, then the `ModuleRegistry` shall reject the registration or start-order resolution with a descriptive error naming the offending module id.\n- AC5: When an event is published on `EventBus`, the bus shall invoke all active subscribers for that event type in subscription order with an `EventEnvelope` containing `id`, `type`, `source`, ISO-8601 `timestamp`, and a `structuredClone`-isolated `payload`, and return the `Promise.allSettled` outcomes without a failing subscriber aborting subsequent subscribers.\n- AC6: When a subscriber invokes its returned unsubscribe function, the `EventBus` shall stop delivering subsequent events to that subscriber without affecting other subscribers.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+          },
+          {
+            "id": "task-3-test",
+            "role": "test_author",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Task 3)",
+            "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+            "coveredAcs": [
+              "AC7",
+              "AC8"
+            ],
+            "level": 4,
+            "parallelizable": false,
+            "dependencies": [
+              "task-2-impl"
+            ],
+            "status": "pending",
+            "targetFiles": [
+              "packages/core/test/adapters.test.ts"
+            ],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+            "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+            "contextPrompt": "You are authoring tests for Task 3 of \"00001-monorepo-skeleton-and-packages-core-modu\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC7: The `packages/core` adapter interfaces (`AdapterDescriptor`, `MemoryAdapter`, `RunnerAdapter`) shall define transport- and agent-agnostic contracts verified by in-memory stub-adapter tests without referencing any concrete LLM vendor, CLI binary, or coding agent runtime.\n- AC8: When `npm run build && npm test` is executed from the repository root, the build and native `node:test` suites for `packages/core` shall pass with exit code `0`.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+          },
+          {
+            "id": "task-3-impl",
+            "role": "implementation",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Task 3",
+            "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+            "coveredAcs": [
+              "AC7",
+              "AC8"
+            ],
+            "level": 5,
+            "parallelizable": false,
+            "dependencies": [
+              "task-3-test"
+            ],
+            "status": "pending",
+            "targetFiles": [
+              "packages/core/src/adapters.ts",
+              "packages/core/src/index.ts"
+            ],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+            "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+            "contextPrompt": "You are implementing Task 3 for \"00001-monorepo-skeleton-and-packages-core-modu\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC7: The `packages/core` adapter interfaces (`AdapterDescriptor`, `MemoryAdapter`, `RunnerAdapter`) shall define transport- and agent-agnostic contracts verified by in-memory stub-adapter tests without referencing any concrete LLM vendor, CLI binary, or coding agent runtime.\n- AC8: When `npm run build && npm test` is executed from the repository root, the build and native `node:test` suites for `packages/core` shall pass with exit code `0`.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+          },
+          {
+            "id": "task-4-impl",
+            "role": "implementation",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Exact Files Overflow",
+            "description": "Execute the declared Exact files assigned to this overflow task unit.",
+            "coveredAcs": [],
+            "overflowUnit": true,
+            "level": 6,
+            "parallelizable": false,
+            "dependencies": [
+              "task-3-impl"
+            ],
+            "status": "pending",
+            "targetFiles": [
+              "package.json",
+              "tsconfig.base.json",
+              ".gitignore",
+              "packages/core/tsconfig.json"
+            ],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+            "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+            "contextPrompt": "You are implementing the declared Exact files assigned to the overflow task for \"00001-monorepo-skeleton-and-packages-core-modu\": package.json\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+          }
+        ]
+      },
+      "artifact": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-3.md",
+      "tasks": [
+        {
+          "id": "task-1-test",
+          "role": "test_author",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Core Logic & Foundation)",
+          "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+          "coveredAcs": [
+            "AC1",
+            "AC2",
+            "AC3"
+          ],
+          "level": 0,
+          "parallelizable": false,
+          "dependencies": [],
+          "status": "pending",
+          "targetFiles": [
+            "packages/core/test/manifest.test.ts",
+            "packages/core/test/events.test.ts",
+            "packages/core/test/adapters.test.ts"
+          ],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+          "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+          "contextPrompt": "You are authoring tests for Task 1 of \"00001-monorepo-skeleton-and-packages-core-modu\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC1: The monorepo root shall declare `npm workspaces` including `packages/*`, require Node.js `>=22.20.0` in `engines`, and build all workspace packages as TypeScript ESM modules.\n- AC2: The `packages/core` package shall have zero runtime npm dependencies and export its public types and factories from `packages/core/src/index.ts`.\n- AC3: When a valid `ModuleManifest` is registered in `ModuleRegistry`, the registry shall store it, preserve its declared dependencies, and resolve deterministic topological start and reverse stop orders.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+        },
+        {
+          "id": "task-1-impl",
+          "role": "implementation",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Core Logic & Foundation",
+          "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+          "coveredAcs": [
+            "AC1",
+            "AC2",
+            "AC3"
+          ],
+          "level": 1,
+          "parallelizable": false,
+          "dependencies": [
+            "task-1-test"
+          ],
+          "status": "pending",
+          "targetFiles": [
+            "packages/core/package.json",
+            "packages/core/tsconfig.json",
+            "packages/core/src/index.ts",
+            "packages/core/src/manifest.ts",
+            "packages/core/src/events.ts"
+          ],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+          "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+          "contextPrompt": "You are implementing Task 1 for \"00001-monorepo-skeleton-and-packages-core-modu\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC1: The monorepo root shall declare `npm workspaces` including `packages/*`, require Node.js `>=22.20.0` in `engines`, and build all workspace packages as TypeScript ESM modules.\n- AC2: The `packages/core` package shall have zero runtime npm dependencies and export its public types and factories from `packages/core/src/index.ts`.\n- AC3: When a valid `ModuleManifest` is registered in `ModuleRegistry`, the registry shall store it, preserve its declared dependencies, and resolve deterministic topological start and reverse stop orders.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+        },
+        {
+          "id": "task-2-test",
+          "role": "test_author",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Workflows & Integration)",
+          "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+          "coveredAcs": [
+            "AC4",
+            "AC5",
+            "AC6"
+          ],
+          "level": 2,
+          "parallelizable": false,
+          "dependencies": [
+            "task-1-impl"
+          ],
+          "status": "pending",
+          "targetFiles": [],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+          "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+          "contextPrompt": "You are authoring tests for Task 2 of \"00001-monorepo-skeleton-and-packages-core-modu\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC4: If a module is registered with a duplicate `id`, a missing dependency, or a dependency cycle, then the `ModuleRegistry` shall reject the registration or start-order resolution with a descriptive error naming the offending module id.\n- AC5: When an event is published on `EventBus`, the bus shall invoke all active subscribers for that event type in subscription order with an `EventEnvelope` containing `id`, `type`, `source`, ISO-8601 `timestamp`, and a `structuredClone`-isolated `payload`, and return the `Promise.allSettled` outcomes without a failing subscriber aborting subsequent subscribers.\n- AC6: When a subscriber invokes its returned unsubscribe function, the `EventBus` shall stop delivering subsequent events to that subscriber without affecting other subscribers.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+        },
+        {
+          "id": "task-2-impl",
+          "role": "implementation",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Workflows & Integration",
+          "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+          "coveredAcs": [
+            "AC4",
+            "AC5",
+            "AC6"
+          ],
+          "level": 3,
+          "parallelizable": false,
+          "dependencies": [
+            "task-2-test"
+          ],
+          "status": "pending",
+          "targetFiles": [
+            "packages/core/src/adapters.ts"
+          ],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+          "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+          "contextPrompt": "You are implementing Task 2 for \"00001-monorepo-skeleton-and-packages-core-modu\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC4: If a module is registered with a duplicate `id`, a missing dependency, or a dependency cycle, then the `ModuleRegistry` shall reject the registration or start-order resolution with a descriptive error naming the offending module id.\n- AC5: When an event is published on `EventBus`, the bus shall invoke all active subscribers for that event type in subscription order with an `EventEnvelope` containing `id`, `type`, `source`, ISO-8601 `timestamp`, and a `structuredClone`-isolated `payload`, and return the `Promise.allSettled` outcomes without a failing subscriber aborting subsequent subscribers.\n- AC6: When a subscriber invokes its returned unsubscribe function, the `EventBus` shall stop delivering subsequent events to that subscriber without affecting other subscribers.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+        },
+        {
+          "id": "task-3-test",
+          "role": "test_author",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Task 3)",
+          "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+          "coveredAcs": [
+            "AC7",
+            "AC8"
+          ],
+          "level": 4,
+          "parallelizable": false,
+          "dependencies": [
+            "task-2-impl"
+          ],
+          "status": "pending",
+          "targetFiles": [],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+          "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+          "contextPrompt": "You are authoring tests for Task 3 of \"00001-monorepo-skeleton-and-packages-core-modu\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC7: The `packages/core` adapter interfaces (`AdapterDescriptor`, `MemoryAdapter`, `RunnerAdapter`) shall define transport- and agent-agnostic contracts verified by in-memory stub-adapter tests without referencing any concrete LLM vendor, CLI binary, or coding agent runtime.\n- AC8: When `npm run build && npm test` is executed from the repository root, the build and native `node:test` suites for `packages/core` shall pass with exit code `0`.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+        },
+        {
+          "id": "task-3-impl",
+          "role": "implementation",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Task 3",
+          "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+          "coveredAcs": [
+            "AC7",
+            "AC8"
+          ],
+          "level": 5,
+          "parallelizable": false,
+          "dependencies": [
+            "task-3-test"
+          ],
+          "status": "pending",
+          "targetFiles": [
+            "PROJECT.PRD.md"
+          ],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+          "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+          "contextPrompt": "You are implementing Task 3 for \"00001-monorepo-skeleton-and-packages-core-modu\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC7: The `packages/core` adapter interfaces (`AdapterDescriptor`, `MemoryAdapter`, `RunnerAdapter`) shall define transport- and agent-agnostic contracts verified by in-memory stub-adapter tests without referencing any concrete LLM vendor, CLI binary, or coding agent runtime.\n- AC8: When `npm run build && npm test` is executed from the repository root, the build and native `node:test` suites for `packages/core` shall pass with exit code `0`.\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+        },
+        {
+          "id": "task-4-impl",
+          "role": "implementation",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Exact Files Overflow",
+          "description": "Execute the declared Exact files assigned to this overflow task unit.",
+          "coveredAcs": [],
+          "overflowUnit": true,
+          "level": 6,
+          "parallelizable": false,
+          "dependencies": [
+            "task-3-impl"
+          ],
+          "status": "pending",
+          "targetFiles": [
+            "package.json"
+          ],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.",
+          "testPlan": "Registering two modules with identical `id` throws a duplicate-module error.",
+          "contextPrompt": "You are implementing the declared Exact files assigned to the overflow task for \"00001-monorepo-skeleton-and-packages-core-modu\": package.json\n\nArchitectural Approach:\nGoal: Establish the `npm workspaces` monorepo skeleton for `jpolvora-echosystem` and deliver `packages/core`, the minimal shared foundation that keeps every module flexibly composable and strictly harness- and agent-agnostic.\n\nTest Plan:\nRegistering two modules with identical `id` throws a duplicate-module error."
+        }
+      ]
+    },
+    "4": {
+      "name": "implementation",
+      "status": "completed",
+      "startedAt": null,
+      "completedAt": "2026-12-24T08:18:21.471Z",
+      "output": {
+        "tasks": {
+          "task-1-test": {
+            "id": "task-1-test",
+            "role": "test_author",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Core Logic & Foundation)",
+            "status": "completed",
+            "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-test.prompt.md",
+            "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-test.evidence.json",
+            "workingDir": ".",
+            "coveredAcs": [
+              "AC1",
+              "AC2",
+              "AC3"
+            ],
+            "dependencies": [],
+            "sequence": 1,
+            "dispatchedAt": "2026-12-24T08:06:13.307Z",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "commitSha": "ee941a80b4512eace6c648a452b503537f433e82",
+            "checkpointTag": "sdw-checkpoint-run-1798099570353-00001-monorepo-skeleton-and-pa-task-1-test",
+            "filesChanged": [
+              "packages/core/test/manifest.test.ts"
+            ],
+            "acIds": [
+              "AC1",
+              "AC2",
+              "AC3"
+            ],
+            "summary": "Authored failing-first tests in packages/core/test/manifest.test.ts pinning AC1 (root workspaces packages/*, engines >=22.20.0, tsc/node --test scripts, core type module), AC2 (zero runtime dependencies, index exports ModuleRegistry/EventBus/createEventBus), and AC3 (stored manifest preserves dependencies exactly, deterministic topological start order [assets,core,board,cli] regardless of registration order, exact reverse stop order, frozen/read-only input handling, duplicate re-registration does not overwrite). No production code modified; events/adapters test files waived to AC5-AC7 owners.",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-24T08:07:56.304Z"
+          },
+          "task-1-impl": {
+            "id": "task-1-impl",
+            "role": "implementation",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Core Logic & Foundation",
+            "status": "completed",
+            "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-impl.prompt.md",
+            "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-impl.evidence.json",
+            "workingDir": ".",
+            "coveredAcs": [
+              "AC1",
+              "AC2",
+              "AC3"
+            ],
+            "dependencies": [
+              "task-1-test"
+            ],
+            "sequence": 2,
+            "dispatchedAt": "2026-12-24T08:07:59.402Z",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "targetFiles": [
+              "packages/core/package.json",
+              "packages/core/tsconfig.json",
+              "packages/core/src/index.ts",
+              "packages/core/src/manifest.ts",
+              "packages/core/src/events.ts",
+              "package.json"
+            ],
+            "commitSha": "cf0f4d29009f5da47f7d13f1f6b66ff222b2726c",
+            "checkpointTag": "sdw-checkpoint-run-1798099570353-00001-monorepo-skeleton-and-pa-task-1-impl",
+            "filesChanged": [
+              "package.json",
+              "packages/core/package.json",
+              "packages/core/tsconfig.json",
+              "packages/core/src/index.ts",
+              "packages/core/src/manifest.ts",
+              "packages/core/src/events.ts"
+            ],
+            "acIds": [
+              "AC1",
+              "AC2",
+              "AC3"
+            ],
+            "summary": "Added npm-workspaces root config (packages/*, engines >=22.20.0, tsc/node --test scripts, typescript/@types/node devDependencies, root type kept commonjs), zero-runtime-dependency ESM packages/core with tsconfig and index exports, ModuleRegistry (copy-on-register preserving dependencies and frozen-input safety, duplicate-id rejection, deterministic lexicographic topological start order and exact reverse stop order, missing/cycle errors at resolution), and a minimal EventBus/createEventBus so AC2 index exports exist. Invariants considered: root commonjs preserved so .cjs SDW scripts are unaffected, no persisted/legacy state (greenfield, in-memory only), duplicate registration never overwrites, resolution is read-only/deterministic; sibling writers/consumers checked by repo grep for ModuleRegistry/ModuleManifest/EventBus/dependsOn (only manifest.test.ts and sibling spec 00002, whose dependsOn alias is accepted alongside dependencies; no other writers of shared state exist). Differential/corpus check: n/a, no general inference/mapping/classification logic changed (diff count n/a).",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-24T08:10:57.892Z"
+          },
+          "task-2-test": {
+            "id": "task-2-test",
+            "role": "test_author",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Workflows & Integration)",
+            "status": "completed",
+            "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-test.prompt.md",
+            "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-test.evidence.json",
+            "workingDir": ".",
+            "coveredAcs": [
+              "AC4",
+              "AC5",
+              "AC6"
+            ],
+            "dependencies": [
+              "task-1-impl"
+            ],
+            "sequence": 3,
+            "dispatchedAt": "2026-12-24T08:11:01.688Z",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "commitSha": "fdf0314180601dce7f8235a9c232ade9663f9674",
+            "checkpointTag": "sdw-checkpoint-run-1798099570353-00001-monorepo-skeleton-and-pa-task-2-test",
+            "filesChanged": [
+              "packages/core/test/manifest.test.ts",
+              "packages/core/test/events.test.ts"
+            ],
+            "acIds": [
+              "AC4",
+              "AC5",
+              "AC6"
+            ],
+            "summary": "Extended packages/core/test/manifest.test.ts with AC4 negative tests (repeat duplicate attempts never overwriting the exact stored manifest, missing and transitive missing dependencies naming the missing id and resolving once registered, missing dependsOn from sibling spec 00002, two/three-module and self cycles naming all members) and created packages/core/test/events.test.ts pinning AC5 (envelope id/type/source/ISO-8601 timestamp, distinct ids, subscription-order invocation with async subscriber, exact Promise.allSettled outcomes with sync/async failure isolation, structuredClone payload isolation, type filtering, empty publish) and AC6 (unsubscribe stops only that subscriber, middle-unsubscribe order, idempotent repeat unsubscribe, unsubscribe-before-publish, per-type independence, re-subscribe). No production code modified; adapters.test.ts waived to the AC7 owner.",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-24T08:12:20.618Z"
+          },
+          "task-2-impl": {
+            "id": "task-2-impl",
+            "role": "implementation",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Workflows & Integration",
+            "status": "completed",
+            "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-impl.prompt.md",
+            "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-impl.evidence.json",
+            "workingDir": ".",
+            "coveredAcs": [
+              "AC4",
+              "AC5",
+              "AC6"
+            ],
+            "dependencies": [
+              "task-2-test"
+            ],
+            "sequence": 4,
+            "dispatchedAt": "2026-12-24T08:12:39.827Z",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "commitSha": "fdf0314180601dce7f8235a9c232ade9663f9674",
+            "checkpointTag": null,
+            "filesChanged": [],
+            "acIds": [
+              "AC4",
+              "AC5",
+              "AC6"
+            ],
+            "summary": "No production change: verified AC4-AC6 already implemented in packages/core/src/manifest.ts and packages/core/src/events.ts by the task-1-impl baseline, and removed build artifacts (node_modules/, packages/core/dist/) created only for verification. Invariants considered: duplicate registration never overwrites stored manifest, resolution is read-only/deterministic and repeats identically on failure, dependsOn alias (sibling spec 00002) is accepted alongside dependencies, per-subscriber structuredClone isolation, subscription-order allSettled outcomes, and idempotent per-type unsubscribe; sibling writers/consumers checked by repo grep for ModuleRegistry/EventBus/resolveStartOrder/publish/subscribe/dependsOn/structuredClone/allSettled/unsubscribe (only packages/core/src, packages/core/test, and dist artifacts found; no other writers of shared state). Differential/corpus check: n/a, no inference/mapping/classification logic changed (diff count n/a). memo was present on PATH; no .nvmrc exists so the nvm default Node v26.14.0 was used. (An initial build probe before installing dev dependencies failed with tsc not found; it was superseded by the passing runs recorded in tests.)",
+            "evidenceStatus": "success",
+            "noChange": true,
+            "noChangeReason": "AC4-AC6 are already satisfied by the task-1-impl baseline in packages/core/src/manifest.ts and packages/core/src/events.ts; focused compiled tests for both files pass on Node v26.14.0 (>=22.20.0, no .nvmrc present so nvm default was used, NODE_TEST_CONTEXT unset), so no production change was needed and no test or unrelated file was edited.",
+            "completedAt": "2026-12-24T08:13:56.964Z"
+          },
+          "task-3-test": {
+            "id": "task-3-test",
+            "role": "test_author",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Task 3)",
+            "status": "completed",
+            "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-test.prompt.md",
+            "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-test.evidence.json",
+            "workingDir": ".",
+            "coveredAcs": [
+              "AC7",
+              "AC8"
+            ],
+            "dependencies": [
+              "task-2-impl"
+            ],
+            "sequence": 5,
+            "dispatchedAt": "2026-12-24T08:14:00.125Z",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "commitSha": "fe2ef582100b704eb8bf4901624b95e6eece978e",
+            "checkpointTag": "sdw-checkpoint-run-1798099570353-00001-monorepo-skeleton-and-pa-task-3-test",
+            "filesChanged": [
+              "packages/core/test/adapters.test.ts"
+            ],
+            "acIds": [
+              "AC7",
+              "AC8"
+            ],
+            "summary": "Created packages/core/test/adapters.test.ts pinning AC7 and AC8: source-level assertions that adapters.ts declares AdapterDescriptor (id/kind/descriptor), MemoryAdapter (query/record), and RunnerAdapter (dispatch/status/cancel), that index.ts re-exports all three types from adapters.js, and that adapters.ts references no concrete LLM vendor, CLI binary, coding-agent runtime, or transport token; compile-time-annotated in-memory stubs exercising exact record/query roundtrips, repeated-record accumulation, exact [] fallbacks with no stale results after success, dispatch/status/cancel sequences with exact 'unknown'/false fallbacks and idempotent repeat-cancel, frozen-descriptor read-only handling, and a Phase 2 consumer flow derived from PROJECT.PRD.md (memory hint queried back and fed into a runner dispatch); plus AC8 static pins on the root tsc/node --test scripts and the packages/core test script. No production code modified; manifest.test.ts and events.test.ts waived to their AC owners. Tests fail for the intended reason only: adapters.ts and its index re-exports do not exist yet.",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-24T08:15:41.497Z"
+          },
+          "task-3-impl": {
+            "id": "task-3-impl",
+            "role": "implementation",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Task 3",
+            "status": "completed",
+            "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-impl.prompt.md",
+            "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-impl.evidence.json",
+            "workingDir": ".",
+            "coveredAcs": [
+              "AC7",
+              "AC8"
+            ],
+            "dependencies": [
+              "task-3-test"
+            ],
+            "sequence": 6,
+            "dispatchedAt": "2026-12-24T08:15:46.896Z",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "commitSha": "cc8c953beb684065819b0c320319392bc24c9b75",
+            "checkpointTag": "sdw-checkpoint-run-1798099570353-00001-monorepo-skeleton-and-pa-task-3-impl",
+            "filesChanged": [
+              "packages/core/src/adapters.ts",
+              "packages/core/src/index.ts"
+            ],
+            "acIds": [
+              "AC7",
+              "AC8"
+            ],
+            "summary": "Created packages/core/src/adapters.ts with transport- and agent-agnostic AdapterDescriptor (id/kind), MemoryAdapter (descriptor, record, query), and RunnerAdapter (descriptor, dispatch, status, cancel) interfaces, and re-exported all three types from packages/core/src/index.ts. Invariants considered: no concrete vendor/CLI/runtime/transport references in adapters.ts, descriptor is read-only/frozen-safe, no persisted formats or ordering metadata changed. Sibling writers/producers/consumers checked by grep for AdapterDescriptor/MemoryAdapter/RunnerAdapter across the repo (specs, state, and packages/core/test/adapters.test.ts only; no other production consumers or sibling writers). Differential/corpus check: n/a because no general inference, mapping, parsing, or classification logic changed (diff count n/a).",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-24T08:16:53.538Z"
+          },
+          "task-4-impl": {
+            "id": "task-4-impl",
+            "role": "implementation",
+            "title": "00001-monorepo-skeleton-and-packages-core-modu — Exact Files Overflow",
+            "status": "completed",
+            "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-4-impl.prompt.md",
+            "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-4-impl.evidence.json",
+            "workingDir": ".",
+            "coveredAcs": [],
+            "dependencies": [
+              "task-3-impl"
+            ],
+            "sequence": 7,
+            "dispatchedAt": "2026-12-24T08:17:11.793Z",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "commitSha": "697416edfc4705c70c10f88f31d0b2e7d35a39bf",
+            "checkpointTag": "sdw-checkpoint-run-1798099570353-00001-monorepo-skeleton-and-pa-task-4-impl",
+            "filesChanged": [
+              "package.json",
+              "tsconfig.base.json",
+              ".gitignore",
+              "packages/core/tsconfig.json"
+            ],
+            "acIds": [],
+            "summary": "Completed spec Step 1 exact files: root package.json keeps type commonjs, workspaces packages/*, engines >=22.20.0, build/test scripts using tsc -b and node --test, and now declares @opencode/cli (latest, matching sibling repos) alongside typescript and @types/node in devDependencies; created tsconfig.base.json with shared ES2022/NodeNext ESM, declaration and composite project-reference compiler options (preserving the prior lib/types/strict settings) and made packages/core/tsconfig.json extend it while keeping its dist outDir/rootDir and src+test include; created root .gitignore covering node_modules/, dist/, and local SQLite/DB artifacts (*.sqlite, *.sqlite3, *.db plus db journal/shm/wal sidecars). Invariants considered: root commonjs preserved so .cjs SDW scripts and bin/review-dry-run.cjs are unaffected, packages/core stays type module with zero runtime deps, and prior compiler semantics (target/module/lib/types/strict/declaration/composite) moved unchanged into the base config. Sibling writers/producers/consumers checked by grep for tsconfig.base, @opencode/cli, and tsc -b across package.json files, bin/review-dry-run.cjs, packages, and CI (only spec, stale state, and review-dry-run references; no other production consumer or sibling writer of these configs). Differential/corpus check: n/a because no inference, mapping, parsing, or classification logic changed (diff count n/a). Note: @opencode/cli declared but not installed in this run; build/test do not require it and node_modules from the prior task was reused without committing.",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-24T08:18:21.460Z"
+          }
+        },
+        "gates": {}
+      },
+      "artifact": null,
+      "tasks": {
+        "task-1-test": {
+          "id": "task-1-test",
+          "role": "test_author",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Core Logic & Foundation)",
+          "status": "completed",
+          "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-test.prompt.md",
+          "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-test.evidence.json",
+          "workingDir": ".",
+          "coveredAcs": [
+            "AC1",
+            "AC2",
+            "AC3"
+          ],
+          "dependencies": [],
+          "sequence": 1,
+          "dispatchedAt": "2026-12-24T08:06:13.307Z",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "commitSha": "ee941a80b4512eace6c648a452b503537f433e82",
+          "checkpointTag": "sdw-checkpoint-run-1798099570353-00001-monorepo-skeleton-and-pa-task-1-test",
+          "filesChanged": [
+            "packages/core/test/manifest.test.ts"
+          ],
+          "acIds": [
+            "AC1",
+            "AC2",
+            "AC3"
+          ],
+          "summary": "Authored failing-first tests in packages/core/test/manifest.test.ts pinning AC1 (root workspaces packages/*, engines >=22.20.0, tsc/node --test scripts, core type module), AC2 (zero runtime dependencies, index exports ModuleRegistry/EventBus/createEventBus), and AC3 (stored manifest preserves dependencies exactly, deterministic topological start order [assets,core,board,cli] regardless of registration order, exact reverse stop order, frozen/read-only input handling, duplicate re-registration does not overwrite). No production code modified; events/adapters test files waived to AC5-AC7 owners.",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-24T08:07:56.304Z"
+        },
+        "task-1-impl": {
+          "id": "task-1-impl",
+          "role": "implementation",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Core Logic & Foundation",
+          "status": "completed",
+          "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-impl.prompt.md",
+          "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-impl.evidence.json",
+          "workingDir": ".",
+          "coveredAcs": [
+            "AC1",
+            "AC2",
+            "AC3"
+          ],
+          "dependencies": [
+            "task-1-test"
+          ],
+          "sequence": 2,
+          "dispatchedAt": "2026-12-24T08:07:59.402Z",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "targetFiles": [
+            "packages/core/package.json",
+            "packages/core/tsconfig.json",
+            "packages/core/src/index.ts",
+            "packages/core/src/manifest.ts",
+            "packages/core/src/events.ts",
+            "package.json"
+          ],
+          "commitSha": "cf0f4d29009f5da47f7d13f1f6b66ff222b2726c",
+          "checkpointTag": "sdw-checkpoint-run-1798099570353-00001-monorepo-skeleton-and-pa-task-1-impl",
+          "filesChanged": [
+            "package.json",
+            "packages/core/package.json",
+            "packages/core/tsconfig.json",
+            "packages/core/src/index.ts",
+            "packages/core/src/manifest.ts",
+            "packages/core/src/events.ts"
+          ],
+          "acIds": [
+            "AC1",
+            "AC2",
+            "AC3"
+          ],
+          "summary": "Added npm-workspaces root config (packages/*, engines >=22.20.0, tsc/node --test scripts, typescript/@types/node devDependencies, root type kept commonjs), zero-runtime-dependency ESM packages/core with tsconfig and index exports, ModuleRegistry (copy-on-register preserving dependencies and frozen-input safety, duplicate-id rejection, deterministic lexicographic topological start order and exact reverse stop order, missing/cycle errors at resolution), and a minimal EventBus/createEventBus so AC2 index exports exist. Invariants considered: root commonjs preserved so .cjs SDW scripts are unaffected, no persisted/legacy state (greenfield, in-memory only), duplicate registration never overwrites, resolution is read-only/deterministic; sibling writers/consumers checked by repo grep for ModuleRegistry/ModuleManifest/EventBus/dependsOn (only manifest.test.ts and sibling spec 00002, whose dependsOn alias is accepted alongside dependencies; no other writers of shared state exist). Differential/corpus check: n/a, no general inference/mapping/classification logic changed (diff count n/a).",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-24T08:10:57.892Z"
+        },
+        "task-2-test": {
+          "id": "task-2-test",
+          "role": "test_author",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Workflows & Integration)",
+          "status": "completed",
+          "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-test.prompt.md",
+          "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-test.evidence.json",
+          "workingDir": ".",
+          "coveredAcs": [
+            "AC4",
+            "AC5",
+            "AC6"
+          ],
+          "dependencies": [
+            "task-1-impl"
+          ],
+          "sequence": 3,
+          "dispatchedAt": "2026-12-24T08:11:01.688Z",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "commitSha": "fdf0314180601dce7f8235a9c232ade9663f9674",
+          "checkpointTag": "sdw-checkpoint-run-1798099570353-00001-monorepo-skeleton-and-pa-task-2-test",
+          "filesChanged": [
+            "packages/core/test/manifest.test.ts",
+            "packages/core/test/events.test.ts"
+          ],
+          "acIds": [
+            "AC4",
+            "AC5",
+            "AC6"
+          ],
+          "summary": "Extended packages/core/test/manifest.test.ts with AC4 negative tests (repeat duplicate attempts never overwriting the exact stored manifest, missing and transitive missing dependencies naming the missing id and resolving once registered, missing dependsOn from sibling spec 00002, two/three-module and self cycles naming all members) and created packages/core/test/events.test.ts pinning AC5 (envelope id/type/source/ISO-8601 timestamp, distinct ids, subscription-order invocation with async subscriber, exact Promise.allSettled outcomes with sync/async failure isolation, structuredClone payload isolation, type filtering, empty publish) and AC6 (unsubscribe stops only that subscriber, middle-unsubscribe order, idempotent repeat unsubscribe, unsubscribe-before-publish, per-type independence, re-subscribe). No production code modified; adapters.test.ts waived to the AC7 owner.",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-24T08:12:20.618Z"
+        },
+        "task-2-impl": {
+          "id": "task-2-impl",
+          "role": "implementation",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Workflows & Integration",
+          "status": "completed",
+          "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-impl.prompt.md",
+          "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-impl.evidence.json",
+          "workingDir": ".",
+          "coveredAcs": [
+            "AC4",
+            "AC5",
+            "AC6"
+          ],
+          "dependencies": [
+            "task-2-test"
+          ],
+          "sequence": 4,
+          "dispatchedAt": "2026-12-24T08:12:39.827Z",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "commitSha": "fdf0314180601dce7f8235a9c232ade9663f9674",
+          "checkpointTag": null,
+          "filesChanged": [],
+          "acIds": [
+            "AC4",
+            "AC5",
+            "AC6"
+          ],
+          "summary": "No production change: verified AC4-AC6 already implemented in packages/core/src/manifest.ts and packages/core/src/events.ts by the task-1-impl baseline, and removed build artifacts (node_modules/, packages/core/dist/) created only for verification. Invariants considered: duplicate registration never overwrites stored manifest, resolution is read-only/deterministic and repeats identically on failure, dependsOn alias (sibling spec 00002) is accepted alongside dependencies, per-subscriber structuredClone isolation, subscription-order allSettled outcomes, and idempotent per-type unsubscribe; sibling writers/consumers checked by repo grep for ModuleRegistry/EventBus/resolveStartOrder/publish/subscribe/dependsOn/structuredClone/allSettled/unsubscribe (only packages/core/src, packages/core/test, and dist artifacts found; no other writers of shared state). Differential/corpus check: n/a, no inference/mapping/classification logic changed (diff count n/a). memo was present on PATH; no .nvmrc exists so the nvm default Node v26.14.0 was used. (An initial build probe before installing dev dependencies failed with tsc not found; it was superseded by the passing runs recorded in tests.)",
+          "evidenceStatus": "success",
+          "noChange": true,
+          "noChangeReason": "AC4-AC6 are already satisfied by the task-1-impl baseline in packages/core/src/manifest.ts and packages/core/src/events.ts; focused compiled tests for both files pass on Node v26.14.0 (>=22.20.0, no .nvmrc present so nvm default was used, NODE_TEST_CONTEXT unset), so no production change was needed and no test or unrelated file was edited.",
+          "completedAt": "2026-12-24T08:13:56.964Z"
+        },
+        "task-3-test": {
+          "id": "task-3-test",
+          "role": "test_author",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Test Authoring (Task 3)",
+          "status": "completed",
+          "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-test.prompt.md",
+          "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-test.evidence.json",
+          "workingDir": ".",
+          "coveredAcs": [
+            "AC7",
+            "AC8"
+          ],
+          "dependencies": [
+            "task-2-impl"
+          ],
+          "sequence": 5,
+          "dispatchedAt": "2026-12-24T08:14:00.125Z",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "commitSha": "fe2ef582100b704eb8bf4901624b95e6eece978e",
+          "checkpointTag": "sdw-checkpoint-run-1798099570353-00001-monorepo-skeleton-and-pa-task-3-test",
+          "filesChanged": [
+            "packages/core/test/adapters.test.ts"
+          ],
+          "acIds": [
+            "AC7",
+            "AC8"
+          ],
+          "summary": "Created packages/core/test/adapters.test.ts pinning AC7 and AC8: source-level assertions that adapters.ts declares AdapterDescriptor (id/kind/descriptor), MemoryAdapter (query/record), and RunnerAdapter (dispatch/status/cancel), that index.ts re-exports all three types from adapters.js, and that adapters.ts references no concrete LLM vendor, CLI binary, coding-agent runtime, or transport token; compile-time-annotated in-memory stubs exercising exact record/query roundtrips, repeated-record accumulation, exact [] fallbacks with no stale results after success, dispatch/status/cancel sequences with exact 'unknown'/false fallbacks and idempotent repeat-cancel, frozen-descriptor read-only handling, and a Phase 2 consumer flow derived from PROJECT.PRD.md (memory hint queried back and fed into a runner dispatch); plus AC8 static pins on the root tsc/node --test scripts and the packages/core test script. No production code modified; manifest.test.ts and events.test.ts waived to their AC owners. Tests fail for the intended reason only: adapters.ts and its index re-exports do not exist yet.",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-24T08:15:41.497Z"
+        },
+        "task-3-impl": {
+          "id": "task-3-impl",
+          "role": "implementation",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Task 3",
+          "status": "completed",
+          "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-impl.prompt.md",
+          "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-impl.evidence.json",
+          "workingDir": ".",
+          "coveredAcs": [
+            "AC7",
+            "AC8"
+          ],
+          "dependencies": [
+            "task-3-test"
+          ],
+          "sequence": 6,
+          "dispatchedAt": "2026-12-24T08:15:46.896Z",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "commitSha": "cc8c953beb684065819b0c320319392bc24c9b75",
+          "checkpointTag": "sdw-checkpoint-run-1798099570353-00001-monorepo-skeleton-and-pa-task-3-impl",
+          "filesChanged": [
+            "packages/core/src/adapters.ts",
+            "packages/core/src/index.ts"
+          ],
+          "acIds": [
+            "AC7",
+            "AC8"
+          ],
+          "summary": "Created packages/core/src/adapters.ts with transport- and agent-agnostic AdapterDescriptor (id/kind), MemoryAdapter (descriptor, record, query), and RunnerAdapter (descriptor, dispatch, status, cancel) interfaces, and re-exported all three types from packages/core/src/index.ts. Invariants considered: no concrete vendor/CLI/runtime/transport references in adapters.ts, descriptor is read-only/frozen-safe, no persisted formats or ordering metadata changed. Sibling writers/producers/consumers checked by grep for AdapterDescriptor/MemoryAdapter/RunnerAdapter across the repo (specs, state, and packages/core/test/adapters.test.ts only; no other production consumers or sibling writers). Differential/corpus check: n/a because no general inference, mapping, parsing, or classification logic changed (diff count n/a).",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-24T08:16:53.538Z"
+        },
+        "task-4-impl": {
+          "id": "task-4-impl",
+          "role": "implementation",
+          "title": "00001-monorepo-skeleton-and-packages-core-modu — Exact Files Overflow",
+          "status": "completed",
+          "promptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-4-impl.prompt.md",
+          "evidencePath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-4-impl.evidence.json",
+          "workingDir": ".",
+          "coveredAcs": [],
+          "dependencies": [
+            "task-3-impl"
+          ],
+          "sequence": 7,
+          "dispatchedAt": "2026-12-24T08:17:11.793Z",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "commitSha": "697416edfc4705c70c10f88f31d0b2e7d35a39bf",
+          "checkpointTag": "sdw-checkpoint-run-1798099570353-00001-monorepo-skeleton-and-pa-task-4-impl",
+          "filesChanged": [
+            "package.json",
+            "tsconfig.base.json",
+            ".gitignore",
+            "packages/core/tsconfig.json"
+          ],
+          "acIds": [],
+          "summary": "Completed spec Step 1 exact files: root package.json keeps type commonjs, workspaces packages/*, engines >=22.20.0, build/test scripts using tsc -b and node --test, and now declares @opencode/cli (latest, matching sibling repos) alongside typescript and @types/node in devDependencies; created tsconfig.base.json with shared ES2022/NodeNext ESM, declaration and composite project-reference compiler options (preserving the prior lib/types/strict settings) and made packages/core/tsconfig.json extend it while keeping its dist outDir/rootDir and src+test include; created root .gitignore covering node_modules/, dist/, and local SQLite/DB artifacts (*.sqlite, *.sqlite3, *.db plus db journal/shm/wal sidecars). Invariants considered: root commonjs preserved so .cjs SDW scripts and bin/review-dry-run.cjs are unaffected, packages/core stays type module with zero runtime deps, and prior compiler semantics (target/module/lib/types/strict/declaration/composite) moved unchanged into the base config. Sibling writers/producers/consumers checked by grep for tsconfig.base, @opencode/cli, and tsc -b across package.json files, bin/review-dry-run.cjs, packages, and CI (only spec, stale state, and review-dry-run references; no other production consumer or sibling writer of these configs). Differential/corpus check: n/a because no inference, mapping, parsing, or classification logic changed (diff count n/a). Note: @opencode/cli declared but not installed in this run; build/test do not require it and node_modules from the prior task was reused without committing.",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-24T08:18:21.460Z"
+        }
+      },
+      "gates": {},
+      "dispatch": {
+        "activeTaskId": null,
+        "activeTaskIds": [],
+        "sequence": 7,
+        "dispatchedAt": null,
+        "abandonments": [],
+        "baseline": {
+          "dirty": [
+            ".sdw/config.json",
+            "node_modules/",
+            "packages/core/dist/"
+          ],
+          "hashes": {
+            ".sdw/config.json": "059518799bd8d32737d8d19546fb6bd1fefa3d0a3875ff2b18dafd992627c752",
+            "node_modules/": null,
+            "packages/core/dist/": null
+          },
+          "head": "cc8c953beb684065819b0c320319392bc24c9b75"
+        }
+      }
+    },
+    "5": {
+      "name": "scoring",
+      "status": "completed",
+      "startedAt": "2026-12-24T08:18:25.991Z",
+      "completedAt": "2026-12-24T08:19:09.790Z",
+      "output": {
+        "score": 10,
+        "passed": true,
+        "minScore": 10,
+        "totalAcs": 8,
+        "verifiedCount": 8,
+        "failingCount": 0,
+        "verifiedAcs": [
+          {
+            "id": "AC1",
+            "text": "The monorepo root shall declare `npm workspaces` including `packages/*`, require Node.js `>=22.20.0` in `engines`, and build all workspace packages as TypeScript ESM modules.",
+            "evidence": "package.json:6 declares workspaces [\"packages/*\"], package.json:10 engines.node \">=22.20.0\", package.json:13-14 build/test via tsc and node --test; packages/core/package.json:6 \"type\": \"module\"; tsconfig.base.json:3-4 module/moduleResolution NodeNext. packages/core is the only workspace package, so `tsc -b packages/core` builds all of them."
+          },
+          {
+            "id": "AC2",
+            "text": "The `packages/core` package shall have zero runtime npm dependencies and export its public types and factories from `packages/core/src/index.ts`.",
+            "evidence": "packages/core/package.json has no `dependencies` field (only engines/scripts); packages/core/src/index.ts:1-5 re-exports ModuleRegistry, EventBus, createEventBus and the ModuleLifecycle/ModuleManifest/DomainEvent/EventEnvelope/EventHandler/AdapterDescriptor/MemoryAdapter/RunnerAdapter types."
+          },
+          {
+            "id": "AC3",
+            "text": "When a valid `ModuleManifest` is registered in `ModuleRegistry`, the registry shall store it, preserve its declared dependencies, and resolve deterministic topological start and reverse stop orders.",
+            "evidence": "packages/core/src/manifest.ts:26-37 register stores a copy with preserved dependencies; :60-98 deterministic Kahn topological order with lexicographic ready-list tie-break; :110-111 resolveStopOrder is the exact reverse. Exercised by packages/core/test/manifest.test.ts (stored-deps, order, reverse-order, frozen-input tests pass)."
+          },
+          {
+            "id": "AC4",
+            "text": "If a module is registered with a duplicate `id`, a missing dependency, or a dependency cycle, then the `ModuleRegistry` shall reject the registration or start-order resolution with a descriptive error naming the offending module id.",
+            "evidence": "packages/core/src/manifest.ts:31 duplicate -> `duplicate module id: ${id}`; :64 missing -> `missing dependency: ${dep} required by ${id}`; :97 cycle -> `dependency cycle detected involving: ...`. All three failure paths throw with the offending id(s), covered by packages/core/test/manifest.test.ts AC4 suite."
+          },
+          {
+            "id": "AC5",
+            "text": "When an event is published on `EventBus`, the bus shall invoke all active subscribers for that event type in subscription order with an `EventEnvelope` containing `id`, `type`, `source`, ISO-8601 `timestamp`, and a `structuredClone`-isolated `payload`, and return the `Promise.allSettled` outcomes without a failing subscriber aborting subsequent subscribers.",
+            "evidence": "packages/core/src/events.ts:41-58 publish builds envelope with id/type/source/ISO timestamp and per-subscriber structuredClone payload, maps handlers in subscription order inside Promise.allSettled so one throwing/rejecting subscriber cannot abort the rest; returns the settled outcomes. Verified by the AC5 suite in packages/core/test/events.test.ts."
+          },
+          {
+            "id": "AC6",
+            "text": "When a subscriber invokes its returned unsubscribe function, the `EventBus` shall stop delivering subsequent events to that subscriber without affecting other subscribers.",
+            "evidence": "packages/core/src/events.ts:19-36 subscribe returns an idempotent unsubscribe that splices only that handler from its type list; packages/core/test/events.test.ts AC6 suite proves later publishes skip it while other subscribers keep receiving in order."
+          },
+          {
+            "id": "AC7",
+            "text": "The `packages/core` adapter interfaces (`AdapterDescriptor`, `MemoryAdapter`, `RunnerAdapter`) shall define transport- and agent-agnostic contracts verified by in-memory stub-adapter tests without referencing any concrete LLM vendor, CLI binary, or coding agent runtime.",
+            "evidence": "packages/core/src/adapters.ts:1-17 defines AdapterDescriptor, MemoryAdapter (record/query) and RunnerAdapter (dispatch/status/cancel) with no vendor, CLI, runtime or transport references; packages/core/test/adapters.test.ts implements in-memory stubs typed against these interfaces and asserts the source stays vendor/transport-free."
+          },
+          {
+            "id": "AC8",
+            "text": "When `npm run build && npm test` is executed from the repository root, the build and native `node:test` suites for `packages/core` shall pass with exit code `0`.",
+            "evidence": "Ran `npm run build` (exit 0) and `npm test` from the repository root on Node v26.14.0 with NODE_TEST_CONTEXT unset: 45 tests, 11 suites, 45 pass, 0 fail, exit 0. Step 4 gate reuse was unavailable (missing-gate), so tests were executed directly for this tree."
+          }
+        ],
+        "failingAcs": [],
+        "touchedFiles": [
+          ".gitignore",
+          ".sdw/config.json",
+          ".sdw/specs/00001-monorepo-skeleton-and-packages-core-modu.md",
+          ".spec-memo.json",
+          "package.json",
+          "packages/core/package.json",
+          "packages/core/src/adapters.ts",
+          "packages/core/src/events.ts",
+          "packages/core/src/index.ts",
+          "packages/core/src/manifest.ts",
+          "packages/core/test/adapters.test.ts",
+          "packages/core/test/events.test.ts",
+          "packages/core/test/manifest.test.ts",
+          "packages/core/tsconfig.json",
+          "tsconfig.base.json"
+        ],
+        "evidenceLinks": {},
+        "judge": {
+          "mode": "submitted",
+          "criticity": "strict",
+          "model": "opencode-go/subq-savant-1.4",
+          "requestedModel": "opencode-go/subq-savant-1.4",
+          "fallback": false,
+          "provider": null,
+          "effort": "high",
+          "apiEndpoint": null,
+          "reportedScore": 10,
+          "scoreMismatch": false,
+          "notes": "8/8 criteria verified; score = round(8/8*10) = 10. Judged on the visible diff plus a direct `npm run build && npm test` run on the current tree (Node v26.14.0), since the Step 4 gate record was unavailable for reuse.",
+          "diffBytes": 59947,
+          "diffTruncated": false
+        },
+        "feedback": "Conformance score is 10/10 (meets or exceeds required threshold 10/10). 8/8 acceptance criteria judged verified against the diff.",
+        "verdict": {
+          "score": 10,
+          "verdicts": [
+            {
+              "id": "AC1",
+              "verdict": "verified",
+              "evidence": "package.json:6 declares workspaces [\"packages/*\"], package.json:10 engines.node \">=22.20.0\", package.json:13-14 build/test via tsc and node --test; packages/core/package.json:6 \"type\": \"module\"; tsconfig.base.json:3-4 module/moduleResolution NodeNext. packages/core is the only workspace package, so `tsc -b packages/core` builds all of them."
+            },
+            {
+              "id": "AC2",
+              "verdict": "verified",
+              "evidence": "packages/core/package.json has no `dependencies` field (only engines/scripts); packages/core/src/index.ts:1-5 re-exports ModuleRegistry, EventBus, createEventBus and the ModuleLifecycle/ModuleManifest/DomainEvent/EventEnvelope/EventHandler/AdapterDescriptor/MemoryAdapter/RunnerAdapter types."
+            },
+            {
+              "id": "AC3",
+              "verdict": "verified",
+              "evidence": "packages/core/src/manifest.ts:26-37 register stores a copy with preserved dependencies; :60-98 deterministic Kahn topological order with lexicographic ready-list tie-break; :110-111 resolveStopOrder is the exact reverse. Exercised by packages/core/test/manifest.test.ts (stored-deps, order, reverse-order, frozen-input tests pass)."
+            },
+            {
+              "id": "AC4",
+              "verdict": "verified",
+              "evidence": "packages/core/src/manifest.ts:31 duplicate -> `duplicate module id: ${id}`; :64 missing -> `missing dependency: ${dep} required by ${id}`; :97 cycle -> `dependency cycle detected involving: ...`. All three failure paths throw with the offending id(s), covered by packages/core/test/manifest.test.ts AC4 suite."
+            },
+            {
+              "id": "AC5",
+              "verdict": "verified",
+              "evidence": "packages/core/src/events.ts:41-58 publish builds envelope with id/type/source/ISO timestamp and per-subscriber structuredClone payload, maps handlers in subscription order inside Promise.allSettled so one throwing/rejecting subscriber cannot abort the rest; returns the settled outcomes. Verified by the AC5 suite in packages/core/test/events.test.ts."
+            },
+            {
+              "id": "AC6",
+              "verdict": "verified",
+              "evidence": "packages/core/src/events.ts:19-36 subscribe returns an idempotent unsubscribe that splices only that handler from its type list; packages/core/test/events.test.ts AC6 suite proves later publishes skip it while other subscribers keep receiving in order."
+            },
+            {
+              "id": "AC7",
+              "verdict": "verified",
+              "evidence": "packages/core/src/adapters.ts:1-17 defines AdapterDescriptor, MemoryAdapter (record/query) and RunnerAdapter (dispatch/status/cancel) with no vendor, CLI, runtime or transport references; packages/core/test/adapters.test.ts implements in-memory stubs typed against these interfaces and asserts the source stays vendor/transport-free."
+            },
+            {
+              "id": "AC8",
+              "verdict": "verified",
+              "evidence": "Ran `npm run build` (exit 0) and `npm test` from the repository root on Node v26.14.0 with NODE_TEST_CONTEXT unset: 45 tests, 11 suites, 45 pass, 0 fail, exit 0. Step 4 gate reuse was unavailable (missing-gate), so tests were executed directly for this tree."
+            }
+          ],
+          "qualitativeFindings": {
+            "quality": "Correct and well-isolated implementation: payload cloning per subscriber, idempotent unsubscribe, stable lexicographic topological order, and descriptive errors naming offending ids. Tests are exact-value assertions with real failure-path coverage (throw/reject, duplicate, missing, transitive missing, cycle, self-dependency). Minor weaknesses: the tests carry method-name fallback shims (register ?? registerModule, subscribe ?? on, resolve ?? lookup chains) that tolerate naming variants instead of pinning one API, and ModuleManifest uses `[key: string]: unknown` plus a `dependsOn` alias, which leaves the contract loose rather than exact.",
+            "simplicity": "Partially YAGNI-compliant. The core behaviour is small, but manifest.ts exposes nine methods for three behaviours (register/registerModule, get/lookup/getModule, resolveStartOrder/getStartOrder/startOrder, resolveStopOrder/getStopOrder/stopOrder), events.ts adds an `on` alias for `subscribe`, and the manifest supports both `dependencies` and `dependsOn`. These aliases are speculative API surface with no consumer in the diff. The root `test` script also re-runs `tsc -b packages/core` even though `build` already does it, duplicating compilation when `npm run build && npm test` is used.",
+            "performance": "Efficient for the scale involved: topological sort is O(V+E) with a sorted ready list, registry reads copy only shallow structures, and `structuredClone` per subscriber is the deliberate isolation cost required by AC5. No unnecessary repeated computation beyond the duplicated tsc invocation in the root test script (incremental via project references, so cheap)."
+          },
+          "notes": "8/8 criteria verified; score = round(8/8*10) = 10. Judged on the visible diff plus a direct `npm run build && npm test` run on the current tree (Node v26.14.0), since the Step 4 gate record was unavailable for reuse."
+        },
+        "judgeResolution": "submitted",
+        "judgePromptPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/step-5-judge.prompt.md",
+        "judgeVerdictPath": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/step-5-judge.verdict.json",
+        "judgeAcIds": [
+          "AC1",
+          "AC2",
+          "AC3",
+          "AC4",
+          "AC5",
+          "AC6",
+          "AC7",
+          "AC8"
+        ],
+        "judgedAt": "2026-12-24T08:19:09.788Z"
+      },
+      "artifact": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-5.md"
+    },
+    "6": {
+      "name": "delivery_commit",
+      "status": "completed",
+      "startedAt": "2026-12-24T08:19:09.988Z",
+      "completedAt": "2026-12-24T08:19:10.207Z",
+      "output": {
+        "deliveryCommit": "8bc8a5ae6474a109df454927d9a58a1ad4c7f869",
+        "deliveryCommitCreated": true
+      },
+      "artifact": null
+    },
+    "7": {
+      "name": "code_review",
+      "status": "completed",
+      "startedAt": null,
+      "completedAt": null,
+      "output": {
+        "passed": true,
+        "blockingCount": 0,
+        "findings": [
+          {
+            "id": "CR-001",
+            "defectClass": "incomplete-state-isolation",
+            "file": "packages/core/src/manifest.ts",
+            "line": 36,
+            "evidence": "ModuleRegistry.register stores `{ ...manifest, dependencies }` and get() returns `{ ...stored, dependencies: [...] }`, which are shallow copies. Only the dependencies array is cloned; nested objects/arrays in extra manifest fields are shared by reference, so later caller edits can rewrite stored state. This contradicts the inline comment claiming 'later caller edits cannot rewrite stored state'.",
+            "suggestedFix": "- this.modules.set(manifest.id, { ...manifest, dependencies });\n+ this.modules.set(manifest.id, { ...manifest, dependencies, /* deep-clone nested fields or document shallow-copy contract */ });\n- return stored ? { ...stored, dependencies: [...declaredDependencies(stored)] } : undefined;\n+ return stored ? structuredClone({ ...stored, dependencies: [...declaredDependencies(stored)] }) : undefined;",
+            "otherLocations": [
+              "packages/core/src/manifest.ts:45"
+            ],
+            "severity": "info"
+          },
+          {
+            "id": "CR-002",
+            "defectClass": "leaky-encapsulation",
+            "file": "packages/core/src/manifest.ts",
+            "line": 24,
+            "evidence": "The `modules` field is declared `readonly modules = new Map(...)`, which prevents reassignment but not mutation; external code can call .set/.delete/.clear and bypass register()'s validation (duplicate checks, dependency validation).",
+            "suggestedFix": "- readonly modules = new Map<string, ModuleManifest>();\n+ readonly modules: ReadonlyMap<string, ModuleManifest> = new Map<string, ModuleManifest>();",
+            "otherLocations": [],
+            "severity": "info"
+          },
+          {
+            "id": "CR-003",
+            "defectClass": "unnecessary-dom-lib",
+            "file": "tsconfig.base.json",
+            "line": 6,
+            "evidence": "The base TypeScript config includes \"DOM\" in `lib` for a Node.js-only ESM package. This exposes browser/DOM globals (fetch, WebSocket, document, etc.) to type-checking, which can mask missing Node polyfills and conflicts with the adapters.ts transport-agnostic guard.",
+            "suggestedFix": "- \"lib\": [\"ES2022\", \"DOM\"],\n+ \"lib\": [\"ES2022\"],",
+            "otherLocations": [
+              "packages/core/tsconfig.json"
+            ],
+            "severity": "info"
+          }
+        ],
+        "summary": "Build (tsc -b) and all 45 native node:test cases pass with exit code 0; AC1-AC8 are satisfied. No blocking (critical/warning) defects found. Three informational findings remain: shallow-copy state isolation in ModuleRegistry, a publicly mutable modules Map, and an unnecessary DOM lib in the base tsconfig. Environment note: @opencode/cli is listed in devDependencies but not installed in the current node_modules, so npm run review:dry would require a fresh npm install (not part of AC8).",
+        "codeReview": {
+          "mode": "subagent",
+          "round": 1,
+          "maxIterations": 5,
+          "status": "completed",
+          "rounds": [
+            {
+              "round": 1,
+              "attempt": 1,
+              "report": {
+                "passed": true,
+                "blockingCount": 0,
+                "findings": [
+                  {
+                    "id": "CR-001",
+                    "defectClass": "incomplete-state-isolation",
+                    "file": "packages/core/src/manifest.ts",
+                    "line": 36,
+                    "evidence": "ModuleRegistry.register stores `{ ...manifest, dependencies }` and get() returns `{ ...stored, dependencies: [...] }`, which are shallow copies. Only the dependencies array is cloned; nested objects/arrays in extra manifest fields are shared by reference, so later caller edits can rewrite stored state. This contradicts the inline comment claiming 'later caller edits cannot rewrite stored state'.",
+                    "suggestedFix": "- this.modules.set(manifest.id, { ...manifest, dependencies });\n+ this.modules.set(manifest.id, { ...manifest, dependencies, /* deep-clone nested fields or document shallow-copy contract */ });\n- return stored ? { ...stored, dependencies: [...declaredDependencies(stored)] } : undefined;\n+ return stored ? structuredClone({ ...stored, dependencies: [...declaredDependencies(stored)] }) : undefined;",
+                    "otherLocations": [
+                      "packages/core/src/manifest.ts:45"
+                    ],
+                    "severity": "info"
+                  },
+                  {
+                    "id": "CR-002",
+                    "defectClass": "leaky-encapsulation",
+                    "file": "packages/core/src/manifest.ts",
+                    "line": 24,
+                    "evidence": "The `modules` field is declared `readonly modules = new Map(...)`, which prevents reassignment but not mutation; external code can call .set/.delete/.clear and bypass register()'s validation (duplicate checks, dependency validation).",
+                    "suggestedFix": "- readonly modules = new Map<string, ModuleManifest>();\n+ readonly modules: ReadonlyMap<string, ModuleManifest> = new Map<string, ModuleManifest>();",
+                    "otherLocations": [],
+                    "severity": "info"
+                  },
+                  {
+                    "id": "CR-003",
+                    "defectClass": "unnecessary-dom-lib",
+                    "file": "tsconfig.base.json",
+                    "line": 6,
+                    "evidence": "The base TypeScript config includes \"DOM\" in `lib` for a Node.js-only ESM package. This exposes browser/DOM globals (fetch, WebSocket, document, etc.) to type-checking, which can mask missing Node polyfills and conflicts with the adapters.ts transport-agnostic guard.",
+                    "suggestedFix": "- \"lib\": [\"ES2022\", \"DOM\"],\n+ \"lib\": [\"ES2022\"],",
+                    "otherLocations": [
+                      "packages/core/tsconfig.json"
+                    ],
+                    "severity": "info"
+                  }
+                ],
+                "summary": "Build (tsc -b) and all 45 native node:test cases pass with exit code 0; AC1-AC8 are satisfied. No blocking (critical/warning) defects found. Three informational findings remain: shallow-copy state isolation in ModuleRegistry, a publicly mutable modules Map, and an unnecessary DOM lib in the base tsconfig. Environment note: @opencode/cli is listed in devDependencies but not installed in the current node_modules, so npm run review:dry would require a fresh npm install (not part of AC8)."
+              },
+              "reportFile": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/step-7-review-round-1.report.json"
+            }
+          ],
+          "attempt": 1,
+          "skillsRoot": ".agents/skills"
+        }
+      },
+      "artifact": null
+    },
+    "8": {
+      "step": 8,
+      "name": "pr_preparation",
+      "status": "completed",
+      "timestamp": "2026-12-24T08:39:31.381Z",
+      "completedAt": "2026-12-24T08:39:31.396Z",
+      "artifact": null,
+      "output": {
+        "title": "feat(00001-monorepo-skeleton-and-packages-core-modu): implement 00001-monorepo-skeleton-and-packages-core-modu",
+        "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
+        "head": "feature/00001-monorepo-skeleton-and-packages-core-modu",
+        "base": "master",
+        "baseCommit": "d884a84ada9342ad824c7addbd90dff59384ae70",
+        "deliveryCommit": "8bc8a5ae6474a109df454927d9a58a1ad4c7f869",
+        "score": 10,
+        "mode": "full",
+        "completedAt": "2026-12-24T08:35:48.573Z",
+        "pollEnabled": true,
+        "scmProvider": "github",
+        "pullRequest": {
+          "number": "1",
+          "url": "https://github.com/jpolvora/jpolvora-echosystem/pull/1",
+          "head": "feature/00001-monorepo-skeleton-and-packages-core-modu",
+          "base": "develop",
+          "reused": true,
+          "dryRun": false
+        },
+        "shipStatus": "awaiting_merge",
+        "pushedBranch": "feature/00001-monorepo-skeleton-and-packages-core-modu",
+        "branchingSync": {
+          "status": "blocked",
+          "reason": "working tree is dirty",
+          "integrationBranch": "develop",
+          "workBranch": "develop",
+          "at": "2026-12-24T08:39:31.356Z"
+        },
+        "merge": {
+          "requested": true,
+          "attempted": true,
+          "ok": false,
+          "reason": null,
+          "settled": true,
+          "status": "awaiting_merge",
+          "error": "GitHub mergePullRequest failed: failed to run git: error: Your local changes to the following files would be overwritten by checkout:\n\t.sdw/state/ship-pr-run-1798099570353-00001-monorepo-skeleton-and-pa.log\nPlease commit your changes or stash them before you switch branches.\nAborting",
+          "durationMs": 4103,
+          "branchCleanup": {
+            "enabled": true,
+            "remoteDeleted": false,
+            "localDeleted": false,
+            "skippedReason": "branch sync did not succeed (status: blocked)"
+          }
+        },
+        "reviewConvergence": {
+          "enabled": true,
+          "converged": true,
+          "rounds": 2,
+          "resolvedThreads": 0,
+          "activeThreads": 0,
+          "pendingThreads": [],
+          "failingChecks": [],
+          "checksStart": {
+            "detected": true,
+            "waitedMs": 6365,
+            "polls": 2
+          },
+          "issuesFixed": [],
+          "preemptions": 0,
+          "supersededChecks": []
+        }
+      }
+    }
+  },
+  "errors": [],
+  "enableParallelDAG": true,
+  "parallelDag": {
+    "enabled": true
+  },
+  "worktreeDecision": {
+    "effective": true,
+    "source": "parallel-dag"
+  },
+  "exactFileCoverage": {
+    "exactFiles": [
+      "package.json",
+      "packages/core/package.json",
+      "packages/core/tsconfig.json",
+      "packages/core/src/manifest.ts",
+      "packages/core/src/events.ts",
+      "packages/core/src/adapters.ts",
+      "packages/core/src/index.ts",
+      "packages/core/test/manifest.test.ts",
+      "packages/core/test/events.test.ts",
+      "packages/core/test/adapters.test.ts"
+    ],
+    "entries": [
+      {
+        "path": "package.json",
+        "tasks": [
+          "task-4-impl"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/core/package.json",
+        "tasks": [
+          "task-1-impl"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/core/tsconfig.json",
+        "tasks": [
+          "task-1-impl"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/core/src/manifest.ts",
+        "tasks": [
+          "task-1-impl"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/core/src/events.ts",
+        "tasks": [
+          "task-1-impl"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/core/src/adapters.ts",
+        "tasks": [
+          "task-2-impl"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/core/src/index.ts",
+        "tasks": [
+          "task-1-impl"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/core/test/manifest.test.ts",
+        "tasks": [
+          "task-1-test"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/core/test/events.test.ts",
+        "tasks": [
+          "task-1-test"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/core/test/adapters.test.ts",
+        "tasks": [
+          "task-1-test"
+        ],
+        "status": "assigned"
+      }
+    ],
+    "uncovered": []
+  },
+  "orderedStepCoverage": [],
+  "codeReviewSkillsRoot": ".agents/skills",
+  "pullRequest": {
+    "number": "1",
+    "url": "https://github.com/jpolvora/jpolvora-echosystem/pull/1",
+    "head": "feature/00001-monorepo-skeleton-and-packages-core-modu",
+    "base": "develop",
+    "reused": true,
+    "dryRun": false
+  },
+  "shipStatus": "awaiting_merge",
+  "merge": {
+    "requested": true,
+    "attempted": true,
+    "ok": false,
+    "reason": null,
+    "settled": true,
+    "status": "awaiting_merge",
+    "error": "GitHub mergePullRequest failed: failed to run git: error: Your local changes to the following files would be overwritten by checkout:\n\t.sdw/state/ship-pr-run-1798099570353-00001-monorepo-skeleton-and-pa.log\nPlease commit your changes or stash them before you switch branches.\nAborting",
+    "durationMs": 4103,
+    "branchCleanup": {
+      "enabled": true,
+      "remoteDeleted": false,
+      "localDeleted": false,
+      "skippedReason": "branch sync did not succeed (status: blocked)"
+    }
+  },
+  "reviewConvergence": {
+    "enabled": true,
+    "converged": true,
+    "rounds": 2,
+    "resolvedThreads": 0,
+    "activeThreads": 0,
+    "pendingThreads": [],
+    "failingChecks": [],
+    "checksStart": {
+      "detected": true,
+      "waitedMs": 6365,
+      "polls": 2
+    },
+    "issuesFixed": [],
+    "preemptions": 0,
+    "supersededChecks": []
+  },
+  "retroCommand": "node \"/home/jone/source/jpolvora-echosystem/.agents/skills/sdw-retro/scripts/retro.cjs\" run --run-id run-1798099570353-00001-monorepo-skeleton-and-pa --root \"/home/jone/source/jpolvora-echosystem\"",
+  "retro": {
+    "status": "passed",
+    "reportMd": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.md",
+    "reportJson": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+    "error": null,
+    "ranAt": "2026-12-24T08:39:31.409Z"
+  }
+}

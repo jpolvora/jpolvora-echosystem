@@ -1,0 +1,497 @@
+{
+  "runId": "run-1798099570353-00001-monorepo-skeleton-and-pa",
+  "specSlug": "00001-monorepo-skeleton-and-packages-core-modu",
+  "status": "completed",
+  "statePath": ".sdw/state/run-1798099570353-00001-monorepo-skeleton-and-pa.state.json",
+  "artifactsDir": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa",
+  "generatedAt": "2026-12-24T08:39:31.527Z",
+  "transcriptMode": "host",
+  "inputs": [
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-2.md",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-3.md",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-5.md",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-test.prompt.md",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-test.evidence.json",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-impl.prompt.md",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-impl.evidence.json",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-test.prompt.md",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-test.evidence.json",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-impl.prompt.md",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-impl.evidence.json",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-test.prompt.md",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-test.evidence.json",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-impl.prompt.md",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-impl.evidence.json",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-4-impl.prompt.md",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-4-impl.evidence.json",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/step-5-judge.prompt.md",
+    ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/step-5-judge.verdict.json"
+  ],
+  "transcripts": [],
+  "excludedInputs": [],
+  "artifacts": [
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-2.md",
+      "expectedBy": "steps.2.artifact",
+      "exists": true,
+      "bytes": 15167,
+      "lines": 193
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-3.md",
+      "expectedBy": "steps.3.artifact",
+      "exists": true,
+      "bytes": 10627,
+      "lines": 145
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-5.md",
+      "expectedBy": "steps.5.artifact",
+      "exists": true,
+      "bytes": 4046,
+      "lines": 65
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-test.prompt.md",
+      "expectedBy": "steps.4.tasks.task-1-test.promptPath",
+      "exists": true,
+      "bytes": 13290,
+      "lines": 159
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-test.evidence.json",
+      "expectedBy": "steps.4.tasks.task-1-test.evidencePath",
+      "exists": true,
+      "bytes": 2334,
+      "lines": 40
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-impl.prompt.md",
+      "expectedBy": "steps.4.tasks.task-1-impl.promptPath",
+      "exists": true,
+      "bytes": 15273,
+      "lines": 169
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-impl.evidence.json",
+      "expectedBy": "steps.4.tasks.task-1-impl.evidencePath",
+      "exists": true,
+      "bytes": 2924,
+      "lines": 49
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-test.prompt.md",
+      "expectedBy": "steps.4.tasks.task-2-test.promptPath",
+      "exists": true,
+      "bytes": 17145,
+      "lines": 165
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-test.evidence.json",
+      "expectedBy": "steps.4.tasks.task-2-test.evidencePath",
+      "exists": true,
+      "bytes": 2325,
+      "lines": 43
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-impl.prompt.md",
+      "expectedBy": "steps.4.tasks.task-2-impl.promptPath",
+      "exists": true,
+      "bytes": 17295,
+      "lines": 169
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-impl.evidence.json",
+      "expectedBy": "steps.4.tasks.task-2-impl.evidencePath",
+      "exists": true,
+      "bytes": 3694,
+      "lines": 47
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-test.prompt.md",
+      "expectedBy": "steps.4.tasks.task-3-test.promptPath",
+      "exists": true,
+      "bytes": 16654,
+      "lines": 165
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-test.evidence.json",
+      "expectedBy": "steps.4.tasks.task-3-test.evidencePath",
+      "exists": true,
+      "bytes": 3635,
+      "lines": 45
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-impl.prompt.md",
+      "expectedBy": "steps.4.tasks.task-3-impl.promptPath",
+      "exists": true,
+      "bytes": 16791,
+      "lines": 168
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-impl.evidence.json",
+      "expectedBy": "steps.4.tasks.task-3-impl.evidencePath",
+      "exists": true,
+      "bytes": 1896,
+      "lines": 34
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-4-impl.prompt.md",
+      "expectedBy": "steps.4.tasks.task-4-impl.promptPath",
+      "exists": true,
+      "bytes": 15691,
+      "lines": 169
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-4-impl.evidence.json",
+      "expectedBy": "steps.4.tasks.task-4-impl.evidencePath",
+      "exists": true,
+      "bytes": 2161,
+      "lines": 24
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/step-5-judge.prompt.md",
+      "expectedBy": "steps.5.output.judgePromptPath",
+      "exists": true,
+      "bytes": 66048,
+      "lines": 1495
+    },
+    {
+      "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/step-5-judge.verdict.json",
+      "expectedBy": "steps.5.output.judgeVerdictPath",
+      "exists": true,
+      "bytes": 5093,
+      "lines": 52
+    }
+  ],
+  "inspection": {
+    "artifacts": [
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-2.md",
+        "expectedBy": "steps.2.artifact",
+        "exists": true,
+        "bytes": 15167,
+        "lines": 193
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-3.md",
+        "expectedBy": "steps.3.artifact",
+        "exists": true,
+        "bytes": 10627,
+        "lines": 145
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-5.md",
+        "expectedBy": "steps.5.artifact",
+        "exists": true,
+        "bytes": 4046,
+        "lines": 65
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-test.prompt.md",
+        "expectedBy": "steps.4.tasks.task-1-test.promptPath",
+        "exists": true,
+        "bytes": 13290,
+        "lines": 159
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-test.evidence.json",
+        "expectedBy": "steps.4.tasks.task-1-test.evidencePath",
+        "exists": true,
+        "bytes": 2334,
+        "lines": 40
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-impl.prompt.md",
+        "expectedBy": "steps.4.tasks.task-1-impl.promptPath",
+        "exists": true,
+        "bytes": 15273,
+        "lines": 169
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-impl.evidence.json",
+        "expectedBy": "steps.4.tasks.task-1-impl.evidencePath",
+        "exists": true,
+        "bytes": 2924,
+        "lines": 49
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-test.prompt.md",
+        "expectedBy": "steps.4.tasks.task-2-test.promptPath",
+        "exists": true,
+        "bytes": 17145,
+        "lines": 165
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-test.evidence.json",
+        "expectedBy": "steps.4.tasks.task-2-test.evidencePath",
+        "exists": true,
+        "bytes": 2325,
+        "lines": 43
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-impl.prompt.md",
+        "expectedBy": "steps.4.tasks.task-2-impl.promptPath",
+        "exists": true,
+        "bytes": 17295,
+        "lines": 169
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-impl.evidence.json",
+        "expectedBy": "steps.4.tasks.task-2-impl.evidencePath",
+        "exists": true,
+        "bytes": 3694,
+        "lines": 47
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-test.prompt.md",
+        "expectedBy": "steps.4.tasks.task-3-test.promptPath",
+        "exists": true,
+        "bytes": 16654,
+        "lines": 165
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-test.evidence.json",
+        "expectedBy": "steps.4.tasks.task-3-test.evidencePath",
+        "exists": true,
+        "bytes": 3635,
+        "lines": 45
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-impl.prompt.md",
+        "expectedBy": "steps.4.tasks.task-3-impl.promptPath",
+        "exists": true,
+        "bytes": 16791,
+        "lines": 168
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-impl.evidence.json",
+        "expectedBy": "steps.4.tasks.task-3-impl.evidencePath",
+        "exists": true,
+        "bytes": 1896,
+        "lines": 34
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-4-impl.prompt.md",
+        "expectedBy": "steps.4.tasks.task-4-impl.promptPath",
+        "exists": true,
+        "bytes": 15691,
+        "lines": 169
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-4-impl.evidence.json",
+        "expectedBy": "steps.4.tasks.task-4-impl.evidencePath",
+        "exists": true,
+        "bytes": 2161,
+        "lines": 24
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/step-5-judge.prompt.md",
+        "expectedBy": "steps.5.output.judgePromptPath",
+        "exists": true,
+        "bytes": 66048,
+        "lines": 1495
+      },
+      {
+        "path": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/step-5-judge.verdict.json",
+        "expectedBy": "steps.5.output.judgeVerdictPath",
+        "exists": true,
+        "bytes": 5093,
+        "lines": 52
+      }
+    ],
+    "missingArtifacts": [],
+    "excludedInputs": [],
+    "inputs": [
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-2.md",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-3.md",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-5.md",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-test.prompt.md",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-test.evidence.json",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-impl.prompt.md",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-1-impl.evidence.json",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-test.prompt.md",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-test.evidence.json",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-impl.prompt.md",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-2-impl.evidence.json",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-test.prompt.md",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-test.evidence.json",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-impl.prompt.md",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-3-impl.evidence.json",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-4-impl.prompt.md",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/task-task-4-impl.evidence.json",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/step-5-judge.prompt.md",
+      ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/step-5-judge.verdict.json"
+    ]
+  },
+  "signals": {
+    "runId": "run-1798099570353-00001-monorepo-skeleton-and-pa",
+    "timestamps": {
+      "createdAt": "2026-12-24T08:06:10.356Z",
+      "updatedAt": "2026-12-24T08:39:31.407Z",
+      "durationMs": 2001051,
+      "steps": [
+        {
+          "step": 1,
+          "name": "derivation",
+          "status": "skipped",
+          "startedAt": "2026-12-24T08:06:10.367Z",
+          "completedAt": "2026-12-24T08:06:10.371Z"
+        },
+        {
+          "step": 2,
+          "name": "refinement",
+          "status": "completed",
+          "startedAt": "2026-12-24T08:06:10.374Z",
+          "completedAt": "2026-12-24T08:06:12.060Z"
+        },
+        {
+          "step": 3,
+          "name": "dag_generation",
+          "status": "completed",
+          "startedAt": "2026-12-24T08:06:12.062Z",
+          "completedAt": "2026-12-24T08:06:13.294Z"
+        },
+        {
+          "step": 4,
+          "name": "implementation",
+          "status": "completed",
+          "startedAt": null,
+          "completedAt": "2026-12-24T08:18:21.471Z"
+        },
+        {
+          "step": 5,
+          "name": "scoring",
+          "status": "completed",
+          "startedAt": "2026-12-24T08:18:25.991Z",
+          "completedAt": "2026-12-24T08:19:09.790Z"
+        },
+        {
+          "step": 6,
+          "name": "delivery_commit",
+          "status": "completed",
+          "startedAt": "2026-12-24T08:19:09.988Z",
+          "completedAt": "2026-12-24T08:19:10.207Z"
+        },
+        {
+          "step": 7,
+          "name": "code_review",
+          "status": "completed",
+          "startedAt": null,
+          "completedAt": null
+        },
+        {
+          "step": 8,
+          "name": "pr_preparation",
+          "status": "completed",
+          "startedAt": null,
+          "completedAt": "2026-12-24T08:39:31.396Z"
+        }
+      ]
+    },
+    "retries": {
+      "scoreIterations": 2,
+      "reviewIterations": 0,
+      "reviewRounds": 1,
+      "ciReviewRounds": 2,
+      "dispatchAbandonments": 0,
+      "total": 4
+    },
+    "abandonedDispatches": [],
+    "scoreIterations": {
+      "score": 10,
+      "minScore": 10,
+      "passed": true,
+      "judgeScore": 10,
+      "iteration": 2,
+      "ref": "#steps.5.output"
+    },
+    "gateRepairs": [],
+    "reviewFindings": {
+      "total": 3,
+      "open": 0,
+      "bySeverity": {
+        "info": 3
+      },
+      "blockingCount": 0,
+      "findings": [
+        {
+          "id": "CR-001",
+          "severity": "info",
+          "path": "packages/core/src/manifest.ts",
+          "line": 36,
+          "status": null,
+          "round": 1,
+          "ref": "#steps.7.output.codeReview.rounds[0].report.findings[0]"
+        },
+        {
+          "id": "CR-002",
+          "severity": "info",
+          "path": "packages/core/src/manifest.ts",
+          "line": 24,
+          "status": null,
+          "round": 1,
+          "ref": "#steps.7.output.codeReview.rounds[0].report.findings[1]"
+        },
+        {
+          "id": "CR-003",
+          "severity": "info",
+          "path": "tsconfig.base.json",
+          "line": 6,
+          "status": null,
+          "round": 1,
+          "ref": "#steps.7.output.codeReview.rounds[0].report.findings[2]"
+        }
+      ]
+    },
+    "unresolvedThreads": {
+      "available": true,
+      "active": 0,
+      "resolved": 0,
+      "pending": []
+    },
+    "missingArtifacts": [],
+    "leftover_run": [],
+    "repeated_run_invocation": [],
+    "transcript_unreadable": [],
+    "events": [],
+    "event_warnings": []
+  },
+  "candidates": [],
+  "candidateContract": {
+    "fields": [
+      "id",
+      "title",
+      "severity",
+      "category",
+      "evidence",
+      "proposedChange"
+    ],
+    "severity": [
+      "critical",
+      "high",
+      "medium",
+      "low"
+    ],
+    "category": [
+      "memory",
+      "harness-directive",
+      "reviewer-standard",
+      "automated-check",
+      "navigation-pointer",
+      "no-op-deletion"
+    ],
+    "targetScope": [
+      "upstream",
+      "consumer"
+    ]
+  },
+  "candidateMode": null,
+  "suggestedSpecifications": [],
+  "upstreamIssues": [],
+  "warnings": [],
+  "outputs": {
+    "markdown": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.md",
+    "json": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json"
+  }
+}

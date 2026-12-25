@@ -1,0 +1,33 @@
+{
+  "taskId": "task-3-impl",
+  "status": "success",
+  "acIds": ["AC7", "AC8"],
+  "filesChanged": [
+    "packages/core/src/adapters.ts",
+    "packages/core/src/index.ts"
+  ],
+  "exactFileWaivers": [],
+  "writeSetDeclarations": [],
+  "noChange": false,
+  "tests": [
+    {
+      "name": "initial build before dependency install (packages/core/dist/test/adapters.test.js prerequisites)",
+      "status": "failed",
+      "command": "npm run build",
+      "result": "exit 127 before install: sh: 1: tsc: not found (node_modules absent); resolved by npm install --package-lock=false --ignore-scripts (added 4 packages)"
+    },
+    {
+      "name": "focused adapters.test.js",
+      "status": "passed",
+      "command": "unset NODE_TEST_CONTEXT; node --test packages/core/dist/test/adapters.test.js",
+      "result": "exit 0; 15 pass, 0 fail"
+    },
+    {
+      "name": "full build and test (npm run build && npm test)",
+      "status": "passed",
+      "command": "unset NODE_TEST_CONTEXT; npm run build && npm test",
+      "result": "exit 0; 45 pass, 0 fail"
+    }
+  ],
+  "summary": "Created packages/core/src/adapters.ts with transport- and agent-agnostic AdapterDescriptor (id/kind), MemoryAdapter (descriptor, record, query), and RunnerAdapter (descriptor, dispatch, status, cancel) interfaces, and re-exported all three types from packages/core/src/index.ts. Invariants considered: no concrete vendor/CLI/runtime/transport references in adapters.ts, descriptor is read-only/frozen-safe, no persisted formats or ordering metadata changed. Sibling writers/producers/consumers checked by grep for AdapterDescriptor/MemoryAdapter/RunnerAdapter across the repo (specs, state, and packages/core/test/adapters.test.ts only; no other production consumers or sibling writers). Differential/corpus check: n/a because no general inference, mapping, parsing, or classification logic changed (diff count n/a)."
+}

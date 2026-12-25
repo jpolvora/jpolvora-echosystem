@@ -42,7 +42,8 @@ function normalizePriority(value) {
 // Spec filenames: `00036-slug.md` (original) or `00036-v01-slug.md`,
 // `00036-v02-slug.md`, ... (versioned revisions). Both forms are valid;
 // the sync/index layer resolves the latest revision per prefix+slug group.
-const SPEC_FILENAME_RE = /^(\d{5})(?:-v(\d{2}))?-(.+)\.md$/;
+// Prefixes are at least five digits and widen for larger SCM provider ids.
+const SPEC_FILENAME_RE = /^(\d{5,})(?:-v(\d{2}))?-(.+)\.md$/;
 
 function parseSpecFilename(filename) {
   const base = String(filename || '').split('/').pop();
@@ -96,13 +97,25 @@ function parseArgs(argv) {
   return options;
 }
 
+function stripMatchingSurroundingQuotes(value) {
+  const trimmed = String(value == null ? '' : value).trim();
+  if (trimmed.length >= 2) {
+    const first = trimmed[0];
+    const last = trimmed[trimmed.length - 1];
+    if ((first === '"' || first === "'") && first === last) {
+      return trimmed.slice(1, -1);
+    }
+  }
+  return trimmed;
+}
+
 function frontmatter(text) {
   const match = text.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
   if (!match) return null;
   const values = {};
   for (const line of match[1].split('\n')) {
     const item = line.match(/^([A-Za-z][A-Za-z0-9_-]*):\s*(.*)$/);
-    if (item) values[item[1]] = item[2].trim().replace(/^['"]|['"]$/g, '');
+    if (item) values[item[1]] = stripMatchingSurroundingQuotes(item[2]);
   }
   return values;
 }

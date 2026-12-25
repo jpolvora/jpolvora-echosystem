@@ -1,0 +1,349 @@
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, describe, test } from "node:test";
+import {
+  createBoardService,
+  renderBoardHtml,
+  runCli,
+  startBoardServer,
+  type BoardService,
+  type StartedBoardServer,
+} from "../src/index.js";
+
+const roots: string[] = [];
+const handles: StartedBoardServer[] = [];
+const services: BoardService[] = [];
+
+after(async () => {
+  for (const handle of handles) {
+    try { await handle.close(); } catch { /* already closed */ }
+  }
+  for (const svc of services) svc.close();
+  for (const dir of roots) rmSync(dir, { recursive: true, force: true });
+});
+
+interface Harness {
+  workspaceRoot: string;
+  dbPath: string;
+  service: BoardService;
+  handle: StartedBoardServer;
+}
+
+async function makeHarness(extra: { bodyLimit?: number } = {}): Promise<Harness> {
+  const workspaceRoot = mkdtempSync(join(tmpdir(), "board-srv-ws-"));
+  roots.push(workspaceRoot);
+  const specsDir = join(workspaceRoot, ".sdw", "specs");
+  mkdirSync(specsDir, { recursive: true });
+  writeFileSync(
+    join(specsDir, "00001-example-spec.md"),
+    [
+      "---",
+      "slug: 00001-example-spec",
+      "title: Example Spec",
+      "status: ready",
+      "---",
+      "# Example Spec",
+      "",
+      "Body.",
+      "",
+    ].join("\n"),
+  );
+  const dataDir = mkdtempSync(join(tmpdir(), "board-srv-data-"));
+  roots.push(dataDir);
+  const dbPath = join(dataDir, "board.sqlite");
+  const service = createBoardService({ workspaceRoot, dbPath });
+  services.push(service);
+  const handle = await startBoardServer({ board: service, port: 0, bodyLimit: extra.bodyLimit });
+  handles.push(handle);
+  return { workspaceRoot, dbPath, service, handle };
+}
+
+async function jsonRequest(
+  handle: StartedBoardServer,
+  path: string,
+  init: RequestInit = {},
+): Promise<{ status: number; body: any; text: string; contentType: string }> {
+  const res = await fetch(`${handle.url}${path}`, init);
+  const text = await res.text();
+  let body: any = null;
+  try { body = JSON.parse(text); } catch { body = null; }
+  return { status: res.status, body, text, contentType: res.headers.get("content-type") ?? "" };
+}
+
+function postJson(data: unknown): RequestInit {
+  return {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  };
+}
+
+function assertErrorBody(body: any): void {
+  assert.equal(typeof body?.error, "string");
+  assert.ok(body.error.length > 0);
+  assert.ok(!/\n\s+at\s/.test(body.error), "error must not expose a stack trace");
+}
+
+describe("AC4: startBoardServer binds loopback by default and exposes every REST endpoint", () => {
+  test("health, columns, specs, and cards CRUD/move/archive/link endpoints work", async () => {
+    const h = await makeHarness();
+    assert.equal(h.handle.host, "127.0.0.1");
+    assert.match(h.handle.url, /^http:\/\/127\.0\.0\.1:\d+$/);
+    const addr = h.handle.server.address();
+    assert.equal(typeof addr, "object");
+    assert.equal((addr as { address: string }).address, "127.0.0.1");
+
+    const health = await jsonRequest(h.handle, "/api/health");
+    assert.equal(health.status, 200);
+    assert.deepEqual(health.body, { ok: true, status: "ok" });
+    assert.match(health.contentType, /application\/json/);
+
+    const columns = await jsonRequest(h.handle, "/api/columns");
+    assert.equal(columns.status, 200);
+    assert.deepEqual(columns.body, ["backlog", "ready", "in_progress", "review", "done"]);
+
+    const specs = await jsonRequest(h.handle, "/api/specs");
+    assert.equal(specs.status, 200);
+    assert.ok(specs.body.some((s: any) => s.slug === "00001-example-spec"));
+
+    const created = await jsonRequest(h.handle, "/api/cards", postJson({
+      title: "Rest card", description: "Via REST", kind: "issue", priority: "high",
+    }));
+    assert.equal(created.status, 201);
+    const card = created.body;
+    assert.equal(card.title, "Rest card");
+    assert.equal(card.status, "backlog");
+
+    const filtered = await jsonRequest(h.handle, "/api/cards?status=backlog&kind=issue&priority=high");
+    assert.equal(filtered.status, 200);
+    assert.deepEqual(filtered.body.map((c: any) => c.id), [card.id]);
+
+    const bySpecEmpty = await jsonRequest(h.handle, "/api/cards?specSlug=00001-example-spec");
+    assert.deepEqual(bySpecEmpty.body, []);
+
+    const fetched = await jsonRequest(h.handle, `/api/cards/${card.id}`);
+    assert.equal(fetched.status, 200);
+    assert.equal(fetched.body.id, card.id);
+
+    const patched = await jsonRequest(h.handle, `/api/cards/${card.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: "Rest card updated", priority: "urgent" }),
+    });
+    assert.equal(patched.status, 200);
+    assert.equal(patched.body.title, "Rest card updated");
+    assert.equal(patched.body.priority, "urgent");
+
+    const moved = await jsonRequest(h.handle, `/api/cards/${card.id}/move`, postJson({ status: "in_progress" }));
+    assert.equal(moved.status, 200);
+    assert.equal(moved.body.status, "in_progress");
+
+    const linked = await jsonRequest(h.handle, `/api/cards/${card.id}/links`, postJson({ specRef: "00001-example-spec.md" }));
+    assert.equal(linked.status, 201);
+    assert.equal(linked.body.specSlug, "00001-example-spec");
+    assert.equal(linked.body.cardId, card.id);
+
+    const links = await jsonRequest(h.handle, `/api/cards/${card.id}/links`);
+    assert.equal(links.status, 200);
+    assert.equal(links.body.length, 1);
+
+    const bySpec = await jsonRequest(h.handle, "/api/cards?specSlug=00001-example-spec");
+    assert.deepEqual(bySpec.body.map((c: any) => c.id), [card.id]);
+
+    const unlinked = await jsonRequest(h.handle, `/api/cards/${card.id}/links/00001-example-spec`, { method: "DELETE" });
+    assert.equal(unlinked.status, 200);
+    assert.equal(unlinked.body.specSlug, "00001-example-spec");
+
+    const unlinkAgain = await jsonRequest(h.handle, `/api/cards/${card.id}/links/00001-example-spec`, { method: "DELETE" });
+    assert.equal(unlinkAgain.status, 404);
+    assertErrorBody(unlinkAgain.body);
+
+    const archived = await jsonRequest(h.handle, `/api/cards/${card.id}/archive`, postJson({}));
+    assert.equal(archived.status, 200);
+    assert.equal(archived.body.archived, true);
+
+    const archiveAgain = await jsonRequest(h.handle, `/api/cards/${card.id}/archive`, postJson({}));
+    assert.equal(archiveAgain.status, 200);
+    assert.equal(archiveAgain.body.archived, true);
+
+    const visible = await jsonRequest(h.handle, "/api/cards");
+    assert.deepEqual(visible.body.map((c: any) => c.id), []);
+    const withArchived = await jsonRequest(h.handle, "/api/cards?includeArchived=true");
+    assert.deepEqual(withArchived.body.map((c: any) => c.id), [card.id]);
+
+    const missing = await jsonRequest(h.handle, "/api/cards/does-not-exist");
+    assert.equal(missing.status, 404);
+    assertErrorBody(missing.body);
+  });
+});
+
+describe("AC5/AC6: GET / returns an XSS-safe, dependency-free HTML board UI", () => {
+  test("GET / is 200 text/html with columns, create/move controls, specs, and escaped card data", async () => {
+    const h = await makeHarness();
+    const xssTitle = "<script>alert(1)</script>";
+    const created = await jsonRequest(h.handle, "/api/cards", postJson({
+      title: xssTitle,
+      description: '<img src=x onerror=alert(2)> & "quoted"',
+    }));
+    assert.equal(created.status, 201);
+    const linked = await jsonRequest(h.handle, `/api/cards/${created.body.id}/links`, postJson({ specRef: "00001-example-spec" }));
+    assert.equal(linked.status, 201);
+
+    const res = await fetch(`${h.handle.url}/`);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get("content-type") ?? "", /text\/html/);
+    const html = await res.text();
+
+    assert.match(html, /create-card-form/);
+    assert.match(html, /Create card/);
+    assert.match(html, /move-card-form/);
+    assert.match(html, /Move/);
+    for (const col of ["backlog", "ready", "in_progress", "review", "done"]) {
+      assert.match(html, new RegExp(col));
+    }
+    assert.match(html, /00001-example-spec/, "linked spec badge must be displayed");
+
+    // Untrusted strings are escaped exactly: no executable markup injection.
+    assert.ok(!html.includes(xssTitle), "raw <script> title must not appear unescaped");
+    assert.ok(html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
+    assert.ok(!html.includes("<img src=x onerror=alert(2)>"));
+    assert.ok(html.includes("&lt;img src=x onerror=alert(2)&gt;"));
+    assert.ok(html.includes("&amp;"));
+
+    // Zero external CDN / frontend build dependencies.
+    assert.ok(!/https?:\/\//.test(html), "HTML UI must not reference external URLs");
+    assert.ok(!/cdn/i.test(html));
+    assert.ok(!/<link\b[^>]*href=/i.test(html));
+    assert.ok(!/<script\b[^>]*\bsrc=/i.test(html));
+
+    const direct = renderBoardHtml(h.service);
+    assert.ok(direct.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
+    assert.ok(!direct.includes(xssTitle));
+    const empty = renderBoardHtml();
+    assert.match(empty, /create-card-form/);
+    assert.match(empty, /Create card/);
+  });
+});
+
+describe("AC7: malformed/oversized/invalid REST requests return 4xx JSON without mutating state", () => {
+  test("malformed JSON, invalid status, missing cardId, and escaping spec refs are rejected", async () => {
+    const h = await makeHarness();
+    const created = await jsonRequest(h.handle, "/api/cards", postJson({ title: "Stable card" }));
+    assert.equal(created.status, 201);
+    const card = created.body;
+
+    const malformed = await fetch(`${h.handle.url}/api/cards`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{not json",
+    });
+    assert.equal(malformed.status, 400);
+    const malformedBody = await malformed.json();
+    assertErrorBody(malformedBody);
+
+    const badStatusCreate = await jsonRequest(h.handle, "/api/cards", postJson({ title: "Nope", status: "bogus" }));
+    assert.equal(badStatusCreate.status, 400);
+    assertErrorBody(badStatusCreate.body);
+
+    const badStatusQuery = await jsonRequest(h.handle, "/api/cards?status=bogus");
+    assert.equal(badStatusQuery.status, 400);
+    assertErrorBody(badStatusQuery.body);
+
+    const badMove = await jsonRequest(h.handle, `/api/cards/${card.id}/move`, postJson({ status: "bogus" }));
+    assert.equal(badMove.status, 400);
+    assertErrorBody(badMove.body);
+
+    const missingMoveStatus = await jsonRequest(h.handle, `/api/cards/${card.id}/move`, postJson({}));
+    assert.equal(missingMoveStatus.status, 400);
+    assertErrorBody(missingMoveStatus.body);
+    assert.match(missingMoveStatus.body.error, /status is required/i);
+
+    const missingCardMissingStatus = await jsonRequest(
+      h.handle,
+      "/api/cards/does-not-exist/move",
+      postJson({ status: "" }),
+    );
+    assert.equal(missingCardMissingStatus.status, 400);
+    assertErrorBody(missingCardMissingStatus.body);
+    assert.match(missingCardMissingStatus.body.error, /status is required/i);
+
+    const missingCardId = await jsonRequest(h.handle, "/api/links", postJson({ specRef: "00001-example-spec.md" }));
+    assert.equal(missingCardId.status, 400);
+    assert.match(missingCardId.body.error, /cardId is required/i);
+
+    const missingSpecRef = await jsonRequest(h.handle, `/api/cards/${card.id}/links`, postJson({}));
+    assert.equal(missingSpecRef.status, 400);
+    assertErrorBody(missingSpecRef.body);
+
+    const escaping = await jsonRequest(h.handle, `/api/cards/${card.id}/links`, postJson({ specRef: "../secret.md" }));
+    assert.equal(escaping.status, 400);
+    assertErrorBody(escaping.body);
+
+    const links = await jsonRequest(h.handle, `/api/cards/${card.id}/links`);
+    assert.deepEqual(links.body, [], "rejected links must not mutate state");
+
+    const after = await jsonRequest(h.handle, `/api/cards/${card.id}`);
+    assert.equal(after.body.title, "Stable card");
+    assert.equal(after.body.status, "backlog", "invalid move must not mutate state");
+
+    const all = await jsonRequest(h.handle, "/api/cards");
+    assert.deepEqual(all.body.map((c: any) => c.id), [card.id], "rejected creates must not mutate state");
+
+    const health = await jsonRequest(h.handle, "/api/health");
+    assert.equal(health.status, 200, "server must survive rejected requests");
+  });
+
+  test("oversized body returns 413 JSON error and does not mutate state", async () => {
+    const h = await makeHarness({ bodyLimit: 512 });
+    const big = await fetch(`${h.handle.url}/api/cards`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: "x".repeat(2048) }),
+    });
+    assert.equal(big.status, 413);
+    const bigBody = await big.json();
+    assertErrorBody(bigBody);
+
+    const all = await jsonRequest(h.handle, "/api/cards");
+    assert.deepEqual(all.body, []);
+    const health = await jsonRequest(h.handle, "/api/health");
+    assert.equal(health.status, 200);
+  });
+});
+
+describe("AC3: REST and CLI observers see each other's writes on the same DB", () => {
+  test("REST-created card is listed by CLI and CLI-moved card is returned by REST", async () => {
+    const h = await makeHarness();
+    const created = await jsonRequest(h.handle, "/api/cards", postJson({ title: "Shared card" }));
+    assert.equal(created.status, 201);
+    const card = created.body;
+
+    const out: string[] = [];
+    const err: string[] = [];
+    const listCode = await runCli(
+      ["list", "--json", "--workspace", h.workspaceRoot, "--db", h.dbPath],
+      {
+        stdout: (t: string) => { out.push(t); },
+        stderr: (t: string) => { err.push(t); },
+      },
+    );
+    assert.equal(listCode, 0, err.join(""));
+    assert.ok(JSON.parse(out.join("")).some((c: any) => c.id === card.id));
+
+    const moveOut: string[] = [];
+    const moveErr: string[] = [];
+    const moveCode = await runCli(
+      ["move", card.id, "done", "--json", "--workspace", h.workspaceRoot, "--db", h.dbPath],
+      {
+        stdout: (t: string) => { moveOut.push(t); },
+        stderr: (t: string) => { moveErr.push(t); },
+      },
+    );
+    assert.equal(moveCode, 0, moveErr.join(""));
+
+    const fetched = await jsonRequest(h.handle, `/api/cards/${card.id}`);
+    assert.equal(fetched.body.status, "done");
+  });
+});

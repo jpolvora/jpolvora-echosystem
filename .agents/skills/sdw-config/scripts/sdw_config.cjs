@@ -535,6 +535,12 @@ const DEFAULT_CONFIG = {
   sandboxDir: '{projectRoot}/.sdw/sandbox',
   skillsRoot: '{projectRoot}/skills',
   autoResolveGaps: true,
+  strictMode: false,
+  contextCompaction: {
+    enabled: false,
+    thresholdPercent: 50,
+    mode: 'contract'
+  },
   securityChecksEnabled: false,
   useWorktrees: false,
   enableParallelDAG: false,
@@ -566,7 +572,9 @@ const DEFAULT_CONFIG = {
     testCommand: null,
     testScope: 'affected',
     affectedTestCommand: null,
-    timeoutMs: 600000
+    timeoutMs: 600000,
+    faultInjectionEnabled: false,
+    faultInjectionCatalog: '.sdw/faults.json'
   },
   dag: {
     maxUnits: 5,
@@ -806,6 +814,36 @@ const DEFAULT_SCHEMA = {
       "description": "Automatically apply recommended defaults for unhandled grilling gaps when running non-interactively.",
       "default": true
     },
+    "strictMode": {
+      "type": "boolean",
+      "description": "When true, sdw-run refuses to start a new run on a specification whose header status is not ready-to-implement. When false or absent (default), sdw-run advances draft or awaiting-approval specifications to ready-to-implement through the defined status transitions before running.",
+      "default": false
+    },
+    "contextCompaction": {
+      "type": "object",
+      "description": "Feasibility spike gate (spec 00216) for agent-agnostic host session context checks before workflow advancement. Disabled by default; no vendor-specific compaction command is hardcoded.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Enable the host self-report context checkpoint gate. When false or absent, workflow behavior, exit codes, scores, and delivery gates are unchanged.",
+          "default": false
+        },
+        "thresholdPercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Host context usage percentage above which native compaction is requested when available (default 50).",
+          "default": 50
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["contract"],
+          "description": "Response acquisition mode for the spike gate (spec 00216): contract self-report.",
+          "default": "contract"
+        }
+      },
+      "additionalProperties": false
+    },
     "securityChecksEnabled": {
       "type": "boolean",
       "description": "Enable pre-commit secrets and credentials leak scanning.",
@@ -968,6 +1006,16 @@ const DEFAULT_SCHEMA = {
           "type": "integer",
           "default": 600000,
           "description": "Execution timeout in milliseconds."
+        },
+        "faultInjectionEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Opt-in Step 4 fault-injection verification substep. When true and the test gate passes, the isolated fault-injection gate runs against the integrated tree."
+        },
+        "faultInjectionCatalog": {
+          "type": "string",
+          "default": ".sdw/faults.json",
+          "description": "Project-relative path to the fault-injection catalog JSON."
         }
       },
       "additionalProperties": false
@@ -1549,6 +1597,25 @@ function constitutionPathEscapes(value) {
   return false;
 }
 
+// Rootless containment check for plain project-relative config paths such as
+// verification.faultInjectionCatalog: absolute forms (POSIX, UNC, drive) or a
+// ".." segment climbing above the project root escape even without a root.
+function relativePathEscapesRoot(value) {
+  const normalized = normalizePath(String(value).trim());
+  if (normalized.startsWith('/') || /^[A-Za-z]:/.test(normalized)) return true;
+  let depth = 0;
+  for (const segment of normalized.split('/')) {
+    if (segment === '' || segment === '.') continue;
+    if (segment === '..') {
+      if (depth <= 0) return true;
+      depth -= 1;
+    } else {
+      depth += 1;
+    }
+  }
+  return false;
+}
+
 // Spec 00170: the single resolution path for the turbo size guardrail limits.
 // Absent or null keys fall back to DEFAULT_CONFIG (15 ACs / 6 target files);
 // present values must be non-negative integers (0 is allowed and fits nothing
@@ -1790,6 +1857,33 @@ function validateConfigSchema(config, projectRoot) {
     }
   }
 
+  // strictMode (spec 00225)
+  if ('strictMode' in config) {
+    if (typeof config.strictMode !== 'boolean') {
+      errors.push('Property "strictMode" must be a boolean.');
+    }
+  }
+
+  // contextCompaction (spec 00216 feasibility spike gate)
+  if ('contextCompaction' in config) {
+    if (!config.contextCompaction || typeof config.contextCompaction !== 'object' || Array.isArray(config.contextCompaction)) {
+      errors.push('Property "contextCompaction" must be an object.');
+    } else {
+      if ('enabled' in config.contextCompaction && typeof config.contextCompaction.enabled !== 'boolean') {
+        errors.push('Property "contextCompaction.enabled" must be a boolean.');
+      }
+      if ('thresholdPercent' in config.contextCompaction) {
+        const threshold = config.contextCompaction.thresholdPercent;
+        if (typeof threshold !== 'number' || !Number.isFinite(threshold) || threshold < 0 || threshold > 100) {
+          errors.push('Property "contextCompaction.thresholdPercent" must be a number between 0 and 100.');
+        }
+      }
+      if ('mode' in config.contextCompaction && config.contextCompaction.mode !== 'contract') {
+        errors.push('Property "contextCompaction.mode" must be one of: contract.');
+      }
+    }
+  }
+
   // securityChecksEnabled
   if ('securityChecksEnabled' in config) {
     if (typeof config.securityChecksEnabled !== 'boolean') {
@@ -1957,6 +2051,25 @@ function validateConfigSchema(config, projectRoot) {
       if ('timeoutMs' in config.verification) {
         if (typeof config.verification.timeoutMs !== 'number' || config.verification.timeoutMs <= 0) {
           errors.push('Property "verification.timeoutMs" must be a positive integer.');
+        }
+      }
+      if ('faultInjectionEnabled' in config.verification) {
+        if (typeof config.verification.faultInjectionEnabled !== 'boolean') {
+          errors.push('Property "verification.faultInjectionEnabled" must be a boolean.');
+        }
+      }
+      if ('faultInjectionCatalog' in config.verification) {
+        const catalog = config.verification.faultInjectionCatalog;
+        if (typeof catalog !== 'string' || !catalog.trim()) {
+          errors.push('Property "verification.faultInjectionCatalog" must be a non-empty string.');
+        } else {
+          const catalogTrimmed = catalog.trim();
+          const escapesRoot = path.isAbsolute(catalogTrimmed)
+            || relativePathEscapesRoot(catalogTrimmed)
+            || (projectRoot && !isPathInsideRoot(path.resolve(projectRoot, catalogTrimmed), projectRoot));
+          if (escapesRoot) {
+            errors.push('Property "verification.faultInjectionCatalog" must be a project-relative path inside the project root.');
+          }
         }
       }
     }
@@ -2243,6 +2356,10 @@ function loadConfig(targetRoot, options = {}) {
     constitution: {
       ...DEFAULT_CONFIG.constitution,
       ...((rawConfig && rawConfig.constitution && typeof rawConfig.constitution === 'object' && !Array.isArray(rawConfig.constitution)) ? rawConfig.constitution : {})
+    },
+    contextCompaction: {
+      ...DEFAULT_CONFIG.contextCompaction,
+      ...((rawConfig && rawConfig.contextCompaction && typeof rawConfig.contextCompaction === 'object' && !Array.isArray(rawConfig.contextCompaction)) ? rawConfig.contextCompaction : {})
     }
   };
   // Spec 00170: a null guardrail limit reads as absent (resolver semantics),

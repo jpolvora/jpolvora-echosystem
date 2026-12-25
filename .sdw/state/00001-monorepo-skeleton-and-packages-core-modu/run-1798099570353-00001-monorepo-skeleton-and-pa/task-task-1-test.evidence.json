@@ -1,0 +1,39 @@
+{
+  "taskId": "task-1-test",
+  "status": "success",
+  "acIds": [
+    "AC1",
+    "AC2",
+    "AC3"
+  ],
+  "filesChanged": [
+    "packages/core/test/manifest.test.ts"
+  ],
+  "exactFileWaivers": [
+    {
+      "path": "packages/core/test/events.test.ts",
+      "reason": "Assigned criteria are AC1-AC3 only; events.test.ts asserts AC5-AC6 owned by other tasks per Remaining Acceptance Criteria, so it was intentionally left for those tasks."
+    },
+    {
+      "path": "packages/core/test/adapters.test.ts",
+      "reason": "Assigned criteria are AC1-AC3 only; adapters.test.ts asserts AC7 owned by other tasks per Remaining Acceptance Criteria, so it was intentionally left for those tasks."
+    }
+  ],
+  "writeSetDeclarations": [],
+  "noChange": false,
+  "tests": [
+    {
+      "name": "packages/core/test/manifest.test.ts (in-repo, pre-implementation)",
+      "status": "failed",
+      "command": "node --test packages/core/test/manifest.test.ts",
+      "result": "exit 1; SyntaxError: Cannot use import statement outside a module (no packages/core ESM package exists yet, root is commonjs). Intended red-phase failure before implementation."
+    },
+    {
+      "name": "packages/core/test/manifest.test.ts (temp ESM copy in /tmp/opencode/redcheck)",
+      "status": "failed",
+      "command": "node --test /tmp/opencode/redcheck/packages/core/test/manifest.test.ts",
+      "result": "exit 1; 11 tests, 0 pass, 11 fail for intended reasons: root workspaces/engines assertions fail on current root package.json, packages/core package assertions fail (missing name/type/deps contract), and AC2/AC3 tests fail with ERR_MODULE_NOT_FOUND for ../src/index.js (implementation absent). Temp copy removed after run."
+    }
+  ],
+  "summary": "Authored failing-first tests in packages/core/test/manifest.test.ts pinning AC1 (root workspaces packages/*, engines >=22.20.0, tsc/node --test scripts, core type module), AC2 (zero runtime dependencies, index exports ModuleRegistry/EventBus/createEventBus), and AC3 (stored manifest preserves dependencies exactly, deterministic topological start order [assets,core,board,cli] regardless of registration order, exact reverse stop order, frozen/read-only input handling, duplicate re-registration does not overwrite). No production code modified; events/adapters test files waived to AC5-AC7 owners."
+}

@@ -28,6 +28,8 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - name: Verify SDW workspace and skills health
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           node .agents/skills/sdw-config/scripts/sdw_config.cjs check
           node .agents/skills/sdw-doctor/scripts/sdw_doctor.cjs check

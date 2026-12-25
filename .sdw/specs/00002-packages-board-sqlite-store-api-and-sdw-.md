@@ -4,10 +4,9 @@ slug: 00002-packages-board-sqlite-store-api-and-sdw-
 title: "packages/board SQLite store, API, and .sdw/specs bidirectional linking"
 source: local
 type: feature
-status: draft
+status: implemented
 specDate: 2026-12-24
 ---
-
 # packages/board SQLite store, API, and .sdw/specs bidirectional linking
 
 Goal: Deliver `packages/board`, the v1 project management module providing a SQLite-backed issue/ticket/spec card store, programmatic TypeScript API, lifecycle event emission through `packages/core`, and safe bidirectional reference links to canonical `.sdw/specs/*.md` files.
@@ -15,7 +14,7 @@ Why: Developers and AI agents need a simple, durable board for tracking cards an
 User-visible change: Workspaces get a `BoardService` API and `board` module manifest backed by a per-workspace SQLite database outside the git tree, with read-only spec discovery and bidirectional card↔spec queries.
 Scope: `packages/board` SQLite storage and schema migrations, card CRUD/move/archive service, bidirectional `.sdw/specs/*.md` reference linking, typed `board.*` event emission, `packages/core` module registration, and tests.
 Out of scope: CLI, REST API, and HTML board UI (covered in `00003`), Phase 2 memory or orchestrator integrations, and any write access to `.sdw/specs/*.md`.
-Human-owned decisions: Confirm SQLite driver (`better-sqlite3` vs `node:sqlite`), default outside-git DB path/env override, default board columns, and read-only `index.specs.md` discovery before implementation.
+Human-owned decisions: SQLite driver is built-in `node:sqlite`; default outside-git DB path is XDG data dir overridable by `ECHO_BOARD_DB` env and explicit option; default board columns are `["backlog", "ready", "in_progress", "review", "done"]`; read-only `index.specs.md` discovery is enabled. All confirmed during grilling on 2026-12-24.
 
 **PRD traceability (`PROJECT.PRD.md`):**
 - `## Goal` — module (1) project management board/tickets/specs/cards integrating flexibly with other modules.
@@ -24,7 +23,7 @@ Human-owned decisions: Confirm SQLite driver (`better-sqlite3` vs `node:sqlite`)
 - `## Candidate capability areas` — `project-board`.
 - `## Stack` — Binding contracts: TypeScript (ESM), Node.js `>=22.20`, native `node:test`, SQLite per-workspace DB outside git by default.
 - `## Constraints` — SQLite stored externally by default, canonical git-tracked `.sdw/specs/*.md` treated strictly as read-only inputs, zero hard dependency on Phase 2 modules.
-- `## Open questions` — SQLite driver (`better-sqlite3` vs `node:sqlite`), default outside-git DB path/env override, default columns, optional read-only `index.specs.md` discovery.
+- `## Open questions` — resolved during grilling: built-in `node:sqlite` driver, XDG outside-git DB path with `ECHO_BOARD_DB` override, default columns `backlog/ready/in_progress/review/done`, read-only `index.specs.md` discovery enabled.
 - `## Success criteria` — CRUD/transitions in outside-git SQLite DB, bidirectional spec links without mutating spec files, typed lifecycle events, passing `node:test` tests.
 
 ## Description
@@ -41,8 +40,8 @@ Human-owned decisions: Confirm SQLite driver (`better-sqlite3` vs `node:sqlite`)
 
 ### Steps
 
-1. Create `packages/board/package.json` (depending on `@jpolvora-echosystem/core` or workspace `packages/core` package name, plus the chosen SQLite driver if not using `node:sqlite`) and `packages/board/tsconfig.json`.
-   Done when: `npm run build` compiles `packages/board` as TypeScript ESM against `packages/core`.
+1. Create `packages/board/package.json` (depending on `@jpolvora-echosystem/core` or workspace `packages/core` package name, using built-in `node:sqlite` so no extra SQLite runtime dependency is added) and `packages/board/tsconfig.json`. Update the root `package.json` build and test scripts so `npm run build` compiles `packages/board` and `npm test` runs its test suite.
+   Done when: `npm run build` compiles `packages/board` as TypeScript ESM against `packages/core` and `npm test` runs the `packages/board` tests from the repository root.
 2. Implement `packages/board/src/db.ts` resolving the default outside-git per-workspace SQLite DB path (keyed deterministically by workspace path hash, overridable via explicit `dbPath` option or env var), creating parent directories, opening SQLite with WAL/foreign keys enabled, and applying idempotent schema migrations for `cards`, `card_spec_links`, and `schema_migrations`.
    Done when: opening the DB creates schema tables idempotently and refuses a default resolved path inside the workspace git repo unless explicitly passed.
 3. Implement `packages/board/src/types.ts` defining `Card`, `CardStatus`, `CardPriority`, `CardKind` (`issue`, `ticket`, `spec`, `task`), `SpecLink`, `CreateCardInput`, `UpdateCardInput`, `CardFilter`, and board event types (`board.card.created`, `board.card.updated`, `board.card.moved`, `board.card.archived`, `board.spec.linked`, `board.spec.unlinked`).
@@ -57,6 +56,7 @@ Human-owned decisions: Confirm SQLite driver (`better-sqlite3` vs `node:sqlite`)
    Done when: `npm test` exits `0` with all `packages/board` tests passing using temporary DB and workspace directories.
 
 Exact files and symbols:
+- `package.json` (root build/test scripts)
 - `packages/board/package.json`
 - `packages/board/tsconfig.json`
 - `packages/board/src/types.ts` (`Card`, `CardStatus`, `CardKind`, `CardPriority`, `SpecLink`, `BOARD_EVENTS`, `DEFAULT_COLUMNS`)
@@ -110,10 +110,10 @@ Exact files and symbols:
 
 | Assumption | Chosen default | Rationale | Confirmed |
 |------------|----------------|-----------|-----------|
-| SQLite driver | `better-sqlite3` (vs built-in `node:sqlite`) | Proven in sibling repos `spec-memo` and `orchestrator`; confirm before implementation (built-in `node:sqlite` avoids native compilation on Node `>=22.20`) | No |
-| Default outside-git DB path & env override | `$XDG_DATA_HOME/jpolvora-echosystem/boards/<hash>.sqlite` (fallback `~/.local/share/...`), overridable by `ECHO_BOARD_DB` and explicit option | Keeps SQLite strictly outside git on Linux/macOS/Windows | No |
-| Default board columns | `["backlog", "ready", "in_progress", "review", "done"]` | Standard minimal SDW flow matching draft → ready → run → review → done | No |
-| Read-only `index.specs.md` discovery | Enabled via `discoverSpecsReadOnly()` | Helpful for picking specs in CLI/UI without mutating the registry | No |
+| SQLite driver | Built-in `node:sqlite` (not `better-sqlite3`) | Zero native compilation and no extra runtime dependency on Node `>=22.20`; confirmed during grilling | Yes |
+| Default outside-git DB path & env override | `$XDG_DATA_HOME/jpolvora-echosystem/boards/<hash>.sqlite` (fallback `~/.local/share/...`), overridable by `ECHO_BOARD_DB` and explicit option | Keeps SQLite strictly outside git on Linux/macOS/Windows | Yes |
+| Default board columns | `["backlog", "ready", "in_progress", "review", "done"]` | Standard minimal SDW flow matching draft → ready → run → review → done | Yes |
+| Read-only `index.specs.md` discovery | Enabled via `discoverSpecsReadOnly()` | Helpful for picking specs in CLI/UI without mutating the registry | Yes |
 | Spec immutability | Board never writes to `.sdw/specs/*` | Binding constraint in `PROJECT.PRD.md` | Yes |
 
 ## Definition of Ready (DoR)

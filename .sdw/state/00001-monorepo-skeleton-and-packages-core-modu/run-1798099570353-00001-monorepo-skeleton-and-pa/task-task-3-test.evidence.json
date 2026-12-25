@@ -1,0 +1,44 @@
+{
+  "taskId": "task-3-test",
+  "status": "success",
+  "acIds": [
+    "AC7",
+    "AC8"
+  ],
+  "filesChanged": [
+    "packages/core/test/adapters.test.ts"
+  ],
+  "exactFileWaivers": [
+    {
+      "path": "packages/core/test/manifest.test.ts",
+      "reason": "Assigned criteria are AC7-AC8 only; manifest.test.ts asserts AC1-AC4 owned by other tasks per Remaining Acceptance Criteria, so it was intentionally left unchanged."
+    },
+    {
+      "path": "packages/core/test/events.test.ts",
+      "reason": "Assigned criteria are AC7-AC8 only; events.test.ts asserts AC5-AC6 owned by other tasks per Remaining Acceptance Criteria, so it was intentionally left unchanged."
+    }
+  ],
+  "writeSetDeclarations": [],
+  "noChange": false,
+  "tests": [
+    {
+      "name": "packages/core/test/adapters.test.ts typecheck (tsc -b packages/core --force)",
+      "status": "failed",
+      "command": "env -u NODE_TEST_CONTEXT ./node_modules/.bin/tsc -b packages/core --force",
+      "result": "exit 1; exactly 4 intended red-phase errors and no others: TS2307 cannot find module '../src/adapters.js', and TS2305 ../src/index.js has no exported member 'AdapterDescriptor'/'MemoryAdapter'/'RunnerAdapter'. packages/core/src/adapters.ts does not exist yet and index.ts does not re-export adapter types, which is the failure the task-3 implementation must fix."
+    },
+    {
+      "name": "AC8 root command: npm run build && npm test",
+      "status": "failed",
+      "command": "env -u NODE_TEST_CONTEXT npm run build && env -u NODE_TEST_CONTEXT npm test",
+      "result": "exit 1 at the build step with the same 4 intended adapters errors (TS2307/TS2305 above); npm test not reached. AC8 will pass only after the task-3 implementation adds adapters.ts and its index re-exports. Node v26.14.0 used (no .nvmrc in repo); memo was present on PATH."
+    },
+    {
+      "name": "pre-existing packages/core/test/manifest.test.ts and packages/core/test/events.test.ts (regression check with adapters.test.ts temporarily set aside, then restored byte-identical, sha256 verified)",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT ./node_modules/.bin/tsc -b packages/core --force && env -u NODE_TEST_CONTEXT node --test packages/core/dist/test/manifest.test.js packages/core/dist/test/events.test.js",
+      "result": "exit 0; 30 tests pass, 0 fail. Existing tests untouched and unregressed. Build artifacts created for verification (node_modules/, package-lock.json, packages/core/dist/) were removed afterward."
+    }
+  ],
+  "summary": "Created packages/core/test/adapters.test.ts pinning AC7 and AC8: source-level assertions that adapters.ts declares AdapterDescriptor (id/kind/descriptor), MemoryAdapter (query/record), and RunnerAdapter (dispatch/status/cancel), that index.ts re-exports all three types from adapters.js, and that adapters.ts references no concrete LLM vendor, CLI binary, coding-agent runtime, or transport token; compile-time-annotated in-memory stubs exercising exact record/query roundtrips, repeated-record accumulation, exact [] fallbacks with no stale results after success, dispatch/status/cancel sequences with exact 'unknown'/false fallbacks and idempotent repeat-cancel, frozen-descriptor read-only handling, and a Phase 2 consumer flow derived from PROJECT.PRD.md (memory hint queried back and fed into a runner dispatch); plus AC8 static pins on the root tsc/node --test scripts and the packages/core test script. No production code modified; manifest.test.ts and events.test.ts waived to their AC owners. Tests fail for the intended reason only: adapters.ts and its index re-exports do not exist yet."
+}
