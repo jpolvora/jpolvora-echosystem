@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 export interface DomainEvent<Payload = unknown> {
   type: string;
   source: string;
@@ -42,7 +44,7 @@ export class EventBus {
     event: DomainEvent<Payload> & Partial<Pick<EventEnvelope<Payload>, "id" | "timestamp">>,
   ): Promise<PromiseSettledResult<void>[]> {
     const envelope: EventEnvelope<Payload> = {
-      id: event.id ?? crypto.randomUUID(),
+      id: event.id ?? randomUUID(),
       type: event.type,
       source: event.source,
       timestamp: event.timestamp ?? new Date().toISOString(),
