@@ -1,0 +1,25 @@
+{
+  "name": "@jpolvora-echosystem/board",
+  "version": "1.0.0",
+  "description": "SQLite-backed project board (issue/ticket/spec cards) with bidirectional .sdw/specs linking for jpolvora-echosystem",
+  "license": "ISC",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "build": "tsc -b .",
+    "test": "node --test dist/test/*.test.js"
+  },
+  "dependencies": {
+    "@jpolvora-echosystem/core": "*"
+  }
+}
