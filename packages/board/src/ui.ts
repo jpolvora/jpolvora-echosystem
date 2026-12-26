@@ -285,13 +285,11 @@ const CLIENT_JS = `
         linksByCard[card.id] = Array.isArray(data) ? data : (data.links || []);
       }));
       render(columns, cards, linksByCard, specs);
+      if (!mutationInFlight) announceStatus("Board loaded");
     } finally {
       setLoading(false);
       loadInFlight = false;
       if (!mutationInFlight) setControlsDisabled(false);
-    }
-    if (!mutationInFlight) {
-      announceStatus("Board loaded");
     }
   }
   var createForm = document.getElementById("create-card-form");
