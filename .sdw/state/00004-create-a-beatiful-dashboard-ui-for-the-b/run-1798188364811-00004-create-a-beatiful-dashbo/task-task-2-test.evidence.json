@@ -1,0 +1,45 @@
+{
+  "taskId": "task-2-test",
+  "status": "success",
+  "acIds": [
+    "AC6",
+    "AC7",
+    "AC8",
+    "AC9",
+    "AC10"
+  ],
+  "filesChanged": [
+    "packages/board/test/ui.test.ts",
+    "packages/board/test/server.test.ts"
+  ],
+  "exactFileWaivers": [],
+  "writeSetDeclarations": [],
+  "noChange": false,
+  "tests": [
+    {
+      "name": "TypeScript build of packages/core + packages/board test sources",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT ./node_modules/.bin/tsc -b packages/core packages/board",
+      "result": "exit 0 (node_modules was symlinked from the primary checkout inside the worktree for tsc/@types resolution; the symlink and generated dist/tsbuildinfo were removed after the runs, leaving only the two test files changed)"
+    },
+    {
+      "name": "packages/board/test/ui.test.ts + packages/board/test/server.test.ts (00004 AC6/AC7/AC9 focused)",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT node --test --test-name-pattern \"AC6|AC7|AC9\" packages/board/dist/test/ui.test.js packages/board/dist/test/server.test.js",
+      "result": "exit 0; 11 tests, 11 pass, 0 fail. New tests passing against the prior task-1-impl ui.ts: AC6 move (POST /api/cards/:id/move with encodeURIComponent(card.id) and status from select.value, refresh only after success, per-card second-card form) x2, AC7 link (POST /api/cards/:id/links with specRef from select.value) and unlink (DELETE /api/cards/:id/links/:slug encoded, refresh only on success), AC9 ui x2 (exact \"No cards in this column yet\" inside every empty column, archived-only column empty, client conditional), plus producer-derived server tests (REST-created backlog card leaves the other four columns exactly empty; served script move/link/unlink calls). Pattern also matched 3 pre-existing server tests."
+    },
+    {
+      "name": "packages/board/test/ui.test.ts (00004 AC8/AC10 focused)",
+      "status": "failed",
+      "command": "env -u NODE_TEST_CONTEXT node --test --test-name-pattern \"AC8|AC10\" packages/board/dist/test/ui.test.js packages/board/dist/test/server.test.js",
+      "result": "exit 1; 5 tests counted, 1 pass (server file with no AC8/AC10 matches), 4 fail. All 4 new tests fail for the intended reasons against the prior task-1-impl ui.ts: AC8 has no visible aria-busy/loading indicator in the initial HTML for the script to hide and no disabled toggle before the /api/columns fetch (hence no create/move/link/unlink disable-and-reenable coverage); AC10 has no role=alert/error-panel element and no Retry control or retry-click re-fetch wiring for a failed initial load."
+    },
+    {
+      "name": "packages/board/test/ui.test.ts + packages/board/test/server.test.ts (00004 AC6-AC10 full focused files)",
+      "status": "failed",
+      "command": "env -u NODE_TEST_CONTEXT node --test packages/board/dist/test/ui.test.js packages/board/dist/test/server.test.js",
+      "result": "exit 1; 27 tests, 23 pass, 4 fail, 0 skipped. The only failures are the 4 intended AC8 (x2) and AC10 (x2) red tests listed above; AC6, AC7 and AC9 pass and every pre-existing AC1-AC5 ui test and older server test still passes untouched."
+    }
+  ],
+  "summary": "Authored strict failing-first tests pinning AC6-AC10 without modifying production code: new AC6 (move), AC7 (link/unlink), AC8 (loading indicator plus disable-before-fetch/reenable coverage for create/move/link/unlink), AC9 (exact empty-state fallback inside empty and archived-only columns, server and client) and AC10 (accessible alert/error panel, Retry click re-fetch, {error} shown, no empty catch) describes in packages/board/test/ui.test.ts, plus producer-derived GET / tests in packages/board/test/server.test.ts creating cards/links via REST. Against the prior task-1-impl ui.ts, AC6/AC7/AC9 already pass while AC8/AC10 fail for the intended missing loading/disabled and error/retry features, so those two criteria are pinned but not yet implemented."
+}

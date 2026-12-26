@@ -1,0 +1,20 @@
+{
+  "runId": "run-1798188364811-00004-create-a-beatiful-dashbo",
+  "iteration": 2,
+  "modifiedFiles": [
+    "packages/board/src/ui.ts"
+  ],
+  "findingsFixed": [
+    "CR-001"
+  ],
+  "verification": {
+    "passed": true,
+    "commands": [
+      "npm run build",
+      "env -u NODE_TEST_CONTEXT node --test packages/board/dist/test/ui.test.js packages/board/dist/test/server.test.js",
+      "node /tmp/opencode/verify-ui-create-00004.mjs",
+      "env -u NODE_TEST_CONTEXT npm test"
+    ]
+  },
+  "summary": "Fixed CR-001 in packages/board/src/ui.ts by constructing FormData from createForm before beginMutation() disables the controls, preserving the submitted title, description, status, kind, and priority in the POST /api/cards payload; post-fix re-audit re-checked the sibling mutation handlers (move-card and link-spec select.value reads, unlink closure slug), createForm.reset and endMutation re-enable timing, load()/setControlsDisabled control-state writers, and requestJson option consumers; same-class sweep considered FormData reads after disabling, disabled-select value reads, reset-after-await, rejected concurrent load/beginMutation submissions, and duplicate create/move/link/unlink form captures, with no other in-fence gaps found; verified by focused board/server tests (39/39), full npm test (125/125), and a headless Chrome runtime create-card flow confirming the full POST body and board refresh."
+}

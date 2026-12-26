@@ -1,0 +1,33 @@
+{
+  "taskId": "task-1-test",
+  "status": "success",
+  "acIds": [
+    "AC1",
+    "AC2",
+    "AC3",
+    "AC4",
+    "AC5"
+  ],
+  "filesChanged": [
+    "packages/board/test/server.test.ts",
+    "packages/board/test/ui.test.ts"
+  ],
+  "exactFileWaivers": [],
+  "writeSetDeclarations": [],
+  "noChange": false,
+  "tests": [
+    {
+      "name": "TypeScript build of packages/core + packages/board test sources",
+      "status": "passed",
+      "command": "./node_modules/.bin/tsc -b packages/core packages/board",
+      "result": "exit 0 (node_modules was symlinked from the primary checkout inside the worktree for tsc/@types resolution; the symlink and generated dist/tsbuildinfo were removed after the run, leaving only the two test files changed)"
+    },
+    {
+      "name": "packages/board/test/ui.test.ts + packages/board/test/server.test.ts (00004 AC1-AC5 red phase)",
+      "status": "failed",
+      "command": "env -u NODE_TEST_CONTEXT node --test packages/board/dist/test/ui.test.js packages/board/dist/test/server.test.js",
+      "result": "exit 1; 15 tests, 5 pass, 10 fail. All 5 passes are pre-existing server tests. All 10 new 00004 tests fail for the intended reasons: no viewport meta, no <header>/summary statistics region, no max-width responsive reflow or overflow containment, create reset/refresh not gated on an HTTP ok/status check (baseline resets on any resolved fetch), no aria-live live region, and move/link/unlink failures swallowed in empty .catch() handlers. Producer-derived server tests create cards via POST /api/cards and pin exact counts (total active 3, backlog 2, done 1, other columns 0, specs 1; fresh workspace all zeros except specs 1)."
+    }
+  ],
+  "summary": "Authored failing-first tests pinning AC1-AC5: new packages/board/test/ui.test.ts (self-contained document, header + exact active/per-column/spec summary counts including archived exclusion and empty-workspace zero fallback, narrow-viewport reflow without page overflow, create POST with selected status/kind/priority gated on HTTP success before reset+refresh, and live-region error surfacing that preserves form input across create/move/link/unlink failures) plus a GET / integration block in packages/board/test/server.test.ts deriving the same exact stats from REST-created cards. No production code was modified; AC1-AC5 are pinned by these red tests and are not yet implemented."
+}

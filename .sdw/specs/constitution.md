@@ -1,10 +1,10 @@
 # Product Constitution — jpolvora-echosystem
 <!-- sdw-constitution:managed -->
-- Updated: 2026-12-25 · Specs folded: 3 · Areas: 3
+- Updated: 2026-12-26 · Specs folded: 4 · Areas: 3
 
 ## Project summary
 
-The product is currently delivered by 3 implemented specification(s) across 3 area(s): core-contracts, project-board, board-interfaces.
+The product is currently delivered by 4 implemented specification(s) across 3 area(s): core-contracts, project-board, board-interfaces.
 
 ## Project architecture
 
@@ -197,14 +197,14 @@ The product is currently delivered by 3 implemented specification(s) across 3 ar
 ### board-interfaces
 
 <!-- sdw-constitution:agent-state area:board-interfaces -->
-<!-- synthesized-through: 3 -->
+<!-- synthesized-through: 4 -->
 ## Current state
-`packages/board` exposes three thin interfaces over `BoardService` against the same per-workspace SQLite database: a deterministic CLI (`runCli` with a `board` bin), a minimal `node:http` REST server (`createBoardServer`, `startBoardServer`) that binds to loopback `127.0.0.1` by default on port `4310`, and a dependency-free inline HTML board UI (`renderBoardHtml`, `escapeHtml`). No frontend build step, SPA framework, or external CDN is used.
+`packages/board` exposes three thin interfaces over `BoardService` against the same per-workspace SQLite database: a deterministic CLI (`runCli` with a `board` bin), a minimal `node:http` REST server (`createBoardServer`, `startBoardServer`) that binds to loopback `127.0.0.1` by default on port `4310`, and a dependency-free inline HTML dashboard UI (`renderBoardHtml`, `escapeHtml`). The dashboard is a single self-contained HTML/CSS/vanilla-JS document with a header and summary statistics (total active cards, per-column counts, discovered specs), responsive columns without page-level horizontal overflow, accessible landmarks/labels/focus styles/live status region, loading indicator with disabled mutation controls, per-column empty-state placeholders, and a retryable accessible error panel. No frontend build step, SPA framework, or external CDN is used.
 
 ## Requirements
 - CLI supports `list`, `create`, `show`, `update`, `move`, `archive`, `link`, `unlink`, `specs`, and `serve` with `--workspace`, `--db`, and `--json`.
 - REST server exposes `GET /`, `GET /api/health`, `GET /api/columns`, `GET /api/specs`, card CRUD/move/archive endpoints, and link/unlink endpoints with consistent HTTP status codes.
-- HTML board renders columns, cards, create-card form, move controls, and linked-spec badges with safe text escaping and no external dependencies.
+- HTML dashboard renders columns, cards, create/move/link/unlink controls, linked-spec badges, summary statistics, loading/empty/error states, and escaped untrusted content with safe DOM text APIs and no external assets or dependencies.
 - CLI, REST API, and UI share one `BoardService`/SQLite state so mutations are immediately visible across interfaces.
 - Errors are consistent: CLI prints descriptive stderr and exits `1`; REST returns JSON `{ error }` with appropriate `4xx` status and never exposes raw stack traces.
 
@@ -218,6 +218,12 @@ The product is currently delivered by 3 implemented specification(s) across 3 ar
 - AC7: malformed JSON, oversized bodies, invalid statuses, missing cards, and escaping spec references return `4xx` JSON errors without crashing or mutating state.
 - AC8: unknown CLI flags, missing arguments, or service validation errors write descriptive stderr and exit `1`.
 - AC9: root `npm run build && npm test` passes the CLI, REST, and UI suites.
+- AC10: the dashboard serves a self-contained document with inline CSS/JS and no external network assets.
+- AC11: the dashboard displays a header with board title, total active cards, per-column counts, and discovered-spec count, and reflows responsively on narrow viewports.
+- AC12: create, move, link, and unlink actions use the existing REST endpoints, refresh on success, and preserve form input while surfacing API errors in an accessible live region.
+- AC13: loading state is visible and mutation controls are disabled while requests are in flight; empty columns show an empty-state placeholder; initial load failure shows an accessible error with retry.
+- AC14: dashboard markup provides semantic landmarks/headings, labeled controls, keyboard-operable actions, visible focus styles, and escaped server/client rendering.
+- AC15: existing REST routes, response shapes, status codes, `127.0.0.1`/`4310` defaults, UI test markers, and zero runtime dependencies remain unchanged.
 
 ## Architecture & stack
 - Binding contracts: package exports from `packages/board/src/index.ts` expose `runCli`, `createBoardServer`, `startBoardServer`, `renderBoardHtml`, and `escapeHtml`; package `bin` entry exposes `board`.
@@ -230,18 +236,19 @@ The product is currently delivered by 3 implemented specification(s) across 3 ar
 - Server defaults to loopback `127.0.0.1`; non-loopback binding requires an explicit `--host` or option.
 - Request bodies are capped at the configured limit (default 1 MiB); malformed or oversized bodies fail with `4xx` JSON.
 - HTML rendering uses text escaping for untrusted content and client-side DOM uses `textContent`, never `innerHTML` for untrusted data.
+- Mutating controls are guarded while loading or a request is in flight; failed create/move/link/unlink requests surface the API error in a live region without clearing user input.
 - All interfaces read and write the same per-workspace SQLite state through `BoardService`; no second store exists.
 
 ## Features / behavior
 - CLI commands manage cards, links, and spec discovery with text or JSON output; `serve` starts the HTTP server and handles `SIGINT`/`SIGTERM` with graceful close.
 - Server handles health, columns, spec discovery, card list/create/get/update/move/archive, and link/unlink routes; `port: 0` supports ephemeral test ports.
-- UI renders board columns, card cards with linked spec badges, a create-card form, and move controls using fetch calls to the REST API.
+- UI renders a responsive dashboard with header summary stats, board columns with per-column counts and empty-state placeholders, cards with linked-spec badges, create/move/link/unlink controls, a loading indicator, and an accessible error panel with retry; all mutating actions call the REST API and refresh on success.
 - CLI accepts leading global flags and optional `card`/`cards` group words; error responses map to consistent HTTP status codes.
 
 ## Data & state
 - No separate persistence: CLI, server, and UI operate through `BoardService` and its SQLite database path resolution.
 - Server reads request bodies in bounded memory and closes owned board handles on server close.
-- Spec lists and card links come from read-only discovery and existing `BoardService` queries; UI state is fetched from `/api/*` on load.
+- Spec lists, card links, summary counts, and column data come from read-only discovery and existing `BoardService` queries; UI state is fetched from `/api/*` on load with failure recovery via retry.
 - Config overrides (`--workspace`, `--db`) select the workspace root and SQLite path per invocation.
 
 ## Interfaces
@@ -288,4 +295,5 @@ The product is currently delivered by 3 implemented specification(s) across 3 ar
 | 1 | 00001 | 00001-monorepo-skeleton-and-packages-core-modu | Monorepo skeleton and packages/core module, event, and adapter contracts | core-contracts |
 | 2 | 00002 | 00002-packages-board-sqlite-store-api-and-sdw- | packages/board SQLite store, API, and .sdw/specs bidirectional linking | project-board |
 | 3 | 00003 | 00003-packages-board-cli-minimal-rest-api-and- | packages/board CLI, minimal REST API, and lightweight HTML board UI | board-interfaces |
+| 4 | 00004 | 00004-create-a-beatiful-dashboard-ui-for-the-b | Beautiful dashboard UI for the board on port 4310 | board-interfaces |
 <!-- /sdw-constitution:managed -->

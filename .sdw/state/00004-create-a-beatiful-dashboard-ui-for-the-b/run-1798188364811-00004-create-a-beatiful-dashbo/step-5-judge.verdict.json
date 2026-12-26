@@ -1,0 +1,86 @@
+{
+  "score": 10,
+  "verdicts": [
+    {
+      "id": "AC1",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:464-496 (renderBoardHtml emits doctype, viewport meta, inline <style> DASHBOARD_CSS, inline <script> CLIENT_JS, no external URLs/link/src assets); packages/board/test/server.test.ts:381 asserts GET / is 200 text/html;charset=utf-8 with inline-only assets; npm test passed."
+    },
+    {
+      "id": "AC2",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:471-480 renders <header> with <h1>Board</h1> and summary stats #summary-total (activeCards.length), #summary-specs (specs.length), and per-column data-column-count values (ui.ts:455-460, 58-68); packages/board/test/ui.test.ts:220 and server.test.ts:381 verify exact counts and active-only exclusion."
+    },
+    {
+      "id": "AC3",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:287,310,321-328: html,body overflow-x:hidden, box-sizing:border-box, .columns overflow-x:auto flex layout, and @media (max-width:640px) stacks .columns into a single column with overflow-x:hidden; packages/board/test/ui.test.ts:273 verifies viewport meta, max-width media query, reflow, and overflow containment."
+    },
+    {
+      "id": "AC4",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:252-272 create form submit reads FormData title/description/status/kind/priority, POSTs /api/cards via requestJson, calls createForm.reset() only after success, then load(); ui.ts:488-493 provides named status/kind/priority controls; packages/board/test/ui.test.ts:311 verifies payload source, reset-after-success, and refresh."
+    },
+    {
+      "id": "AC5",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:45-56 requestJson throws the API {error} message on non-OK responses and showError writes it to #status-live role=status aria-live=polite (ui.ts:482); create/move/link/unlink handlers (ui.ts:110-119,141-151,173-183,252-270) catch, showError, and return before load(); create form resets only inside the try after success; packages/board/test/ui.test.ts:358 verifies live region, error display, and no reset on failure."
+    },
+    {
+      "id": "AC6",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:121-152 creates each card's move form and on submit POSTs /api/cards/:id/move with JSON {status: select.value}, then calls load() only after success; server-rendered form at ui.ts:430 retains data-card-id and status select; packages/board/test/ui.test.ts:564 and server.test.ts:495 verify POST, encoded id, selected status, and refresh."
+    },
+    {
+      "id": "AC7",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:154-184 link form POSTs /api/cards/:id/links with {specRef: linkSelect.value} and refreshes via load(); ui.ts:106-119 unlink button calls DELETE /api/cards/:id/links/:specSlug with both segments encodeURIComponent-encoded and refreshes via load(); server-rendered controls at ui.ts:412,431; packages/board/test/ui.test.ts:630 and server.test.ts:495 verify endpoints and refresh on success."
+    },
+    {
+      "id": "AC8",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:483 renders visible #board-loading with aria-busy=true (no hidden attr), setLoading toggles it (ui.ts:192-206), and load() calls setLoading(true) + setControlsDisabled(true) before the first /api/columns fetch and re-enables/hides in finally (ui.ts:222-249); selector covers #create-card-form controls, .move-card-form, .link-spec-form, and .unlink-spec-button; packages/board/test/ui.test.ts:708 verifies initial visible loading state and disable-before-fetch/re-enable-after."
+    },
+    {
+      "id": "AC9",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:436-439 renders <li class=\"empty-state\">No cards in this column yet</li> inside empty columns, and client render adds the same placeholder when columnCards.length === 0 (ui.ts:90-93); packages/board/test/ui.test.ts:781 and server.test.ts:470 verify exact placeholder inside empty columns and absence in populated columns."
+    },
+    {
+      "id": "AC10",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:484 renders accessible #load-error role=alert with #load-error-message and #retry-load Retry button; showLoadError reveals it with the error text (ui.ts:207-217), retry click re-runs load() with error handling (ui.ts:275-279), and initial load catches into showLoadError (ui.ts:281); packages/board/test/ui.test.ts:846 verifies error panel, message path, retry click re-fetch, and no empty catch."
+    },
+    {
+      "id": "AC11",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:464-496 provides lang, title, header/main/section landmarks, h1/h2 heading hierarchy, <label>-wrapped controls, native typed buttons, and #status-live role=status aria-live=polite; client-rendered move/link selects are label-wrapped (ui.ts:125-129,158-162); CSS :focus-visible outline (ui.ts:309); packages/board/test/ui.test.ts:1016 verifies landmarks, heading order, labeled controls, native keyboard controls, focus outline, and live region."
+    },
+    {
+      "id": "AC12",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:394-446 escapes spec options/slugs/titles, card id/title/description/kind/priority/status, link slugs, and column names via escapeHtml (ui.ts:18-25); client render builds DOM nodes with createElement and textContent via el() (ui.ts:39-44,69-188) with no innerHTML/outerHTML/insertAdjacentHTML/document.write; packages/board/test/ui.test.ts:1177 verifies escaping in server markup and safe DOM rendering."
+    },
+    {
+      "id": "AC13",
+      "verdict": "verified",
+      "evidence": "packages/board/test/server.test.ts:542 verifies unchanged /api/* routes, status codes, response shapes, DEFAULT_BOARD_HOST=127.0.0.1, DEFAULT_BOARD_PORT=4310, and zero runtime npm dependencies; diff touches only ui.ts and tests under packages/board (no server.ts or package.json changes); package tests pass."
+    },
+    {
+      "id": "AC14",
+      "verdict": "verified",
+      "evidence": "packages/board/test/ui.test.ts:1259 includes AC14 UI assertions for dashboard structure, escaping, and absence of external assets, plus UI assertions across AC1-AC15; executed `npm run build && npm test` from repo root with NODE_TEST_CONTEXT unset: build succeeded and 125/125 tests passed."
+    },
+    {
+      "id": "AC15",
+      "verdict": "verified",
+      "evidence": "packages/board/src/ui.ts:430,412,488-495 retains create-card-form, Create card, move-card-form, Move, column data-status, and spec-link/unlink-spec-button linked badge markers server-side, and client render retains them (ui.ts:92,104-106,121-122,130); packages/board/test/ui.test.ts:1300 and server.test.ts:697 verify markers and existing board suite passes."
+    }
+  ],
+  "qualitativeFindings": {
+    "quality": "Solid, coherent implementation: a single requestJson helper checks res.ok and surfaces API error text, mutations all share a fail-closed try/catch/return-then-reload pattern, server output escapes every untrusted interpolation, and client rendering uses DOM textContent exclusively. Accessibility semantics (landmarks, heading order, label-wrapped controls, native typed buttons, focus-visible outline, role=status live region, role=alert load error with Retry) are covered. All 125 tests pass. Minor non-blocking observations: per-card link fetches inside load() still soft-fail to an empty array, and .live-region:empty{display:none} hides the empty live region until first error text is written (could reduce screen-reader announcement reliability on first mutation error).",
+    "simplicity": "YAGNI-compliant: no new dependencies or frameworks, inline CSS/JS strings, small focused helpers, and no unnecessary abstractions. Slight repetition of the mutation try/catch/load wrapper across four handlers is proportionate and readable.",
+    "performance": "Efficient for a zero-dependency dashboard: no external network assets, active-only cards are used for rendering/counts, per-card link fetches are parallelized with Promise.all, and summary/count recomputation is linear over small board collections. Loading/disabled toggling is a single querySelectorAll pass."
+  },
+  "notes": "Prompt diff was truncated at 120000 bytes; board hunks under packages/board/src/ui.ts and packages/board/test/*.ts were read from the referenced step-5-judge-uncapped.diff.txt emitted beside the prompt. Step 4 gate reuse was unavailable, so `npm run build && npm test` was executed on Node v26.14.0 with NODE_TEST_CONTEXT unset: build passed and 125/125 tests passed. memo is present on PATH (no memo step required by the judge prompt)."
+}

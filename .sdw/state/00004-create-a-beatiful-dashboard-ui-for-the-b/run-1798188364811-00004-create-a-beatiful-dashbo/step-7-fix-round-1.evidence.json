@@ -1,0 +1,24 @@
+{
+  "runId": "run-1798188364811-00004-create-a-beatiful-dashbo",
+  "iteration": 1,
+  "modifiedFiles": [
+    "packages/board/src/ui.ts"
+  ],
+  "findingsFixed": [
+    "CR-001",
+    "CR-002",
+    "CR-003",
+    "CR-004",
+    "CR-005",
+    "CR-006"
+  ],
+  "verification": {
+    "passed": true,
+    "commands": [
+      "npm run build",
+      "env -u NODE_TEST_CONTEXT node --test packages/board/dist/test/ui.test.js packages/board/dist/test/server.test.js",
+      "env -u NODE_TEST_CONTEXT npm test"
+    ]
+  },
+  "summary": "Fixed CR-001 through CR-006 in packages/board/src/ui.ts with shared beginMutation/endMutation and loadInFlight guards for create, move, link, unlink, retry, and load re-entry, controls kept disabled until a successful load, per-card link fetch failures propagated to the load error panel, hideLoadError clearing live status while successful loads and mutations announce status, an accessibility-preserving empty live-region clip style, and readable unlink hover plus darker focus-visible contrast; post-fix re-audit re-checked the client mutation handlers, load()/render() control-state producers and consumers, showError/showLoadError/hideLoadError/announceStatus live-region writers, and button hover/focus CSS rules; same-class sweep considered duplicate create/move/link/unlink submits, concurrent Retry/load re-entry, SSR controls staying enabled and unwired after load failure, swallowed per-card link errors, stale error text after recovery, empty live-region display:none removal, and interactive hover/focus contrast variants; no test files were modified per instruction, and a runtime DOM-stub simulation plus focused board/server tests (39/39) and full npm test (125/125) passed."
+}

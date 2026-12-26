@@ -1,0 +1,47 @@
+{
+  "taskId": "task-3-impl",
+  "status": "success",
+  "acIds": ["AC11", "AC12", "AC13", "AC14", "AC15"],
+  "filesChanged": ["packages/board/src/ui.ts"],
+  "exactFileWaivers": [
+    {
+      "path": "PROJECT.PRD.md",
+      "reason": "Intentionally left unchanged: PROJECT.PRD.md already documents the lightweight HTML board UI under Scope in/out (v1) and Candidate capability areas (board-interfaces), and spec 00004 AC11-AC15 are UI-only accessibility and contract-retention changes in packages/board/src/ui.ts with no product requirement or scope change to record in the PRD."
+    }
+  ],
+  "writeSetDeclarations": [],
+  "noChange": false,
+  "tests": [
+    {
+      "name": "packages/board/test/ui.test.ts + packages/board/test/server.test.ts baseline focused pre-fix run (intended AC11 red)",
+      "status": "failed",
+      "command": "env -u NODE_TEST_CONTEXT node --test packages/board/dist/test/ui.test.js packages/board/dist/test/server.test.js",
+      "result": "exit 1; 39 tests, 38 pass, 1 fail: AC11 client-rendered move-card-form select[name=status] and link-spec-form select[name=specRef] were unlabeled"
+    },
+    {
+      "name": "build packages/board/src/ui.ts in packages/core + packages/board",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT npm run build",
+      "result": "exit 0; tsc -b packages/core packages/board completed"
+    },
+    {
+      "name": "packages/board/test/ui.test.ts (declared regression file)",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT node --test packages/board/dist/test/ui.test.js",
+      "result": "exit 0; 26 tests, 26 pass, 0 fail (includes AC11 labeled client-rendered selects and all AC1-AC12/AC14/AC15 UI assertions)"
+    },
+    {
+      "name": "packages/board/test/server.test.ts (declared regression file)",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT node --test packages/board/dist/test/server.test.js",
+      "result": "exit 0; 13 tests, 13 pass, 0 fail (includes AC13 REST/default/dependency contract and AC15 producer-derived GET / marker test)"
+    },
+    {
+      "name": "full repository build and test suite (npm run build && npm test)",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT npm run build && env -u NODE_TEST_CONTEXT npm test",
+      "result": "exit 0; 125 tests, 125 pass, 0 fail (core and board packages)"
+    }
+  ],
+  "summary": "Completed AC11 in packages/board/src/ui.ts by wrapping the client-rendered move select (name=status) in a label 'Move to' and the link select (name=specRef) in a label 'Link spec' inside CLIENT_JS, matching the server-rendered labeled controls so every dashboard select has an accessible name; AC12-AC15 were already satisfied by the baseline and remain verified. Invariants considered: renderBoardHtml/escapeHtml as sole HTML producer, server.ts GET / and index.ts exports as consumers, preserved column and API card ordering, archived exclusion from active columns, unchanged /api/* payloads and status codes, 127.0.0.1:4310 default binding, zero runtime dependencies, and textContent-only client rendering. Sibling writers checked: grepped the repository for renderBoardHtml, escapeHtml, CLIENT_JS, move-card-form, link-spec-form, spec-link, and data-status producers/consumers; no other HTML/DOM writer exists, and server.ts, index.ts, package.json, spec files, and tests were left unchanged. Differential check not applicable (no general inference, mapping, parsing, or classification logic changed; diff count n/a). sdw-memory was queried (memo present on PATH; constitution/history hints only, no matching traps)."
+}

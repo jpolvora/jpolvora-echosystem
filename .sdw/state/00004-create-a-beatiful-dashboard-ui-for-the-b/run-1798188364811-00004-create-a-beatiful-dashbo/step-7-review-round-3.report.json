@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "blockingCount": 0,
+  "findings": [
+    {
+      "id": "CR-001",
+      "defectClass": "unwrapped-long-meta-text-narrow-clipping",
+      "file": "packages/board/src/ui.ts",
+      "line": 374,
+      "evidence": "kind and priority are free-form strings (CreateCardInput accepts any string) and card-meta renders them directly without overflow-wrap, unlike card-title, card-description, spec-link, and spec-item. At a 375px viewport in headless Chromium with a card whose kind and priority are 120-character unbroken strings, .card-meta has scrollWidth 1033 vs clientWidth 293 and #columns has scrollWidth 1058 vs clientWidth 343; the text paints past the card and is clipped by .columns{overflow-x:hidden} in the narrow media query instead of wrapping, leaving the card metadata unreadable. .column-title has the same omitted overflow-wrap for long custom column names. Page-level scrollWidth stays 375px, so AC3's no-page-overflow requirement still passes; this is a non-blocking responsive robustness gap.",
+      "suggestedFix": "-.column-title{margin:0 0 .75rem;font-size:1.05rem}\n+.column-title{margin:0 0 .75rem;font-size:1.05rem;overflow-wrap:anywhere}\n-.card-meta,.empty-state{color:#52606d;font-size:.875rem}\n+.card-meta,.empty-state{color:#52606d;font-size:.875rem;overflow-wrap:anywhere}",
+      "otherLocations": [
+        "packages/board/src/ui.ts:369",
+        "packages/board/src/ui.ts:380"
+      ],
+      "severity": "info"
+    }
+  ],
+  "summary": "Round 3 review of 00004 against AC1-AC15 after commit ce4d8a7. The round-2 FormData ordering fix is correct: the create handler now captures FormData before beginMutation() disables the form controls. Verified in headless Chromium: initial load shows disabled controls and hides the loading indicator on completion; whitespace-only create failure shows the API error in the live region and preserves the input; create resets the form and refreshes; move, link, and unlink call the expected REST endpoints and refresh; mutation-triggered load failure shows the role=alert panel with Retry while keeping controls disabled, and Retry recovers; rapid double submit creates only one card. Board tests pass (80/80), spec authoring validator passes (15 ACs), and no blocking defects were found. One non-blocking info finding covers long unbroken card kind/priority (and column title) strings overflowing and being clipped at narrow viewports. Note: the prompt diff also includes unrelated branch commits (.agents/skills update, AGENTS.md release workflow) and the uncommitted .sdw/config.json; the 00004 commits touch only packages/board/src/ui.ts, packages/board/test/*.ts, and the 00004 spec/index."
+}

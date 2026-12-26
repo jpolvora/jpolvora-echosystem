@@ -1,0 +1,2548 @@
+{
+  "orchestrator": "sdw-run",
+  "runId": "run-1798188364811-00004-create-a-beatiful-dashbo",
+  "specSlug": "00004-create-a-beatiful-dashboard-ui-for-the-b",
+  "specPath": ".sdw/specs/00004-create-a-beatiful-dashboard-ui-for-the-b.md",
+  "projectRoot": "{projectRoot}",
+  "status": "failed",
+  "currentStep": 8,
+  "totalSteps": 8,
+  "createdAt": "2026-12-25T08:46:04.825Z",
+  "updatedAt": "2026-12-26T07:26:20.586Z",
+  "baseCommit": "ebc42a5fff15ebe1710b0add097871af463c3a8d",
+  "refineMode": false,
+  "mode": "full",
+  "turboForced": false,
+  "turboAuto": false,
+  "turboFallback": null,
+  "verification": {
+    "testScope": "affected",
+    "affectedTestCommandPresent": false,
+    "fullTests": false
+  },
+  "dag": {
+    "maxUnits": 5,
+    "maxAcsPerUnit": 8,
+    "maxFilesPerUnit": 5
+  },
+  "deliveryCommitCreated": true,
+  "branch": "feature/00004-create-a-beatiful-dashboard-ui-for-the-b",
+  "baseBranch": "master",
+  "branchReused": true,
+  "branching": {
+    "strategy": "gitflow",
+    "source": "config",
+    "featurePrefix": "feature/",
+    "featureBranch": "feature/00004-create-a-beatiful-dashboard-ui-for-the-b",
+    "workBranch": "develop",
+    "integrationBranch": "develop",
+    "updateWorkBranch": true,
+    "syncWorkBranchAfterMerge": true,
+    "pushSyncedWorkBranch": false
+  },
+  "branchingSync": {
+    "status": "skipped",
+    "reason": "pull request not observed as MERGED",
+    "integrationBranch": "develop",
+    "workBranch": "develop",
+    "at": "2026-12-26T07:26:20.457Z"
+  },
+  "worktrees": [
+    {
+      "taskId": "task-1-test",
+      "path": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-test",
+      "worktreeRel": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-test",
+      "branch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-test",
+      "baseCommit": "ebc42a5fff15ebe1710b0add097871af463c3a8d",
+      "status": "integrated",
+      "createdAt": "2026-12-25T08:46:12.552Z",
+      "updatedAt": "2026-12-25T08:49:30.653Z",
+      "commitSha": "990312d713d20d172534b1540aed0b7d5e591a7b",
+      "integratedCommit": "990312d713d20d172534b1540aed0b7d5e591a7b",
+      "cleanup": {
+        "worktreeRemoved": true,
+        "branchesDeleted": [
+          "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-test"
+        ],
+        "branchesRemaining": [],
+        "pruneRequired": false,
+        "reason": null
+      }
+    },
+    {
+      "taskId": "task-1-impl",
+      "path": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-impl",
+      "worktreeRel": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-impl",
+      "branch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-impl",
+      "baseCommit": "990312d713d20d172534b1540aed0b7d5e591a7b",
+      "status": "integrated",
+      "createdAt": "2026-12-25T08:49:32.914Z",
+      "updatedAt": "2026-12-25T08:51:02.433Z",
+      "commitSha": "a44f51165ec7e5ee019a7a4d1783616abfb4bf14",
+      "integratedCommit": "a44f51165ec7e5ee019a7a4d1783616abfb4bf14",
+      "cleanup": {
+        "worktreeRemoved": true,
+        "branchesDeleted": [
+          "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-impl"
+        ],
+        "branchesRemaining": [],
+        "pruneRequired": false,
+        "reason": null
+      }
+    },
+    {
+      "taskId": "task-2-test",
+      "path": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-test",
+      "worktreeRel": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-test",
+      "branch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-test",
+      "baseCommit": "a44f51165ec7e5ee019a7a4d1783616abfb4bf14",
+      "status": "integrated",
+      "createdAt": "2026-12-25T08:51:05.005Z",
+      "updatedAt": "2026-12-25T08:53:19.668Z",
+      "commitSha": "cc437f2f449d7d6d5dd62b94a170dcc4625a8ed6",
+      "integratedCommit": "cc437f2f449d7d6d5dd62b94a170dcc4625a8ed6",
+      "cleanup": {
+        "worktreeRemoved": true,
+        "branchesDeleted": [
+          "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-test"
+        ],
+        "branchesRemaining": [],
+        "pruneRequired": false,
+        "reason": null
+      }
+    },
+    {
+      "taskId": "task-2-impl",
+      "path": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-impl",
+      "worktreeRel": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-impl",
+      "branch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-impl",
+      "baseCommit": "cc437f2f449d7d6d5dd62b94a170dcc4625a8ed6",
+      "status": "integrated",
+      "createdAt": "2026-12-25T08:53:22.477Z",
+      "updatedAt": "2026-12-26T06:48:44.331Z",
+      "commitSha": "9ae4e7dae2a373e9c68a34cff760876ed8e8a9bd",
+      "integratedCommit": "9ae4e7dae2a373e9c68a34cff760876ed8e8a9bd",
+      "cleanup": {
+        "worktreeRemoved": true,
+        "branchesDeleted": [
+          "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-impl"
+        ],
+        "branchesRemaining": [],
+        "pruneRequired": false,
+        "reason": null
+      }
+    },
+    {
+      "taskId": "task-3-test",
+      "path": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-test",
+      "worktreeRel": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-test",
+      "branch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-test",
+      "baseCommit": "6e90b00add7810c07858fefa8ddab91ef3e79c6c",
+      "status": "integrated",
+      "createdAt": "2026-12-26T06:48:46.997Z",
+      "updatedAt": "2026-12-26T06:55:08.031Z",
+      "commitSha": "2cd1c98f543f49a64994241d653cbb0867548bba",
+      "integratedCommit": "2cd1c98f543f49a64994241d653cbb0867548bba",
+      "cleanup": {
+        "worktreeRemoved": true,
+        "branchesDeleted": [
+          "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-test"
+        ],
+        "branchesRemaining": [],
+        "pruneRequired": false,
+        "reason": null
+      }
+    },
+    {
+      "taskId": "task-3-impl",
+      "path": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-impl",
+      "worktreeRel": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-impl",
+      "branch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-impl",
+      "baseCommit": "2cd1c98f543f49a64994241d653cbb0867548bba",
+      "status": "integrated",
+      "createdAt": "2026-12-26T06:55:10.868Z",
+      "updatedAt": "2026-12-26T06:58:13.378Z",
+      "commitSha": "8512bbc923b999d0adcc5e5410845c06caa91060",
+      "integratedCommit": "8512bbc923b999d0adcc5e5410845c06caa91060",
+      "cleanup": {
+        "worktreeRemoved": true,
+        "branchesDeleted": [
+          "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-impl"
+        ],
+        "branchesRemaining": [],
+        "pruneRequired": false,
+        "reason": null
+      }
+    }
+  ],
+  "worktreePolicy": {
+    "effective": true,
+    "source": "parallel-dag",
+    "skipReason": null,
+    "root": ".sdw/worktrees"
+  },
+  "worktreeSkipReason": null,
+  "runtimeOverrides": null,
+  "scm": {
+    "provider": "github",
+    "resolvedFrom": "config",
+    "cliInstalled": true,
+    "cliAuthenticated": true,
+    "skipped": false,
+    "skipReason": null,
+    "errors": []
+  },
+  "deliveryCommit": "e736729e8aea5189e97867483cd7bef04d7be5c7",
+  "reviewCommit": "ce4d8a7676233d78358845e1c9d0e16608bd5c76",
+  "score": 10,
+  "scoreIteration": 2,
+  "reviewIteration": 0,
+  "dagTasks": [
+    {
+      "id": "task-1-test",
+      "role": "test_author",
+      "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Core Logic & Foundation)",
+      "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+      "coveredAcs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5"
+      ],
+      "level": 0,
+      "parallelizable": false,
+      "dependencies": [],
+      "status": "pending",
+      "targetFiles": [
+        "packages/board/test/server.test.ts",
+        "packages/board/test/ui.test.ts"
+      ],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+      "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+      "contextPrompt": "You are authoring tests for Task 1 of \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC1: The `GET /` board dashboard shall be served by `renderBoardHtml` as a self-contained `200 text/html` document with inline CSS and vanilla JavaScript and no external network assets.\n- AC2: The board dashboard shall display a header with the board title and summary statistics for total active cards, per-column card counts, and the number of discovered specs.\n- AC3: When the viewport width is narrow, the board dashboard shall reflow its columns and cards into a responsive horizontally scrollable or stacked layout with no page-level horizontal overflow.\n- AC4: When a user submits the create-card form with a title, the dashboard shall send `POST /api/cards` with the selected status, kind, and priority, reset the form on success, and refresh the board.\n- AC5: If a create, move, link, or unlink request fails, then the dashboard shall show the API error message in an accessible live region without clearing the user's form input.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+    },
+    {
+      "id": "task-1-impl",
+      "role": "implementation",
+      "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Core Logic & Foundation",
+      "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+      "coveredAcs": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5"
+      ],
+      "level": 1,
+      "parallelizable": false,
+      "dependencies": [
+        "task-1-test"
+      ],
+      "status": "pending",
+      "targetFiles": [
+        "packages/board/src/ui.ts",
+        "packages/board/src/server.ts",
+        "packages/board/src/index.ts"
+      ],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+      "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+      "contextPrompt": "You are implementing Task 1 for \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC1: The `GET /` board dashboard shall be served by `renderBoardHtml` as a self-contained `200 text/html` document with inline CSS and vanilla JavaScript and no external network assets.\n- AC2: The board dashboard shall display a header with the board title and summary statistics for total active cards, per-column card counts, and the number of discovered specs.\n- AC3: When the viewport width is narrow, the board dashboard shall reflow its columns and cards into a responsive horizontally scrollable or stacked layout with no page-level horizontal overflow.\n- AC4: When a user submits the create-card form with a title, the dashboard shall send `POST /api/cards` with the selected status, kind, and priority, reset the form on success, and refresh the board.\n- AC5: If a create, move, link, or unlink request fails, then the dashboard shall show the API error message in an accessible live region without clearing the user's form input.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+    },
+    {
+      "id": "task-2-test",
+      "role": "test_author",
+      "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Workflows & Integration)",
+      "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+      "coveredAcs": [
+        "AC6",
+        "AC7",
+        "AC8",
+        "AC9",
+        "AC10"
+      ],
+      "level": 2,
+      "parallelizable": false,
+      "dependencies": [
+        "task-1-impl"
+      ],
+      "status": "pending",
+      "targetFiles": [],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+      "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+      "contextPrompt": "You are authoring tests for Task 2 of \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC6: When a user submits a card's move form, the dashboard shall call `POST /api/cards/:id/move` with the selected status and refresh the board on success.\n- AC7: When a user links a spec on a card or unlinks a linked spec badge, the dashboard shall call the existing card link REST endpoints and refresh the board on success.\n- AC8: While board data is loading from `/api/*`, the dashboard shall display a visible loading state and disable create, move, link, and unlink controls until loading completes.\n- AC9: When a board column contains no active cards, the dashboard shall display an empty-state placeholder inside that column.\n- AC10: If the initial `/api/*` load fails, then the dashboard shall display an accessible error message with a retry control instead of a blank or stale board.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+    },
+    {
+      "id": "task-2-impl",
+      "role": "implementation",
+      "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Workflows & Integration",
+      "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+      "coveredAcs": [
+        "AC6",
+        "AC7",
+        "AC8",
+        "AC9",
+        "AC10"
+      ],
+      "level": 3,
+      "parallelizable": false,
+      "dependencies": [
+        "task-2-test"
+      ],
+      "status": "pending",
+      "targetFiles": [
+        "packages/board/src/ui.ts",
+        "packages/board/package.json"
+      ],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+      "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+      "contextPrompt": "You are implementing Task 2 for \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC6: When a user submits a card's move form, the dashboard shall call `POST /api/cards/:id/move` with the selected status and refresh the board on success.\n- AC7: When a user links a spec on a card or unlinks a linked spec badge, the dashboard shall call the existing card link REST endpoints and refresh the board on success.\n- AC8: While board data is loading from `/api/*`, the dashboard shall display a visible loading state and disable create, move, link, and unlink controls until loading completes.\n- AC9: When a board column contains no active cards, the dashboard shall display an empty-state placeholder inside that column.\n- AC10: If the initial `/api/*` load fails, then the dashboard shall display an accessible error message with a retry control instead of a blank or stale board.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+    },
+    {
+      "id": "task-3-test",
+      "role": "test_author",
+      "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Task 3)",
+      "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+      "coveredAcs": [
+        "AC11",
+        "AC12",
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "level": 4,
+      "parallelizable": false,
+      "dependencies": [
+        "task-2-impl"
+      ],
+      "status": "pending",
+      "targetFiles": [],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+      "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+      "contextPrompt": "You are authoring tests for Task 3 of \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC11: The board dashboard shall provide semantic landmarks and headings, labeled form controls, keyboard-operable actions, visible focus styles, and an ARIA live region for status announcements.\n- AC12: The board dashboard shall escape untrusted card, link, and spec strings via `escapeHtml` in server-rendered HTML and render client-fetched strings with `textContent` or equivalent safe DOM APIs.\n- AC13: The board dashboard shall keep existing `/api/*` routes, response shapes, HTTP status codes, the `127.0.0.1` default bind host, the `4310` default port, and zero runtime npm dependencies unchanged.\n- AC14: When `npm run build && npm test` runs from the repository root, the board suite shall pass with UI assertions for dashboard structure, escaping, and absence of external assets.\n- AC15: The board dashboard shall retain the `create-card-form`, `Create card`, `move-card-form`, `Move`, column `data-status`, and linked spec badge markers expected by existing board UI tests.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+    },
+    {
+      "id": "task-3-impl",
+      "role": "implementation",
+      "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Task 3",
+      "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+      "coveredAcs": [
+        "AC11",
+        "AC12",
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "level": 5,
+      "parallelizable": false,
+      "dependencies": [
+        "task-3-test"
+      ],
+      "status": "pending",
+      "targetFiles": [
+        "packages/board/src/ui.ts",
+        "PROJECT.PRD.md"
+      ],
+      "testPatterns": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+      "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+      "contextPrompt": "You are implementing Task 3 for \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC11: The board dashboard shall provide semantic landmarks and headings, labeled form controls, keyboard-operable actions, visible focus styles, and an ARIA live region for status announcements.\n- AC12: The board dashboard shall escape untrusted card, link, and spec strings via `escapeHtml` in server-rendered HTML and render client-fetched strings with `textContent` or equivalent safe DOM APIs.\n- AC13: The board dashboard shall keep existing `/api/*` routes, response shapes, HTTP status codes, the `127.0.0.1` default bind host, the `4310` default port, and zero runtime npm dependencies unchanged.\n- AC14: When `npm run build && npm test` runs from the repository root, the board suite shall pass with UI assertions for dashboard structure, escaping, and absence of external assets.\n- AC15: The board dashboard shall retain the `create-card-form`, `Create card`, `move-card-form`, `Move`, column `data-status`, and linked spec badge markers expected by existing board UI tests.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+    }
+  ],
+  "artifactsDir": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo",
+  "steps": {
+    "1": {
+      "name": "derivation",
+      "status": "skipped",
+      "startedAt": "2026-12-25T08:46:04.902Z",
+      "completedAt": "2026-12-25T08:46:04.933Z",
+      "output": {
+        "derivationNeeded": false
+      },
+      "artifact": null
+    },
+    "2": {
+      "name": "refinement",
+      "status": "completed",
+      "startedAt": "2026-12-25T08:46:04.941Z",
+      "completedAt": "2026-12-25T08:46:10.086Z",
+      "output": {
+        "hasGaps": true,
+        "gaps": [
+          {
+            "dimension": "state_persistence",
+            "question": "Where should session state be persisted across runs?",
+            "options": [
+              "(Recommended) Persist to .sdw/state/{runId}.state.json",
+              "Store ephemeral state in memory without writing to disk",
+              "Persist state to repo root .state.json"
+            ],
+            "defaultChoice": "(Recommended) Persist to .sdw/state/{runId}.state.json"
+          }
+        ],
+        "gapsResolved": [
+          {
+            "dimension": "state_persistence",
+            "question": "Where should session state be persisted across runs?",
+            "chosenOption": "(Recommended) Persist to .sdw/state/{runId}.state.json"
+          }
+        ],
+        "blueprint": {
+          "targetFiles": [
+            "packages/board/src/ui.ts",
+            "packages/board/src/server.ts",
+            "packages/board/src/index.ts",
+            "packages/board/package.json",
+            "packages/board/test/server.test.ts",
+            "packages/board/test/ui.test.ts",
+            ".agents/skills/sdw-spec/scripts/validate_spec.cjs",
+            "packages/board/dist/src/cli.js"
+          ],
+          "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+          "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+        },
+        "advisory": {
+          "signals": [
+            {
+              "kind": "constitution-delivered-feature",
+              "source": "constitution",
+              "area": "project-board",
+              "path": ".sdw/specs/constitution.md",
+              "specSlug": "00002-packages-board-sqlite-store-api-and-sdw-",
+              "snippet": "Product Constitution - project-board"
+            },
+            {
+              "kind": "constitution-delivered-feature",
+              "source": "constitution",
+              "area": "project-board",
+              "path": ".sdw/specs/constitution.md",
+              "specSlug": "00002-packages-board-sqlite-store-api-and-sdw-",
+              "snippet": "00002-packages-board-sqlite-store-api-and-sdw- packages/board SQLite store, API, and .sdw/specs bidirectional linking"
+            },
+            {
+              "kind": "constitution-delivered-feature",
+              "source": "constitution",
+              "area": "board-interfaces",
+              "path": ".sdw/specs/constitution.md",
+              "specSlug": "00003-packages-board-cli-minimal-rest-api-and-",
+              "snippet": "Product Constitution - board-interfaces"
+            },
+            {
+              "kind": "constitution-delivered-feature",
+              "source": "constitution",
+              "area": "board-interfaces",
+              "path": ".sdw/specs/constitution.md",
+              "specSlug": "00003-packages-board-cli-minimal-rest-api-and-",
+              "snippet": "00003-packages-board-cli-minimal-rest-api-and- packages/board CLI, minimal REST API, and lightweight HTML board UI"
+            },
+            {
+              "kind": "constitution-delivered-feature",
+              "source": "constitution",
+              "area": "area",
+              "path": ".sdw/specs/constitution.md",
+              "specSlug": "Slug",
+              "snippet": "Product Constitution - area"
+            },
+            {
+              "kind": "constitution-delivered-feature",
+              "source": "constitution",
+              "area": "area",
+              "path": ".sdw/specs/constitution.md",
+              "specSlug": "Slug",
+              "snippet": "Slug Title"
+            }
+          ]
+        }
+      },
+      "artifact": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/00004-create-a-beatiful-dashboard-ui-for-the-b-step-2.md"
+    },
+    "3": {
+      "name": "dag_generation",
+      "status": "completed",
+      "startedAt": "2026-12-25T08:46:10.094Z",
+      "completedAt": "2026-12-25T08:46:12.070Z",
+      "output": {
+        "complexity": {
+          "acCount": 15,
+          "touchpoints": [
+            "cli",
+            "state",
+            "vcs",
+            "pr",
+            "ui"
+          ],
+          "level": "complex",
+          "isComplex": true
+        },
+        "execMode": "sequential",
+        "taskCount": 3,
+        "totalTasks": 6,
+        "levels": [
+          [
+            "task-1-test"
+          ],
+          [
+            "task-1-impl"
+          ],
+          [
+            "task-2-test"
+          ],
+          [
+            "task-2-impl"
+          ],
+          [
+            "task-3-test"
+          ],
+          [
+            "task-3-impl"
+          ]
+        ],
+        "fileDisjointness": {
+          "disjoint": true,
+          "disjointPairs": [
+            [
+              "task-1-test",
+              "task-1-impl"
+            ],
+            [
+              "task-1-test",
+              "task-2-test"
+            ],
+            [
+              "task-1-impl",
+              "task-2-test"
+            ]
+          ],
+          "overlappingPairs": []
+        },
+        "taskFileDisjointness": {
+          "disjoint": true,
+          "disjointPairs": [
+            [
+              "task-1-test",
+              "task-1-impl"
+            ],
+            [
+              "task-1-test",
+              "task-2-test"
+            ],
+            [
+              "task-1-test",
+              "task-2-impl"
+            ],
+            [
+              "task-1-test",
+              "task-3-test"
+            ],
+            [
+              "task-1-test",
+              "task-3-impl"
+            ],
+            [
+              "task-1-impl",
+              "task-2-test"
+            ],
+            [
+              "task-1-impl",
+              "task-2-impl"
+            ],
+            [
+              "task-1-impl",
+              "task-3-test"
+            ],
+            [
+              "task-1-impl",
+              "task-3-impl"
+            ],
+            [
+              "task-2-test",
+              "task-2-impl"
+            ],
+            [
+              "task-2-test",
+              "task-3-test"
+            ],
+            [
+              "task-2-test",
+              "task-3-impl"
+            ],
+            [
+              "task-2-impl",
+              "task-3-test"
+            ],
+            [
+              "task-2-impl",
+              "task-3-impl"
+            ],
+            [
+              "task-3-test",
+              "task-3-impl"
+            ]
+          ],
+          "overlappingPairs": []
+        },
+        "exactFileCoverage": {
+          "exactFiles": [
+            "packages/board/src/ui.ts",
+            "packages/board/src/server.ts",
+            "packages/board/src/index.ts",
+            "packages/board/test/server.test.ts",
+            "packages/board/test/ui.test.ts",
+            "packages/board/package.json"
+          ],
+          "entries": [
+            {
+              "path": "packages/board/src/ui.ts",
+              "tasks": [
+                "task-1-impl"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/board/src/server.ts",
+              "tasks": [
+                "task-1-impl"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/board/src/index.ts",
+              "tasks": [
+                "task-1-impl"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/board/test/server.test.ts",
+              "tasks": [
+                "task-1-test"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/board/test/ui.test.ts",
+              "tasks": [
+                "task-1-test"
+              ],
+              "status": "assigned"
+            },
+            {
+              "path": "packages/board/package.json",
+              "tasks": [
+                "task-2-impl"
+              ],
+              "status": "assigned"
+            }
+          ],
+          "uncovered": []
+        },
+        "orderedStepCoverage": [],
+        "tasks": [
+          {
+            "id": "task-1-test",
+            "role": "test_author",
+            "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Core Logic & Foundation)",
+            "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+            "coveredAcs": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4",
+              "AC5"
+            ],
+            "level": 0,
+            "parallelizable": false,
+            "dependencies": [],
+            "status": "pending",
+            "targetFiles": [
+              "packages/board/test/server.test.ts",
+              "packages/board/test/ui.test.ts"
+            ],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+            "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+            "contextPrompt": "You are authoring tests for Task 1 of \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC1: The `GET /` board dashboard shall be served by `renderBoardHtml` as a self-contained `200 text/html` document with inline CSS and vanilla JavaScript and no external network assets.\n- AC2: The board dashboard shall display a header with the board title and summary statistics for total active cards, per-column card counts, and the number of discovered specs.\n- AC3: When the viewport width is narrow, the board dashboard shall reflow its columns and cards into a responsive horizontally scrollable or stacked layout with no page-level horizontal overflow.\n- AC4: When a user submits the create-card form with a title, the dashboard shall send `POST /api/cards` with the selected status, kind, and priority, reset the form on success, and refresh the board.\n- AC5: If a create, move, link, or unlink request fails, then the dashboard shall show the API error message in an accessible live region without clearing the user's form input.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+          },
+          {
+            "id": "task-1-impl",
+            "role": "implementation",
+            "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Core Logic & Foundation",
+            "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+            "coveredAcs": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4",
+              "AC5"
+            ],
+            "level": 1,
+            "parallelizable": false,
+            "dependencies": [
+              "task-1-test"
+            ],
+            "status": "pending",
+            "targetFiles": [
+              "packages/board/src/ui.ts",
+              "packages/board/src/server.ts",
+              "packages/board/src/index.ts"
+            ],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+            "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+            "contextPrompt": "You are implementing Task 1 for \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC1: The `GET /` board dashboard shall be served by `renderBoardHtml` as a self-contained `200 text/html` document with inline CSS and vanilla JavaScript and no external network assets.\n- AC2: The board dashboard shall display a header with the board title and summary statistics for total active cards, per-column card counts, and the number of discovered specs.\n- AC3: When the viewport width is narrow, the board dashboard shall reflow its columns and cards into a responsive horizontally scrollable or stacked layout with no page-level horizontal overflow.\n- AC4: When a user submits the create-card form with a title, the dashboard shall send `POST /api/cards` with the selected status, kind, and priority, reset the form on success, and refresh the board.\n- AC5: If a create, move, link, or unlink request fails, then the dashboard shall show the API error message in an accessible live region without clearing the user's form input.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+          },
+          {
+            "id": "task-2-test",
+            "role": "test_author",
+            "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Workflows & Integration)",
+            "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+            "coveredAcs": [
+              "AC6",
+              "AC7",
+              "AC8",
+              "AC9",
+              "AC10"
+            ],
+            "level": 2,
+            "parallelizable": false,
+            "dependencies": [
+              "task-1-impl"
+            ],
+            "status": "pending",
+            "targetFiles": [],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+            "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+            "contextPrompt": "You are authoring tests for Task 2 of \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC6: When a user submits a card's move form, the dashboard shall call `POST /api/cards/:id/move` with the selected status and refresh the board on success.\n- AC7: When a user links a spec on a card or unlinks a linked spec badge, the dashboard shall call the existing card link REST endpoints and refresh the board on success.\n- AC8: While board data is loading from `/api/*`, the dashboard shall display a visible loading state and disable create, move, link, and unlink controls until loading completes.\n- AC9: When a board column contains no active cards, the dashboard shall display an empty-state placeholder inside that column.\n- AC10: If the initial `/api/*` load fails, then the dashboard shall display an accessible error message with a retry control instead of a blank or stale board.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+          },
+          {
+            "id": "task-2-impl",
+            "role": "implementation",
+            "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Workflows & Integration",
+            "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+            "coveredAcs": [
+              "AC6",
+              "AC7",
+              "AC8",
+              "AC9",
+              "AC10"
+            ],
+            "level": 3,
+            "parallelizable": false,
+            "dependencies": [
+              "task-2-test"
+            ],
+            "status": "pending",
+            "targetFiles": [
+              "packages/board/package.json"
+            ],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+            "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+            "contextPrompt": "You are implementing Task 2 for \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC6: When a user submits a card's move form, the dashboard shall call `POST /api/cards/:id/move` with the selected status and refresh the board on success.\n- AC7: When a user links a spec on a card or unlinks a linked spec badge, the dashboard shall call the existing card link REST endpoints and refresh the board on success.\n- AC8: While board data is loading from `/api/*`, the dashboard shall display a visible loading state and disable create, move, link, and unlink controls until loading completes.\n- AC9: When a board column contains no active cards, the dashboard shall display an empty-state placeholder inside that column.\n- AC10: If the initial `/api/*` load fails, then the dashboard shall display an accessible error message with a retry control instead of a blank or stale board.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+          },
+          {
+            "id": "task-3-test",
+            "role": "test_author",
+            "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Task 3)",
+            "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+            "coveredAcs": [
+              "AC11",
+              "AC12",
+              "AC13",
+              "AC14",
+              "AC15"
+            ],
+            "level": 4,
+            "parallelizable": false,
+            "dependencies": [
+              "task-2-impl"
+            ],
+            "status": "pending",
+            "targetFiles": [],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+            "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+            "contextPrompt": "You are authoring tests for Task 3 of \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC11: The board dashboard shall provide semantic landmarks and headings, labeled form controls, keyboard-operable actions, visible focus styles, and an ARIA live region for status announcements.\n- AC12: The board dashboard shall escape untrusted card, link, and spec strings via `escapeHtml` in server-rendered HTML and render client-fetched strings with `textContent` or equivalent safe DOM APIs.\n- AC13: The board dashboard shall keep existing `/api/*` routes, response shapes, HTTP status codes, the `127.0.0.1` default bind host, the `4310` default port, and zero runtime npm dependencies unchanged.\n- AC14: When `npm run build && npm test` runs from the repository root, the board suite shall pass with UI assertions for dashboard structure, escaping, and absence of external assets.\n- AC15: The board dashboard shall retain the `create-card-form`, `Create card`, `move-card-form`, `Move`, column `data-status`, and linked spec badge markers expected by existing board UI tests.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+          },
+          {
+            "id": "task-3-impl",
+            "role": "implementation",
+            "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Task 3",
+            "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+            "coveredAcs": [
+              "AC11",
+              "AC12",
+              "AC13",
+              "AC14",
+              "AC15"
+            ],
+            "level": 5,
+            "parallelizable": false,
+            "dependencies": [
+              "task-3-test"
+            ],
+            "status": "pending",
+            "targetFiles": [
+              "PROJECT.PRD.md"
+            ],
+            "testPatterns": [
+              "tests/**",
+              "**/*.test.*",
+              "**/*.spec.*"
+            ],
+            "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+            "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+            "contextPrompt": "You are implementing Task 3 for \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC11: The board dashboard shall provide semantic landmarks and headings, labeled form controls, keyboard-operable actions, visible focus styles, and an ARIA live region for status announcements.\n- AC12: The board dashboard shall escape untrusted card, link, and spec strings via `escapeHtml` in server-rendered HTML and render client-fetched strings with `textContent` or equivalent safe DOM APIs.\n- AC13: The board dashboard shall keep existing `/api/*` routes, response shapes, HTTP status codes, the `127.0.0.1` default bind host, the `4310` default port, and zero runtime npm dependencies unchanged.\n- AC14: When `npm run build && npm test` runs from the repository root, the board suite shall pass with UI assertions for dashboard structure, escaping, and absence of external assets.\n- AC15: The board dashboard shall retain the `create-card-form`, `Create card`, `move-card-form`, `Move`, column `data-status`, and linked spec badge markers expected by existing board UI tests.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+          }
+        ],
+        "worktreePolicy": {
+          "effective": true,
+          "source": "parallel-dag",
+          "skipReason": null,
+          "root": ".sdw/worktrees"
+        }
+      },
+      "artifact": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/00004-create-a-beatiful-dashboard-ui-for-the-b-step-3.md",
+      "tasks": [
+        {
+          "id": "task-1-test",
+          "role": "test_author",
+          "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Core Logic & Foundation)",
+          "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+          "coveredAcs": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4",
+            "AC5"
+          ],
+          "level": 0,
+          "parallelizable": false,
+          "dependencies": [],
+          "status": "pending",
+          "targetFiles": [
+            "packages/board/test/server.test.ts",
+            "packages/board/test/ui.test.ts"
+          ],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+          "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+          "contextPrompt": "You are authoring tests for Task 1 of \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC1: The `GET /` board dashboard shall be served by `renderBoardHtml` as a self-contained `200 text/html` document with inline CSS and vanilla JavaScript and no external network assets.\n- AC2: The board dashboard shall display a header with the board title and summary statistics for total active cards, per-column card counts, and the number of discovered specs.\n- AC3: When the viewport width is narrow, the board dashboard shall reflow its columns and cards into a responsive horizontally scrollable or stacked layout with no page-level horizontal overflow.\n- AC4: When a user submits the create-card form with a title, the dashboard shall send `POST /api/cards` with the selected status, kind, and priority, reset the form on success, and refresh the board.\n- AC5: If a create, move, link, or unlink request fails, then the dashboard shall show the API error message in an accessible live region without clearing the user's form input.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+        },
+        {
+          "id": "task-1-impl",
+          "role": "implementation",
+          "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Core Logic & Foundation",
+          "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+          "coveredAcs": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4",
+            "AC5"
+          ],
+          "level": 1,
+          "parallelizable": false,
+          "dependencies": [
+            "task-1-test"
+          ],
+          "status": "pending",
+          "targetFiles": [
+            "packages/board/src/ui.ts",
+            "packages/board/src/server.ts",
+            "packages/board/src/index.ts"
+          ],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+          "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+          "contextPrompt": "You are implementing Task 1 for \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC1: The `GET /` board dashboard shall be served by `renderBoardHtml` as a self-contained `200 text/html` document with inline CSS and vanilla JavaScript and no external network assets.\n- AC2: The board dashboard shall display a header with the board title and summary statistics for total active cards, per-column card counts, and the number of discovered specs.\n- AC3: When the viewport width is narrow, the board dashboard shall reflow its columns and cards into a responsive horizontally scrollable or stacked layout with no page-level horizontal overflow.\n- AC4: When a user submits the create-card form with a title, the dashboard shall send `POST /api/cards` with the selected status, kind, and priority, reset the form on success, and refresh the board.\n- AC5: If a create, move, link, or unlink request fails, then the dashboard shall show the API error message in an accessible live region without clearing the user's form input.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+        },
+        {
+          "id": "task-2-test",
+          "role": "test_author",
+          "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Workflows & Integration)",
+          "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+          "coveredAcs": [
+            "AC6",
+            "AC7",
+            "AC8",
+            "AC9",
+            "AC10"
+          ],
+          "level": 2,
+          "parallelizable": false,
+          "dependencies": [
+            "task-1-impl"
+          ],
+          "status": "pending",
+          "targetFiles": [],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+          "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+          "contextPrompt": "You are authoring tests for Task 2 of \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC6: When a user submits a card's move form, the dashboard shall call `POST /api/cards/:id/move` with the selected status and refresh the board on success.\n- AC7: When a user links a spec on a card or unlinks a linked spec badge, the dashboard shall call the existing card link REST endpoints and refresh the board on success.\n- AC8: While board data is loading from `/api/*`, the dashboard shall display a visible loading state and disable create, move, link, and unlink controls until loading completes.\n- AC9: When a board column contains no active cards, the dashboard shall display an empty-state placeholder inside that column.\n- AC10: If the initial `/api/*` load fails, then the dashboard shall display an accessible error message with a retry control instead of a blank or stale board.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+        },
+        {
+          "id": "task-2-impl",
+          "role": "implementation",
+          "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Workflows & Integration",
+          "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+          "coveredAcs": [
+            "AC6",
+            "AC7",
+            "AC8",
+            "AC9",
+            "AC10"
+          ],
+          "level": 3,
+          "parallelizable": false,
+          "dependencies": [
+            "task-2-test"
+          ],
+          "status": "pending",
+          "targetFiles": [
+            "packages/board/package.json"
+          ],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+          "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+          "contextPrompt": "You are implementing Task 2 for \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC6: When a user submits a card's move form, the dashboard shall call `POST /api/cards/:id/move` with the selected status and refresh the board on success.\n- AC7: When a user links a spec on a card or unlinks a linked spec badge, the dashboard shall call the existing card link REST endpoints and refresh the board on success.\n- AC8: While board data is loading from `/api/*`, the dashboard shall display a visible loading state and disable create, move, link, and unlink controls until loading completes.\n- AC9: When a board column contains no active cards, the dashboard shall display an empty-state placeholder inside that column.\n- AC10: If the initial `/api/*` load fails, then the dashboard shall display an accessible error message with a retry control instead of a blank or stale board.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+        },
+        {
+          "id": "task-3-test",
+          "role": "test_author",
+          "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Task 3)",
+          "description": "Write failing tests strictly asserting assigned acceptance criteria without modifying production code.",
+          "coveredAcs": [
+            "AC11",
+            "AC12",
+            "AC13",
+            "AC14",
+            "AC15"
+          ],
+          "level": 4,
+          "parallelizable": false,
+          "dependencies": [
+            "task-2-impl"
+          ],
+          "status": "pending",
+          "targetFiles": [],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+          "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+          "contextPrompt": "You are authoring tests for Task 3 of \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Write failing tests strictly asserting assigned acceptance criteria without modifying production code:\n- AC11: The board dashboard shall provide semantic landmarks and headings, labeled form controls, keyboard-operable actions, visible focus styles, and an ARIA live region for status announcements.\n- AC12: The board dashboard shall escape untrusted card, link, and spec strings via `escapeHtml` in server-rendered HTML and render client-fetched strings with `textContent` or equivalent safe DOM APIs.\n- AC13: The board dashboard shall keep existing `/api/*` routes, response shapes, HTTP status codes, the `127.0.0.1` default bind host, the `4310` default port, and zero runtime npm dependencies unchanged.\n- AC14: When `npm run build && npm test` runs from the repository root, the board suite shall pass with UI assertions for dashboard structure, escaping, and absence of external assets.\n- AC15: The board dashboard shall retain the `create-card-form`, `Create card`, `move-card-form`, `Move`, column `data-status`, and linked spec badge markers expected by existing board UI tests.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+        },
+        {
+          "id": "task-3-impl",
+          "role": "implementation",
+          "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Task 3",
+          "description": "Execute implementation to satisfy the test suite for assigned acceptance criteria without modifying test files.",
+          "coveredAcs": [
+            "AC11",
+            "AC12",
+            "AC13",
+            "AC14",
+            "AC15"
+          ],
+          "level": 5,
+          "parallelizable": false,
+          "dependencies": [
+            "task-3-test"
+          ],
+          "status": "pending",
+          "targetFiles": [
+            "PROJECT.PRD.md"
+          ],
+          "testPatterns": [
+            "tests/**",
+            "**/*.test.*",
+            "**/*.spec.*"
+          ],
+          "architecturalApproach": "Goal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.",
+          "testPlan": "A card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup.",
+          "contextPrompt": "You are implementing Task 3 for \"00004-create-a-beatiful-dashboard-ui-for-the-b\". Satisfy the existing test suite without modifying test files. Focus strictly on:\n- AC11: The board dashboard shall provide semantic landmarks and headings, labeled form controls, keyboard-operable actions, visible focus styles, and an ARIA live region for status announcements.\n- AC12: The board dashboard shall escape untrusted card, link, and spec strings via `escapeHtml` in server-rendered HTML and render client-fetched strings with `textContent` or equivalent safe DOM APIs.\n- AC13: The board dashboard shall keep existing `/api/*` routes, response shapes, HTTP status codes, the `127.0.0.1` default bind host, the `4310` default port, and zero runtime npm dependencies unchanged.\n- AC14: When `npm run build && npm test` runs from the repository root, the board suite shall pass with UI assertions for dashboard structure, escaping, and absence of external assets.\n- AC15: The board dashboard shall retain the `create-card-form`, `Create card`, `move-card-form`, `Move`, column `data-status`, and linked spec badge markers expected by existing board UI tests.\n\nArchitectural Approach:\nGoal: Upgrade the existing inline HTML board UI served at `GET /` by `packages/board` (default `http://127.0.0.1:4310/`) from a bare functional page into a polished, accessible, responsive dashboard without adding a frontend build step or runtime dependency.\n\nTest Plan:\nA card title `<script>alert(1)</script>` and description `<img src=x onerror=alert(2)> & \"quoted\"` render escaped in server HTML and as literal text in the DOM with no executable markup."
+        }
+      ]
+    },
+    "4": {
+      "name": "implementation",
+      "status": "completed",
+      "startedAt": null,
+      "completedAt": "2026-12-26T06:58:13.454Z",
+      "output": {
+        "tasks": {
+          "task-1-test": {
+            "id": "task-1-test",
+            "role": "test_author",
+            "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Core Logic & Foundation)",
+            "status": "completed",
+            "promptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-1-test.prompt.md",
+            "evidencePath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-1-test.evidence.json",
+            "workingDir": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-test",
+            "coveredAcs": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4",
+              "AC5"
+            ],
+            "dependencies": [],
+            "sequence": 1,
+            "dispatchedAt": "2026-12-25T08:46:12.500Z",
+            "worktree": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-test",
+            "worktreeBranch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-test",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "commitSha": "990312d713d20d172534b1540aed0b7d5e591a7b",
+            "checkpointTag": "sdw-checkpoint-run-1798188364811-00004-create-a-beatiful-dashbo-task-1-test",
+            "filesChanged": [
+              "packages/board/test/server.test.ts",
+              "packages/board/test/ui.test.ts"
+            ],
+            "acIds": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4",
+              "AC5"
+            ],
+            "summary": "Authored failing-first tests pinning AC1-AC5: new packages/board/test/ui.test.ts (self-contained document, header + exact active/per-column/spec summary counts including archived exclusion and empty-workspace zero fallback, narrow-viewport reflow without page overflow, create POST with selected status/kind/priority gated on HTTP success before reset+refresh, and live-region error surfacing that preserves form input across create/move/link/unlink failures) plus a GET / integration block in packages/board/test/server.test.ts deriving the same exact stats from REST-created cards. No production code was modified; AC1-AC5 are pinned by these red tests and are not yet implemented.",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-25T08:49:30.668Z"
+          },
+          "task-1-impl": {
+            "id": "task-1-impl",
+            "role": "implementation",
+            "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Core Logic & Foundation",
+            "status": "completed",
+            "promptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-1-impl.prompt.md",
+            "evidencePath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-1-impl.evidence.json",
+            "workingDir": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-impl",
+            "coveredAcs": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4",
+              "AC5"
+            ],
+            "dependencies": [
+              "task-1-test"
+            ],
+            "sequence": 2,
+            "dispatchedAt": "2026-12-25T08:49:32.891Z",
+            "worktree": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-impl",
+            "worktreeBranch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-impl",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "commitSha": "a44f51165ec7e5ee019a7a4d1783616abfb4bf14",
+            "checkpointTag": "sdw-checkpoint-run-1798188364811-00004-create-a-beatiful-dashbo-task-1-impl",
+            "filesChanged": [
+              "packages/board/src/ui.ts"
+            ],
+            "acIds": [
+              "AC1",
+              "AC2",
+              "AC3",
+              "AC4",
+              "AC5"
+            ],
+            "summary": "Upgraded renderBoardHtml in packages/board/src/ui.ts into a self-contained responsive dashboard: header with exact total-active/per-column/discovered-spec summary stats (archived excluded, refreshed client-side), viewport meta plus max-width media query with overflow containment, and status-gated create/move/link/unlink client calls that reset only on create success, refresh on success, and surface API {error} messages in the aria-live status region without clearing form input on failure. Invariants considered: renderBoardHtml/escapeHtml as sole HTML producer, GET / in server.ts and index.ts exports as consumers, preserved column and API card order, archived exclusion from active counts/columns, unchanged /api payloads and loopback host/port, and escaped server rendering plus textContent client rendering. Sibling writers checked: grepped packages/board/src for renderBoardHtml, escapeHtml, listCards, includeArchived, and discoverSpecs consumers in server.ts, cli.ts, and service.ts and found no other HTML/DOM writer. Differential check not applicable (no general inference, mapping, parsing, or classification logic changed; diff count n/a).",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-25T08:51:02.445Z"
+          },
+          "task-2-test": {
+            "id": "task-2-test",
+            "role": "test_author",
+            "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Workflows & Integration)",
+            "status": "completed",
+            "promptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-2-test.prompt.md",
+            "evidencePath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-2-test.evidence.json",
+            "workingDir": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-test",
+            "coveredAcs": [
+              "AC6",
+              "AC7",
+              "AC8",
+              "AC9",
+              "AC10"
+            ],
+            "dependencies": [
+              "task-1-impl"
+            ],
+            "sequence": 3,
+            "dispatchedAt": "2026-12-25T08:51:04.986Z",
+            "worktree": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-test",
+            "worktreeBranch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-test",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "commitSha": "cc437f2f449d7d6d5dd62b94a170dcc4625a8ed6",
+            "checkpointTag": "sdw-checkpoint-run-1798188364811-00004-create-a-beatiful-dashbo-task-2-test",
+            "filesChanged": [
+              "packages/board/test/ui.test.ts",
+              "packages/board/test/server.test.ts"
+            ],
+            "acIds": [
+              "AC6",
+              "AC7",
+              "AC8",
+              "AC9",
+              "AC10"
+            ],
+            "summary": "Authored strict failing-first tests pinning AC6-AC10 without modifying production code: new AC6 (move), AC7 (link/unlink), AC8 (loading indicator plus disable-before-fetch/reenable coverage for create/move/link/unlink), AC9 (exact empty-state fallback inside empty and archived-only columns, server and client) and AC10 (accessible alert/error panel, Retry click re-fetch, {error} shown, no empty catch) describes in packages/board/test/ui.test.ts, plus producer-derived GET / tests in packages/board/test/server.test.ts creating cards/links via REST. Against the prior task-1-impl ui.ts, AC6/AC7/AC9 already pass while AC8/AC10 fail for the intended missing loading/disabled and error/retry features, so those two criteria are pinned but not yet implemented.",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-25T08:53:19.682Z"
+          },
+          "task-2-impl": {
+            "id": "task-2-impl",
+            "role": "implementation",
+            "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Workflows & Integration",
+            "status": "completed",
+            "promptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-2-impl.prompt.md",
+            "evidencePath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-2-impl.evidence.json",
+            "workingDir": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-impl",
+            "coveredAcs": [
+              "AC6",
+              "AC7",
+              "AC8",
+              "AC9",
+              "AC10"
+            ],
+            "dependencies": [
+              "task-2-test"
+            ],
+            "sequence": 4,
+            "dispatchedAt": "2026-12-25T08:53:22.456Z",
+            "worktree": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-impl",
+            "worktreeBranch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-impl",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "targetFiles": [
+              "packages/board/src/ui.ts",
+              "packages/board/package.json"
+            ],
+            "commitSha": "6e90b00add7810c07858fefa8ddab91ef3e79c6c",
+            "checkpointTag": "sdw-checkpoint-run-1798188364811-00004-create-a-beatiful-dashbo-task-2-impl",
+            "filesChanged": [
+              "packages/board/src/ui.ts"
+            ],
+            "acIds": [
+              "AC6",
+              "AC7",
+              "AC8",
+              "AC9",
+              "AC10"
+            ],
+            "summary": "Completed AC8/AC10 in packages/board/src/ui.ts (AC6 move, AC7 link/unlink and AC9 empty-state already passed and were left intact): server markup now renders a visible aria-busy board-loading indicator plus a hidden role=alert load-error panel with a Retry button; load() calls setLoading(true) and setControlsDisabled(true) before the first /api/columns fetch (selector covering create, move, link and unlink buttons/inputs/selects, excluding Retry), then hides the indicator and re-enables controls in a finally block; the initial load and Retry click route failures to showLoadError, which writes the API {error} text into the panel and unhides it, with no empty catch. Invariants considered: renderBoardHtml/escapeHtml as sole HTML producer, server.ts GET / and index.ts exports as consumers, preserved column/API card order, archived exclusion from active columns, unchanged /api payloads, status codes, loopback host/port and zero dependencies, and safe textContent rendering client-side. Sibling writers checked: grepped packages/board for renderBoardHtml, CLIENT_JS and escapeHtml producers/consumers in server.ts, index.ts and tests and found no other HTML/DOM writer; server.ts and index.ts unchanged. Differential check not applicable (no general inference, mapping, parsing, or classification logic changed; diff count n/a).",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-26T06:48:44.344Z"
+          },
+          "task-3-test": {
+            "id": "task-3-test",
+            "role": "test_author",
+            "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Task 3)",
+            "status": "completed",
+            "promptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-3-test.prompt.md",
+            "evidencePath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-3-test.evidence.json",
+            "workingDir": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-test",
+            "coveredAcs": [
+              "AC11",
+              "AC12",
+              "AC13",
+              "AC14",
+              "AC15"
+            ],
+            "dependencies": [
+              "task-2-impl"
+            ],
+            "sequence": 5,
+            "dispatchedAt": "2026-12-26T06:48:46.975Z",
+            "worktree": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-test",
+            "worktreeBranch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-test",
+            "baseCommit": "6e90b00add7810c07858fefa8ddab91ef3e79c6c",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "commitSha": "2cd1c98f543f49a64994241d653cbb0867548bba",
+            "checkpointTag": "sdw-checkpoint-run-1798188364811-00004-create-a-beatiful-dashbo-task-3-test",
+            "filesChanged": [
+              "packages/board/test/ui.test.ts",
+              "packages/board/test/server.test.ts"
+            ],
+            "acIds": [
+              "AC11",
+              "AC12",
+              "AC13",
+              "AC14",
+              "AC15"
+            ],
+            "summary": "Authored failing-first tests pinning AC11-AC15 in packages/board/test/ui.test.ts and packages/board/test/server.test.ts: semantic landmarks/heading hierarchy/labeled controls/keyboard actions/focus-visible styles/live region (with the intended red test that client-rendered move and link selects are unlabeled), escapeHtml and safe textContent rendering, unchanged 127.0.0.1:4310 REST contract and zero external runtime dependencies, combined structure/escaping/no-external-assets assertions, and retained UI markers plus a producer-derived GET / marker test. No production code was modified; 38 of 39 focused board tests pass and the single new red test fails for the intended missing client-side label associations.",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-26T06:55:08.043Z"
+          },
+          "task-3-impl": {
+            "id": "task-3-impl",
+            "role": "implementation",
+            "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Task 3",
+            "status": "completed",
+            "promptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-3-impl.prompt.md",
+            "evidencePath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-3-impl.evidence.json",
+            "workingDir": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-impl",
+            "coveredAcs": [
+              "AC11",
+              "AC12",
+              "AC13",
+              "AC14",
+              "AC15"
+            ],
+            "dependencies": [
+              "task-3-test"
+            ],
+            "sequence": 6,
+            "dispatchedAt": "2026-12-26T06:55:10.836Z",
+            "worktree": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-impl",
+            "worktreeBranch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-impl",
+            "baseCommit": "2cd1c98f543f49a64994241d653cbb0867548bba",
+            "harnessAdapter": "opencode",
+            "model": "opencode-go/muse-ember-1.1",
+            "effort": "high",
+            "requestedEffort": "high",
+            "effectiveEffort": "high",
+            "targetFiles": [
+              "packages/board/src/ui.ts",
+              "PROJECT.PRD.md"
+            ],
+            "commitSha": "8512bbc923b999d0adcc5e5410845c06caa91060",
+            "checkpointTag": "sdw-checkpoint-run-1798188364811-00004-create-a-beatiful-dashbo-task-3-impl",
+            "filesChanged": [
+              "packages/board/src/ui.ts"
+            ],
+            "acIds": [
+              "AC11",
+              "AC12",
+              "AC13",
+              "AC14",
+              "AC15"
+            ],
+            "summary": "Completed AC11 in packages/board/src/ui.ts by wrapping the client-rendered move select (name=status) in a label 'Move to' and the link select (name=specRef) in a label 'Link spec' inside CLIENT_JS, matching the server-rendered labeled controls so every dashboard select has an accessible name; AC12-AC15 were already satisfied by the baseline and remain verified. Invariants considered: renderBoardHtml/escapeHtml as sole HTML producer, server.ts GET / and index.ts exports as consumers, preserved column and API card ordering, archived exclusion from active columns, unchanged /api/* payloads and status codes, 127.0.0.1:4310 default binding, zero runtime dependencies, and textContent-only client rendering. Sibling writers checked: grepped the repository for renderBoardHtml, escapeHtml, CLIENT_JS, move-card-form, link-spec-form, spec-link, and data-status producers/consumers; no other HTML/DOM writer exists, and server.ts, index.ts, package.json, spec files, and tests were left unchanged. Differential check not applicable (no general inference, mapping, parsing, or classification logic changed; diff count n/a). sdw-memory was queried (memo present on PATH; constitution/history hints only, no matching traps).",
+            "evidenceStatus": "success",
+            "completedAt": "2026-12-26T06:58:13.391Z"
+          }
+        },
+        "gates": {
+          "faultInjection": {
+            "status": "skipped",
+            "reason": "disabled"
+          }
+        }
+      },
+      "artifact": null,
+      "tasks": {
+        "task-1-test": {
+          "id": "task-1-test",
+          "role": "test_author",
+          "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Core Logic & Foundation)",
+          "status": "completed",
+          "promptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-1-test.prompt.md",
+          "evidencePath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-1-test.evidence.json",
+          "workingDir": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-test",
+          "coveredAcs": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4",
+            "AC5"
+          ],
+          "dependencies": [],
+          "sequence": 1,
+          "dispatchedAt": "2026-12-25T08:46:12.500Z",
+          "worktree": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-test",
+          "worktreeBranch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-test",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "commitSha": "990312d713d20d172534b1540aed0b7d5e591a7b",
+          "checkpointTag": "sdw-checkpoint-run-1798188364811-00004-create-a-beatiful-dashbo-task-1-test",
+          "filesChanged": [
+            "packages/board/test/server.test.ts",
+            "packages/board/test/ui.test.ts"
+          ],
+          "acIds": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4",
+            "AC5"
+          ],
+          "summary": "Authored failing-first tests pinning AC1-AC5: new packages/board/test/ui.test.ts (self-contained document, header + exact active/per-column/spec summary counts including archived exclusion and empty-workspace zero fallback, narrow-viewport reflow without page overflow, create POST with selected status/kind/priority gated on HTTP success before reset+refresh, and live-region error surfacing that preserves form input across create/move/link/unlink failures) plus a GET / integration block in packages/board/test/server.test.ts deriving the same exact stats from REST-created cards. No production code was modified; AC1-AC5 are pinned by these red tests and are not yet implemented.",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-25T08:49:30.668Z"
+        },
+        "task-1-impl": {
+          "id": "task-1-impl",
+          "role": "implementation",
+          "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Core Logic & Foundation",
+          "status": "completed",
+          "promptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-1-impl.prompt.md",
+          "evidencePath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-1-impl.evidence.json",
+          "workingDir": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-impl",
+          "coveredAcs": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4",
+            "AC5"
+          ],
+          "dependencies": [
+            "task-1-test"
+          ],
+          "sequence": 2,
+          "dispatchedAt": "2026-12-25T08:49:32.891Z",
+          "worktree": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-impl",
+          "worktreeBranch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-1-impl",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "commitSha": "a44f51165ec7e5ee019a7a4d1783616abfb4bf14",
+          "checkpointTag": "sdw-checkpoint-run-1798188364811-00004-create-a-beatiful-dashbo-task-1-impl",
+          "filesChanged": [
+            "packages/board/src/ui.ts"
+          ],
+          "acIds": [
+            "AC1",
+            "AC2",
+            "AC3",
+            "AC4",
+            "AC5"
+          ],
+          "summary": "Upgraded renderBoardHtml in packages/board/src/ui.ts into a self-contained responsive dashboard: header with exact total-active/per-column/discovered-spec summary stats (archived excluded, refreshed client-side), viewport meta plus max-width media query with overflow containment, and status-gated create/move/link/unlink client calls that reset only on create success, refresh on success, and surface API {error} messages in the aria-live status region without clearing form input on failure. Invariants considered: renderBoardHtml/escapeHtml as sole HTML producer, GET / in server.ts and index.ts exports as consumers, preserved column and API card order, archived exclusion from active counts/columns, unchanged /api payloads and loopback host/port, and escaped server rendering plus textContent client rendering. Sibling writers checked: grepped packages/board/src for renderBoardHtml, escapeHtml, listCards, includeArchived, and discoverSpecs consumers in server.ts, cli.ts, and service.ts and found no other HTML/DOM writer. Differential check not applicable (no general inference, mapping, parsing, or classification logic changed; diff count n/a).",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-25T08:51:02.445Z"
+        },
+        "task-2-test": {
+          "id": "task-2-test",
+          "role": "test_author",
+          "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Workflows & Integration)",
+          "status": "completed",
+          "promptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-2-test.prompt.md",
+          "evidencePath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-2-test.evidence.json",
+          "workingDir": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-test",
+          "coveredAcs": [
+            "AC6",
+            "AC7",
+            "AC8",
+            "AC9",
+            "AC10"
+          ],
+          "dependencies": [
+            "task-1-impl"
+          ],
+          "sequence": 3,
+          "dispatchedAt": "2026-12-25T08:51:04.986Z",
+          "worktree": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-test",
+          "worktreeBranch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-test",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "commitSha": "cc437f2f449d7d6d5dd62b94a170dcc4625a8ed6",
+          "checkpointTag": "sdw-checkpoint-run-1798188364811-00004-create-a-beatiful-dashbo-task-2-test",
+          "filesChanged": [
+            "packages/board/test/ui.test.ts",
+            "packages/board/test/server.test.ts"
+          ],
+          "acIds": [
+            "AC6",
+            "AC7",
+            "AC8",
+            "AC9",
+            "AC10"
+          ],
+          "summary": "Authored strict failing-first tests pinning AC6-AC10 without modifying production code: new AC6 (move), AC7 (link/unlink), AC8 (loading indicator plus disable-before-fetch/reenable coverage for create/move/link/unlink), AC9 (exact empty-state fallback inside empty and archived-only columns, server and client) and AC10 (accessible alert/error panel, Retry click re-fetch, {error} shown, no empty catch) describes in packages/board/test/ui.test.ts, plus producer-derived GET / tests in packages/board/test/server.test.ts creating cards/links via REST. Against the prior task-1-impl ui.ts, AC6/AC7/AC9 already pass while AC8/AC10 fail for the intended missing loading/disabled and error/retry features, so those two criteria are pinned but not yet implemented.",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-25T08:53:19.682Z"
+        },
+        "task-2-impl": {
+          "id": "task-2-impl",
+          "role": "implementation",
+          "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Workflows & Integration",
+          "status": "completed",
+          "promptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-2-impl.prompt.md",
+          "evidencePath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-2-impl.evidence.json",
+          "workingDir": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-impl",
+          "coveredAcs": [
+            "AC6",
+            "AC7",
+            "AC8",
+            "AC9",
+            "AC10"
+          ],
+          "dependencies": [
+            "task-2-test"
+          ],
+          "sequence": 4,
+          "dispatchedAt": "2026-12-25T08:53:22.456Z",
+          "worktree": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-impl",
+          "worktreeBranch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-2-impl",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "targetFiles": [
+            "packages/board/src/ui.ts",
+            "packages/board/package.json"
+          ],
+          "commitSha": "6e90b00add7810c07858fefa8ddab91ef3e79c6c",
+          "checkpointTag": "sdw-checkpoint-run-1798188364811-00004-create-a-beatiful-dashbo-task-2-impl",
+          "filesChanged": [
+            "packages/board/src/ui.ts"
+          ],
+          "acIds": [
+            "AC6",
+            "AC7",
+            "AC8",
+            "AC9",
+            "AC10"
+          ],
+          "summary": "Completed AC8/AC10 in packages/board/src/ui.ts (AC6 move, AC7 link/unlink and AC9 empty-state already passed and were left intact): server markup now renders a visible aria-busy board-loading indicator plus a hidden role=alert load-error panel with a Retry button; load() calls setLoading(true) and setControlsDisabled(true) before the first /api/columns fetch (selector covering create, move, link and unlink buttons/inputs/selects, excluding Retry), then hides the indicator and re-enables controls in a finally block; the initial load and Retry click route failures to showLoadError, which writes the API {error} text into the panel and unhides it, with no empty catch. Invariants considered: renderBoardHtml/escapeHtml as sole HTML producer, server.ts GET / and index.ts exports as consumers, preserved column/API card order, archived exclusion from active columns, unchanged /api payloads, status codes, loopback host/port and zero dependencies, and safe textContent rendering client-side. Sibling writers checked: grepped packages/board for renderBoardHtml, CLIENT_JS and escapeHtml producers/consumers in server.ts, index.ts and tests and found no other HTML/DOM writer; server.ts and index.ts unchanged. Differential check not applicable (no general inference, mapping, parsing, or classification logic changed; diff count n/a).",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-26T06:48:44.344Z"
+        },
+        "task-3-test": {
+          "id": "task-3-test",
+          "role": "test_author",
+          "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Test Authoring (Task 3)",
+          "status": "completed",
+          "promptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-3-test.prompt.md",
+          "evidencePath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-3-test.evidence.json",
+          "workingDir": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-test",
+          "coveredAcs": [
+            "AC11",
+            "AC12",
+            "AC13",
+            "AC14",
+            "AC15"
+          ],
+          "dependencies": [
+            "task-2-impl"
+          ],
+          "sequence": 5,
+          "dispatchedAt": "2026-12-26T06:48:46.975Z",
+          "worktree": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-test",
+          "worktreeBranch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-test",
+          "baseCommit": "6e90b00add7810c07858fefa8ddab91ef3e79c6c",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "commitSha": "2cd1c98f543f49a64994241d653cbb0867548bba",
+          "checkpointTag": "sdw-checkpoint-run-1798188364811-00004-create-a-beatiful-dashbo-task-3-test",
+          "filesChanged": [
+            "packages/board/test/ui.test.ts",
+            "packages/board/test/server.test.ts"
+          ],
+          "acIds": [
+            "AC11",
+            "AC12",
+            "AC13",
+            "AC14",
+            "AC15"
+          ],
+          "summary": "Authored failing-first tests pinning AC11-AC15 in packages/board/test/ui.test.ts and packages/board/test/server.test.ts: semantic landmarks/heading hierarchy/labeled controls/keyboard actions/focus-visible styles/live region (with the intended red test that client-rendered move and link selects are unlabeled), escapeHtml and safe textContent rendering, unchanged 127.0.0.1:4310 REST contract and zero external runtime dependencies, combined structure/escaping/no-external-assets assertions, and retained UI markers plus a producer-derived GET / marker test. No production code was modified; 38 of 39 focused board tests pass and the single new red test fails for the intended missing client-side label associations.",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-26T06:55:08.043Z"
+        },
+        "task-3-impl": {
+          "id": "task-3-impl",
+          "role": "implementation",
+          "title": "00004-create-a-beatiful-dashboard-ui-for-the-b — Task 3",
+          "status": "completed",
+          "promptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-3-impl.prompt.md",
+          "evidencePath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/task-task-3-impl.evidence.json",
+          "workingDir": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-impl",
+          "coveredAcs": [
+            "AC11",
+            "AC12",
+            "AC13",
+            "AC14",
+            "AC15"
+          ],
+          "dependencies": [
+            "task-3-test"
+          ],
+          "sequence": 6,
+          "dispatchedAt": "2026-12-26T06:55:10.836Z",
+          "worktree": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-impl",
+          "worktreeBranch": "task/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-impl",
+          "baseCommit": "2cd1c98f543f49a64994241d653cbb0867548bba",
+          "harnessAdapter": "opencode",
+          "model": "opencode-go/muse-ember-1.1",
+          "effort": "high",
+          "requestedEffort": "high",
+          "effectiveEffort": "high",
+          "targetFiles": [
+            "packages/board/src/ui.ts",
+            "PROJECT.PRD.md"
+          ],
+          "commitSha": "8512bbc923b999d0adcc5e5410845c06caa91060",
+          "checkpointTag": "sdw-checkpoint-run-1798188364811-00004-create-a-beatiful-dashbo-task-3-impl",
+          "filesChanged": [
+            "packages/board/src/ui.ts"
+          ],
+          "acIds": [
+            "AC11",
+            "AC12",
+            "AC13",
+            "AC14",
+            "AC15"
+          ],
+          "summary": "Completed AC11 in packages/board/src/ui.ts by wrapping the client-rendered move select (name=status) in a label 'Move to' and the link select (name=specRef) in a label 'Link spec' inside CLIENT_JS, matching the server-rendered labeled controls so every dashboard select has an accessible name; AC12-AC15 were already satisfied by the baseline and remain verified. Invariants considered: renderBoardHtml/escapeHtml as sole HTML producer, server.ts GET / and index.ts exports as consumers, preserved column and API card ordering, archived exclusion from active columns, unchanged /api/* payloads and status codes, 127.0.0.1:4310 default binding, zero runtime dependencies, and textContent-only client rendering. Sibling writers checked: grepped the repository for renderBoardHtml, escapeHtml, CLIENT_JS, move-card-form, link-spec-form, spec-link, and data-status producers/consumers; no other HTML/DOM writer exists, and server.ts, index.ts, package.json, spec files, and tests were left unchanged. Differential check not applicable (no general inference, mapping, parsing, or classification logic changed; diff count n/a). sdw-memory was queried (memo present on PATH; constitution/history hints only, no matching traps).",
+          "evidenceStatus": "success",
+          "completedAt": "2026-12-26T06:58:13.391Z"
+        }
+      },
+      "gates": {
+        "faultInjection": {
+          "status": "skipped",
+          "reason": "disabled"
+        }
+      },
+      "dispatch": {
+        "activeTaskId": null,
+        "activeTaskIds": [],
+        "sequence": 6,
+        "dispatchedAt": null,
+        "abandonments": [],
+        "baseline": {
+          "dirty": [
+            ".sdw/config.json",
+            ".sdw/specs/index.specs.md",
+            ".sdw/specs/00004-create-a-beatiful-dashboard-ui-for-the-b.md",
+            ".sdw/worktrees/"
+          ],
+          "hashes": {
+            ".sdw/config.json": "5d9120cb5dea8db9ff5360a7a642fa79075cb1844b20201dd1e133ce89ec447f",
+            ".sdw/specs/index.specs.md": "055ee8a8e38c9404eee626ff41c900cfebfa6e03c4aa01eebeb7b96934851a6c",
+            ".sdw/specs/00004-create-a-beatiful-dashboard-ui-for-the-b.md": "2ceb8c54f0f57d257e8d8f5cf76ffaf87d9af7b5f803f9f3e8f3b34d5e1db9f2",
+            ".sdw/worktrees/": null
+          },
+          "head": "2cd1c98f543f49a64994241d653cbb0867548bba"
+        }
+      },
+      "securityGate": {
+        "bypassed": false,
+        "taskId": "task-3-test",
+        "scanRoot": ".sdw/worktrees/run-1798188364811-00004-create-a-beatiful-dashbo/task-3-test",
+        "exitCode": 1,
+        "severityCounts": {
+          "high": 2,
+          "medium": 48,
+          "advisory": 12
+        },
+        "findings": [
+          {
+            "file": ".agents/skills/sdw-batch/references/batch_protocol.md",
+            "line": 43,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".agents/skills/sdw-doctor/references/checks.md",
+            "line": 105,
+            "type": "Absolute home path",
+            "severity": "high"
+          },
+          {
+            "file": ".agents/skills/sdw-doctor/references/checks.md",
+            "line": 106,
+            "type": "Absolute home path",
+            "severity": "high"
+          },
+          {
+            "file": ".agents/skills/sdw-retro/references/session_discovery.md",
+            "line": 139,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".agents/skills/sdw-router/references/routing_table.md",
+            "line": 95,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".agents/skills/sdw-run/references/orchestrator_protocol.md",
+            "line": 138,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".github/workflows/ci.yml",
+            "line": 44,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-2.md",
+            "line": 4,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-3.md",
+            "line": 4,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/00001-monorepo-skeleton-and-packages-core-modu-step-5.md",
+            "line": 4,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 2,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 5,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 6,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 10,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 11,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 12,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 13,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 14,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 15,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 16,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 17,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 18,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 19,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 20,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 21,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 22,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 23,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 24,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 25,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 26,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 27,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 28,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 34,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 41,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 48,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 55,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 62,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 69,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 76,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 83,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 90,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 97,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 104,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 111,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 118,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 125,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 132,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 139,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 146,
+            "type": "Phone number",
+            "severity": "medium"
+          },
+          {
+            "file": ".sdw/state/00001-monorepo-skeleton-and-packages-core-modu/run-1798099570353-00001-monorepo-skeleton-and-pa/run-1798099570353-00001-monorepo-skeleton-and-pa.retro.json",
+            "line": 153,
+            "type": "Phone number",
+            "severity": "medium"
+          }
+        ]
+      }
+    },
+    "5": {
+      "name": "scoring",
+      "status": "completed",
+      "startedAt": "2026-12-26T06:58:16.548Z",
+      "completedAt": "2026-12-26T07:01:49.327Z",
+      "output": {
+        "score": 10,
+        "passed": true,
+        "minScore": 10,
+        "totalAcs": 15,
+        "verifiedCount": 15,
+        "failingCount": 0,
+        "verifiedAcs": [
+          {
+            "id": "AC1",
+            "text": "The `GET /` board dashboard shall be served by `renderBoardHtml` as a self-contained `200 text/html` document with inline CSS and vanilla JavaScript and no external network assets.",
+            "evidence": "packages/board/src/ui.ts:464-496 (renderBoardHtml emits doctype, viewport meta, inline <style> DASHBOARD_CSS, inline <script> CLIENT_JS, no external URLs/link/src assets); packages/board/test/server.test.ts:381 asserts GET / is 200 text/html;charset=utf-8 with inline-only assets; npm test passed."
+          },
+          {
+            "id": "AC2",
+            "text": "The board dashboard shall display a header with the board title and summary statistics for total active cards, per-column card counts, and the number of discovered specs.",
+            "evidence": "packages/board/src/ui.ts:471-480 renders <header> with <h1>Board</h1> and summary stats #summary-total (activeCards.length), #summary-specs (specs.length), and per-column data-column-count values (ui.ts:455-460, 58-68); packages/board/test/ui.test.ts:220 and server.test.ts:381 verify exact counts and active-only exclusion."
+          },
+          {
+            "id": "AC3",
+            "text": "When the viewport width is narrow, the board dashboard shall reflow its columns and cards into a responsive horizontally scrollable or stacked layout with no page-level horizontal overflow.",
+            "evidence": "packages/board/src/ui.ts:287,310,321-328: html,body overflow-x:hidden, box-sizing:border-box, .columns overflow-x:auto flex layout, and @media (max-width:640px) stacks .columns into a single column with overflow-x:hidden; packages/board/test/ui.test.ts:273 verifies viewport meta, max-width media query, reflow, and overflow containment."
+          },
+          {
+            "id": "AC4",
+            "text": "When a user submits the create-card form with a title, the dashboard shall send `POST /api/cards` with the selected status, kind, and priority, reset the form on success, and refresh the board.",
+            "evidence": "packages/board/src/ui.ts:252-272 create form submit reads FormData title/description/status/kind/priority, POSTs /api/cards via requestJson, calls createForm.reset() only after success, then load(); ui.ts:488-493 provides named status/kind/priority controls; packages/board/test/ui.test.ts:311 verifies payload source, reset-after-success, and refresh."
+          },
+          {
+            "id": "AC5",
+            "text": "If a create, move, link, or unlink request fails, then the dashboard shall show the API error message in an accessible live region without clearing the user's form input.",
+            "evidence": "packages/board/src/ui.ts:45-56 requestJson throws the API {error} message on non-OK responses and showError writes it to #status-live role=status aria-live=polite (ui.ts:482); create/move/link/unlink handlers (ui.ts:110-119,141-151,173-183,252-270) catch, showError, and return before load(); create form resets only inside the try after success; packages/board/test/ui.test.ts:358 verifies live region, error display, and no reset on failure."
+          },
+          {
+            "id": "AC6",
+            "text": "When a user submits a card's move form, the dashboard shall call `POST /api/cards/:id/move` with the selected status and refresh the board on success.",
+            "evidence": "packages/board/src/ui.ts:121-152 creates each card's move form and on submit POSTs /api/cards/:id/move with JSON {status: select.value}, then calls load() only after success; server-rendered form at ui.ts:430 retains data-card-id and status select; packages/board/test/ui.test.ts:564 and server.test.ts:495 verify POST, encoded id, selected status, and refresh."
+          },
+          {
+            "id": "AC7",
+            "text": "When a user links a spec on a card or unlinks a linked spec badge, the dashboard shall call the existing card link REST endpoints and refresh the board on success.",
+            "evidence": "packages/board/src/ui.ts:154-184 link form POSTs /api/cards/:id/links with {specRef: linkSelect.value} and refreshes via load(); ui.ts:106-119 unlink button calls DELETE /api/cards/:id/links/:specSlug with both segments encodeURIComponent-encoded and refreshes via load(); server-rendered controls at ui.ts:412,431; packages/board/test/ui.test.ts:630 and server.test.ts:495 verify endpoints and refresh on success."
+          },
+          {
+            "id": "AC8",
+            "text": "While board data is loading from `/api/*`, the dashboard shall display a visible loading state and disable create, move, link, and unlink controls until loading completes.",
+            "evidence": "packages/board/src/ui.ts:483 renders visible #board-loading with aria-busy=true (no hidden attr), setLoading toggles it (ui.ts:192-206), and load() calls setLoading(true) + setControlsDisabled(true) before the first /api/columns fetch and re-enables/hides in finally (ui.ts:222-249); selector covers #create-card-form controls, .move-card-form, .link-spec-form, and .unlink-spec-button; packages/board/test/ui.test.ts:708 verifies initial visible loading state and disable-before-fetch/re-enable-after."
+          },
+          {
+            "id": "AC9",
+            "text": "When a board column contains no active cards, the dashboard shall display an empty-state placeholder inside that column.",
+            "evidence": "packages/board/src/ui.ts:436-439 renders <li class=\"empty-state\">No cards in this column yet</li> inside empty columns, and client render adds the same placeholder when columnCards.length === 0 (ui.ts:90-93); packages/board/test/ui.test.ts:781 and server.test.ts:470 verify exact placeholder inside empty columns and absence in populated columns."
+          },
+          {
+            "id": "AC10",
+            "text": "If the initial `/api/*` load fails, then the dashboard shall display an accessible error message with a retry control instead of a blank or stale board.",
+            "evidence": "packages/board/src/ui.ts:484 renders accessible #load-error role=alert with #load-error-message and #retry-load Retry button; showLoadError reveals it with the error text (ui.ts:207-217), retry click re-runs load() with error handling (ui.ts:275-279), and initial load catches into showLoadError (ui.ts:281); packages/board/test/ui.test.ts:846 verifies error panel, message path, retry click re-fetch, and no empty catch."
+          },
+          {
+            "id": "AC11",
+            "text": "The board dashboard shall provide semantic landmarks and headings, labeled form controls, keyboard-operable actions, visible focus styles, and an ARIA live region for status announcements.",
+            "evidence": "packages/board/src/ui.ts:464-496 provides lang, title, header/main/section landmarks, h1/h2 heading hierarchy, <label>-wrapped controls, native typed buttons, and #status-live role=status aria-live=polite; client-rendered move/link selects are label-wrapped (ui.ts:125-129,158-162); CSS :focus-visible outline (ui.ts:309); packages/board/test/ui.test.ts:1016 verifies landmarks, heading order, labeled controls, native keyboard controls, focus outline, and live region."
+          },
+          {
+            "id": "AC12",
+            "text": "The board dashboard shall escape untrusted card, link, and spec strings via `escapeHtml` in server-rendered HTML and render client-fetched strings with `textContent` or equivalent safe DOM APIs.",
+            "evidence": "packages/board/src/ui.ts:394-446 escapes spec options/slugs/titles, card id/title/description/kind/priority/status, link slugs, and column names via escapeHtml (ui.ts:18-25); client render builds DOM nodes with createElement and textContent via el() (ui.ts:39-44,69-188) with no innerHTML/outerHTML/insertAdjacentHTML/document.write; packages/board/test/ui.test.ts:1177 verifies escaping in server markup and safe DOM rendering."
+          },
+          {
+            "id": "AC13",
+            "text": "The board dashboard shall keep existing `/api/*` routes, response shapes, HTTP status codes, the `127.0.0.1` default bind host, the `4310` default port, and zero runtime npm dependencies unchanged.",
+            "evidence": "packages/board/test/server.test.ts:542 verifies unchanged /api/* routes, status codes, response shapes, DEFAULT_BOARD_HOST=127.0.0.1, DEFAULT_BOARD_PORT=4310, and zero runtime npm dependencies; diff touches only ui.ts and tests under packages/board (no server.ts or package.json changes); package tests pass."
+          },
+          {
+            "id": "AC14",
+            "text": "When `npm run build && npm test` runs from the repository root, the board suite shall pass with UI assertions for dashboard structure, escaping, and absence of external assets.",
+            "evidence": "packages/board/test/ui.test.ts:1259 includes AC14 UI assertions for dashboard structure, escaping, and absence of external assets, plus UI assertions across AC1-AC15; executed `npm run build && npm test` from repo root with NODE_TEST_CONTEXT unset: build succeeded and 125/125 tests passed."
+          },
+          {
+            "id": "AC15",
+            "text": "The board dashboard shall retain the `create-card-form`, `Create card`, `move-card-form`, `Move`, column `data-status`, and linked spec badge markers expected by existing board UI tests.",
+            "evidence": "packages/board/src/ui.ts:430,412,488-495 retains create-card-form, Create card, move-card-form, Move, column data-status, and spec-link/unlink-spec-button linked badge markers server-side, and client render retains them (ui.ts:92,104-106,121-122,130); packages/board/test/ui.test.ts:1300 and server.test.ts:697 verify markers and existing board suite passes."
+          }
+        ],
+        "failingAcs": [],
+        "touchedFiles": [
+          ".agents/skills/sdw-code-review/scripts/sdw_code_review.cjs",
+          ".agents/skills/sdw-config/references/config.schema.json",
+          ".agents/skills/sdw-config/references/config_spec.md",
+          ".agents/skills/sdw-config/references/llm_config_migration.md",
+          ".agents/skills/sdw-config/scripts/llm_config.cjs",
+          ".agents/skills/sdw-config/scripts/sdw_config.cjs",
+          ".agents/skills/sdw-run/references/orchestrator_protocol.md",
+          ".agents/skills/sdw-run/scripts/harness_adapters.cjs",
+          ".agents/skills/sdw-run/scripts/implementation_runner.cjs",
+          ".agents/skills/sdw-run/scripts/prompt_templates.cjs",
+          ".agents/skills/sdw-run/scripts/sdw_run.cjs",
+          ".agents/skills/sdw-run/scripts/state_manager.cjs",
+          ".agents/skills/sdw-security-checks/SKILL.md",
+          ".agents/skills/sdw-security-checks/references/integration_contract.md",
+          ".agents/skills/sdw-security-checks/references/pattern_catalog.md",
+          ".agents/skills/sdw-security-checks/scripts/sdw_security_checks.cjs",
+          ".agents/skills/sdw-ship-pr/references/ship_protocol.md",
+          ".agents/skills/sdw-ship-pr/scripts/sdw_ship_pr.cjs",
+          ".sdw/config.json",
+          ".sdw/specs/index.specs.md",
+          "AGENTS.md",
+          "packages/board/src/ui.ts",
+          "packages/board/test/server.test.ts",
+          "packages/board/test/ui.test.ts",
+          "skills-lock.json",
+          ".sdw/specs/00004-create-a-beatiful-dashboard-ui-for-the-b.md"
+        ],
+        "evidenceLinks": {},
+        "judge": {
+          "mode": "submitted",
+          "criticity": "strict",
+          "model": "opencode-go/muse-ember-1.1",
+          "requestedModel": "opencode-go/muse-ember-1.1",
+          "fallback": false,
+          "provider": null,
+          "effort": "max",
+          "apiEndpoint": null,
+          "reportedScore": 10,
+          "scoreMismatch": false,
+          "notes": "Prompt diff was truncated at 120000 bytes; board hunks under packages/board/src/ui.ts and packages/board/test/*.ts were read from the referenced step-5-judge-uncapped.diff.txt emitted beside the prompt. Step 4 gate reuse was unavailable, so `npm run build && npm test` was executed on Node v26.14.0 with NODE_TEST_CONTEXT unset: build passed and 125/125 tests passed. memo is present on PATH (no memo step required by the judge prompt).",
+          "diffBytes": 255925,
+          "diffTruncated": true
+        },
+        "feedback": "Conformance score is 10/10 (meets or exceeds required threshold 10/10). 15/15 acceptance criteria judged verified against the diff.",
+        "verdict": {
+          "score": 10,
+          "verdicts": [
+            {
+              "id": "AC1",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:464-496 (renderBoardHtml emits doctype, viewport meta, inline <style> DASHBOARD_CSS, inline <script> CLIENT_JS, no external URLs/link/src assets); packages/board/test/server.test.ts:381 asserts GET / is 200 text/html;charset=utf-8 with inline-only assets; npm test passed."
+            },
+            {
+              "id": "AC2",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:471-480 renders <header> with <h1>Board</h1> and summary stats #summary-total (activeCards.length), #summary-specs (specs.length), and per-column data-column-count values (ui.ts:455-460, 58-68); packages/board/test/ui.test.ts:220 and server.test.ts:381 verify exact counts and active-only exclusion."
+            },
+            {
+              "id": "AC3",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:287,310,321-328: html,body overflow-x:hidden, box-sizing:border-box, .columns overflow-x:auto flex layout, and @media (max-width:640px) stacks .columns into a single column with overflow-x:hidden; packages/board/test/ui.test.ts:273 verifies viewport meta, max-width media query, reflow, and overflow containment."
+            },
+            {
+              "id": "AC4",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:252-272 create form submit reads FormData title/description/status/kind/priority, POSTs /api/cards via requestJson, calls createForm.reset() only after success, then load(); ui.ts:488-493 provides named status/kind/priority controls; packages/board/test/ui.test.ts:311 verifies payload source, reset-after-success, and refresh."
+            },
+            {
+              "id": "AC5",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:45-56 requestJson throws the API {error} message on non-OK responses and showError writes it to #status-live role=status aria-live=polite (ui.ts:482); create/move/link/unlink handlers (ui.ts:110-119,141-151,173-183,252-270) catch, showError, and return before load(); create form resets only inside the try after success; packages/board/test/ui.test.ts:358 verifies live region, error display, and no reset on failure."
+            },
+            {
+              "id": "AC6",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:121-152 creates each card's move form and on submit POSTs /api/cards/:id/move with JSON {status: select.value}, then calls load() only after success; server-rendered form at ui.ts:430 retains data-card-id and status select; packages/board/test/ui.test.ts:564 and server.test.ts:495 verify POST, encoded id, selected status, and refresh."
+            },
+            {
+              "id": "AC7",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:154-184 link form POSTs /api/cards/:id/links with {specRef: linkSelect.value} and refreshes via load(); ui.ts:106-119 unlink button calls DELETE /api/cards/:id/links/:specSlug with both segments encodeURIComponent-encoded and refreshes via load(); server-rendered controls at ui.ts:412,431; packages/board/test/ui.test.ts:630 and server.test.ts:495 verify endpoints and refresh on success."
+            },
+            {
+              "id": "AC8",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:483 renders visible #board-loading with aria-busy=true (no hidden attr), setLoading toggles it (ui.ts:192-206), and load() calls setLoading(true) + setControlsDisabled(true) before the first /api/columns fetch and re-enables/hides in finally (ui.ts:222-249); selector covers #create-card-form controls, .move-card-form, .link-spec-form, and .unlink-spec-button; packages/board/test/ui.test.ts:708 verifies initial visible loading state and disable-before-fetch/re-enable-after."
+            },
+            {
+              "id": "AC9",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:436-439 renders <li class=\"empty-state\">No cards in this column yet</li> inside empty columns, and client render adds the same placeholder when columnCards.length === 0 (ui.ts:90-93); packages/board/test/ui.test.ts:781 and server.test.ts:470 verify exact placeholder inside empty columns and absence in populated columns."
+            },
+            {
+              "id": "AC10",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:484 renders accessible #load-error role=alert with #load-error-message and #retry-load Retry button; showLoadError reveals it with the error text (ui.ts:207-217), retry click re-runs load() with error handling (ui.ts:275-279), and initial load catches into showLoadError (ui.ts:281); packages/board/test/ui.test.ts:846 verifies error panel, message path, retry click re-fetch, and no empty catch."
+            },
+            {
+              "id": "AC11",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:464-496 provides lang, title, header/main/section landmarks, h1/h2 heading hierarchy, <label>-wrapped controls, native typed buttons, and #status-live role=status aria-live=polite; client-rendered move/link selects are label-wrapped (ui.ts:125-129,158-162); CSS :focus-visible outline (ui.ts:309); packages/board/test/ui.test.ts:1016 verifies landmarks, heading order, labeled controls, native keyboard controls, focus outline, and live region."
+            },
+            {
+              "id": "AC12",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:394-446 escapes spec options/slugs/titles, card id/title/description/kind/priority/status, link slugs, and column names via escapeHtml (ui.ts:18-25); client render builds DOM nodes with createElement and textContent via el() (ui.ts:39-44,69-188) with no innerHTML/outerHTML/insertAdjacentHTML/document.write; packages/board/test/ui.test.ts:1177 verifies escaping in server markup and safe DOM rendering."
+            },
+            {
+              "id": "AC13",
+              "verdict": "verified",
+              "evidence": "packages/board/test/server.test.ts:542 verifies unchanged /api/* routes, status codes, response shapes, DEFAULT_BOARD_HOST=127.0.0.1, DEFAULT_BOARD_PORT=4310, and zero runtime npm dependencies; diff touches only ui.ts and tests under packages/board (no server.ts or package.json changes); package tests pass."
+            },
+            {
+              "id": "AC14",
+              "verdict": "verified",
+              "evidence": "packages/board/test/ui.test.ts:1259 includes AC14 UI assertions for dashboard structure, escaping, and absence of external assets, plus UI assertions across AC1-AC15; executed `npm run build && npm test` from repo root with NODE_TEST_CONTEXT unset: build succeeded and 125/125 tests passed."
+            },
+            {
+              "id": "AC15",
+              "verdict": "verified",
+              "evidence": "packages/board/src/ui.ts:430,412,488-495 retains create-card-form, Create card, move-card-form, Move, column data-status, and spec-link/unlink-spec-button linked badge markers server-side, and client render retains them (ui.ts:92,104-106,121-122,130); packages/board/test/ui.test.ts:1300 and server.test.ts:697 verify markers and existing board suite passes."
+            }
+          ],
+          "qualitativeFindings": {
+            "quality": "Solid, coherent implementation: a single requestJson helper checks res.ok and surfaces API error text, mutations all share a fail-closed try/catch/return-then-reload pattern, server output escapes every untrusted interpolation, and client rendering uses DOM textContent exclusively. Accessibility semantics (landmarks, heading order, label-wrapped controls, native typed buttons, focus-visible outline, role=status live region, role=alert load error with Retry) are covered. All 125 tests pass. Minor non-blocking observations: per-card link fetches inside load() still soft-fail to an empty array, and .live-region:empty{display:none} hides the empty live region until first error text is written (could reduce screen-reader announcement reliability on first mutation error).",
+            "simplicity": "YAGNI-compliant: no new dependencies or frameworks, inline CSS/JS strings, small focused helpers, and no unnecessary abstractions. Slight repetition of the mutation try/catch/load wrapper across four handlers is proportionate and readable.",
+            "performance": "Efficient for a zero-dependency dashboard: no external network assets, active-only cards are used for rendering/counts, per-card link fetches are parallelized with Promise.all, and summary/count recomputation is linear over small board collections. Loading/disabled toggling is a single querySelectorAll pass."
+          },
+          "notes": "Prompt diff was truncated at 120000 bytes; board hunks under packages/board/src/ui.ts and packages/board/test/*.ts were read from the referenced step-5-judge-uncapped.diff.txt emitted beside the prompt. Step 4 gate reuse was unavailable, so `npm run build && npm test` was executed on Node v26.14.0 with NODE_TEST_CONTEXT unset: build passed and 125/125 tests passed. memo is present on PATH (no memo step required by the judge prompt)."
+        },
+        "judgeResolution": "submitted",
+        "judgePromptPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/step-5-judge.prompt.md",
+        "judgeVerdictPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/step-5-judge.verdict.json",
+        "judgeUncappedDiffPath": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/step-5-judge-uncapped.diff.txt",
+        "judgeAcIds": [
+          "AC1",
+          "AC2",
+          "AC3",
+          "AC4",
+          "AC5",
+          "AC6",
+          "AC7",
+          "AC8",
+          "AC9",
+          "AC10",
+          "AC11",
+          "AC12",
+          "AC13",
+          "AC14",
+          "AC15"
+        ],
+        "judgedAt": "2026-12-26T07:01:49.325Z"
+      },
+      "artifact": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/00004-create-a-beatiful-dashboard-ui-for-the-b-step-5.md"
+    },
+    "6": {
+      "name": "delivery_commit",
+      "status": "completed",
+      "startedAt": "2026-12-26T07:01:49.446Z",
+      "completedAt": "2026-12-26T07:01:49.784Z",
+      "output": {
+        "deliveryCommit": "e736729e8aea5189e97867483cd7bef04d7be5c7",
+        "deliveryCommitCreated": true
+      },
+      "artifact": null
+    },
+    "7": {
+      "name": "code_review",
+      "status": "completed",
+      "startedAt": null,
+      "completedAt": null,
+      "output": {
+        "passed": true,
+        "blockingCount": 0,
+        "findings": [
+          {
+            "id": "CR-001",
+            "defectClass": "unwrapped-long-meta-text-narrow-clipping",
+            "file": "packages/board/src/ui.ts",
+            "line": 374,
+            "evidence": "kind and priority are free-form strings (CreateCardInput accepts any string) and card-meta renders them directly without overflow-wrap, unlike card-title, card-description, spec-link, and spec-item. At a 375px viewport in headless Chromium with a card whose kind and priority are 120-character unbroken strings, .card-meta has scrollWidth 1033 vs clientWidth 293 and #columns has scrollWidth 1058 vs clientWidth 343; the text paints past the card and is clipped by .columns{overflow-x:hidden} in the narrow media query instead of wrapping, leaving the card metadata unreadable. .column-title has the same omitted overflow-wrap for long custom column names. Page-level scrollWidth stays 375px, so AC3's no-page-overflow requirement still passes; this is a non-blocking responsive robustness gap.",
+            "suggestedFix": "-.column-title{margin:0 0 .75rem;font-size:1.05rem}\n+.column-title{margin:0 0 .75rem;font-size:1.05rem;overflow-wrap:anywhere}\n-.card-meta,.empty-state{color:#52606d;font-size:.875rem}\n+.card-meta,.empty-state{color:#52606d;font-size:.875rem;overflow-wrap:anywhere}",
+            "otherLocations": [
+              "packages/board/src/ui.ts:369",
+              "packages/board/src/ui.ts:380"
+            ],
+            "severity": "info"
+          }
+        ],
+        "summary": "Round 3 review of 00004 against AC1-AC15 after commit ce4d8a7. The round-2 FormData ordering fix is correct: the create handler now captures FormData before beginMutation() disables the form controls. Verified in headless Chromium: initial load shows disabled controls and hides the loading indicator on completion; whitespace-only create failure shows the API error in the live region and preserves the input; create resets the form and refreshes; move, link, and unlink call the expected REST endpoints and refresh; mutation-triggered load failure shows the role=alert panel with Retry while keeping controls disabled, and Retry recovers; rapid double submit creates only one card. Board tests pass (80/80), spec authoring validator passes (15 ACs), and no blocking defects were found. One non-blocking info finding covers long unbroken card kind/priority (and column title) strings overflowing and being clipped at narrow viewports. Note: the prompt diff also includes unrelated branch commits (.agents/skills update, AGENTS.md release workflow) and the uncommitted .sdw/config.json; the 00004 commits touch only packages/board/src/ui.ts, packages/board/test/*.ts, and the 00004 spec/index.",
+        "codeReview": {
+          "mode": "subagent",
+          "round": 3,
+          "maxIterations": 5,
+          "status": "completed",
+          "rounds": [
+            {
+              "round": 1,
+              "attempt": 1,
+              "report": {
+                "passed": false,
+                "blockingCount": 4,
+                "findings": [
+                  {
+                    "id": "CR-001",
+                    "defectClass": "missing-in-flight-mutation-guard",
+                    "file": "packages/board/src/ui.ts",
+                    "line": 252,
+                    "evidence": "The create, move, link, and unlink handlers await their POST/DELETE request before any control is disabled or guarded; setControlsDisabled(true) is only called inside load() (line 227), after the mutation resolves. Double-clicking Create card sends duplicate POST /api/cards requests (duplicate cards), and repeated Move/Link/Unlink clicks race concurrent requests. This violates the spec invariant 'duplicate submissions while a request is in flight are prevented by disabling or guarding controls' and Implementation Plan step 3 ('mutating controls are disabled or guarded while loading or in flight').",
+                    "suggestedFix": "+ var mutationInFlight = false;\n+ async function runMutation(request) {\n+   if (mutationInFlight) return;\n+   mutationInFlight = true;\n+   setControlsDisabled(true);\n+   try { await request(); await load(); }\n+   finally { mutationInFlight = false; setControlsDisabled(false); }\n+ }\n- await requestJson(\"/api/cards\", { ... });\n+ await runMutation(function () { return requestJson(\"/api/cards\", { ... }); });\nApply the same guard to the move, link, and unlink handlers (or disable the submitting controls before awaiting each request and re-enable them in a finally block).",
+                    "otherLocations": [
+                      "packages/board/src/ui.ts:110",
+                      "packages/board/src/ui.ts:139",
+                      "packages/board/src/ui.ts:171",
+                      "packages/board/src/ui.ts:227"
+                    ],
+                    "severity": "warning"
+                  },
+                  {
+                    "id": "CR-002",
+                    "defectClass": "stale-unwired-controls-on-load-error",
+                    "file": "packages/board/src/ui.ts",
+                    "line": 247,
+                    "evidence": "load()'s finally block always calls setControlsDisabled(false), including when the initial /api/* load rejects. The server-rendered .move-card-form/.link-spec-form forms (lines 430-431) and .unlink-spec-button (line 412) have no event listeners: handlers are attached only to nodes created inside render() (lines 104-185); only #create-card-form is wired directly (lines 250-274). After an AC10 initial-load failure, Retry/error appears but card controls become enabled and dead: SSR Unlink does nothing and SSR Move/Link submit native GET page reloads instead of calling the REST endpoints, breaking AC6/AC7 on the recovery screen.",
+                    "suggestedFix": "Move setControlsDisabled(false) out of finally into the successful-load path so SSR card controls stay disabled while the error state is active, and/or attach delegated submit/click listeners on #columns for .move-card-form, .link-spec-form, and .unlink-spec-button so the server-rendered controls are wired before and after a failed load.\n-    } finally {\n-      setLoading(false);\n-      setControlsDisabled(false);\n-    }\n+    } finally {\n+      setLoading(false);\n+    }\n-  load().catch(function (error) { showLoadError(...); });\n+  load().then(function () { setControlsDisabled(false); }).catch(function (error) { showLoadError(...); });",
+                    "otherLocations": [
+                      "packages/board/src/ui.ts:245",
+                      "packages/board/src/ui.ts:412",
+                      "packages/board/src/ui.ts:430",
+                      "packages/board/src/ui.ts:431"
+                    ],
+                    "severity": "warning"
+                  },
+                  {
+                    "id": "CR-003",
+                    "defectClass": "swallowed-initial-load-error",
+                    "file": "packages/board/src/ui.ts",
+                    "line": 242,
+                    "evidence": "load() wraps every per-card GET /api/cards/:id/links call in try/catch and silently assigns linksByCard[card.id] = [], discarding any non-OK JSON { error } body. /api/cards/:id/links is one of the four endpoints in the initial client load (spec Consumers and Implementation Plan step 2), so a failed link request makes linked cards appear unlinked with no error announcement and no Retry state, violating AC10 ('If the initial /api/* load fails ... accessible error message with a retry control') and step 2 ('handles non-OK JSON error responses by reading the { error } body').",
+                    "suggestedFix": "Remove the inner try/catch so requestJson failures reject the Promise.all and reach load()'s error handling (showLoadError on initial/retry load), or collect per-card failures and surface them in the error panel/live region:\n       await Promise.all(activeCards.map(async function (card) {\n-        try {\n-          var data = await requestJson(\"/api/cards/\" + encodeURIComponent(card.id) + \"/links\");\n-          linksByCard[card.id] = Array.isArray(data) ? data : (data.links || []);\n-        } catch (e) { linksByCard[card.id] = []; }\n+        var data = await requestJson(\"/api/cards/\" + encodeURIComponent(card.id) + \"/links\");\n+        linksByCard[card.id] = Array.isArray(data) ? data : (data.links || []);\n       }));",
+                    "otherLocations": [
+                      "packages/board/src/ui.ts:238",
+                      "packages/board/src/ui.ts:241"
+                    ],
+                    "severity": "warning"
+                  },
+                  {
+                    "id": "CR-004",
+                    "defectClass": "stale-status-error-not-cleared",
+                    "file": "packages/board/src/ui.ts",
+                    "line": 218,
+                    "evidence": "showError (lines 45-48) writes errors into #status-live, but hideLoadError (lines 218-221) only hides #load-error and load() never clears #status-live on a successful retry or successful later mutation. After a failure then successful recovery, the old red error text remains visible and in the aria-live region (role=status) indefinitely. The live region is also error-only: successful create/move/link/unlink and loading completion never announce status feedback, despite Implementation Plan steps 3-4 ('status feedback through an ARIA live region', 'empty, loading, failure, and retry paths are rendered and announced accessibly').",
+                    "suggestedFix": "- function hideLoadError() {\n-   var panel = document.getElementById(\"load-error\");\n-   if (panel) panel.hidden = true;\n- }\n+ function hideLoadError() {\n+   var panel = document.getElementById(\"load-error\");\n+   if (panel) panel.hidden = true;\n+   var live = document.getElementById(\"status-live\");\n+   if (live) live.textContent = \"\";\n+ }\nAlso set a concise success status (for example 'Card created', 'Card moved', 'Card linked', 'Card unlinked', 'Board loaded') via #status-live after successful mutations/loads.",
+                    "otherLocations": [
+                      "packages/board/src/ui.ts:45",
+                      "packages/board/src/ui.ts:248",
+                      "packages/board/src/ui.ts:267",
+                      "packages/board/src/ui.ts:272"
+                    ],
+                    "severity": "warning"
+                  },
+                  {
+                    "id": "CR-005",
+                    "defectClass": "hidden-live-region-initial-state",
+                    "file": "packages/board/src/ui.ts",
+                    "line": 296,
+                    "evidence": "The only status live region is <p id=\"status-live\" role=\"status\" aria-live=\"polite\"> (line 482), but .live-region:empty{display:none} removes it from the accessibility tree while empty. The first showError assignment changes display from none to block and inserts text in the same tick, which many screen readers do not announce reliably; the alert panel (line 484 role=alert) also duplicates the same message.",
+                    "suggestedFix": "Keep the live region rendered for assistive technology in its empty state using a visually-hidden clip pattern rather than display:none:\n-.live-region:empty{display:none}\n+.live-region:empty{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
+                    "otherLocations": [
+                      "packages/board/src/ui.ts:482"
+                    ],
+                    "severity": "info"
+                  },
+                  {
+                    "id": "CR-006",
+                    "defectClass": "interactive-state-contrast",
+                    "file": "packages/board/src/ui.ts",
+                    "line": 308,
+                    "evidence": "button:hover{background:#1d4ed8} has higher specificity (0,1,1) than .unlink-spec-button{background:#fff;color:#b91c1c} (line 319, specificity 0,1,0), so hovering an Unlink button leaves #b91c1c text on #1d4ed8 background, a contrast ratio near 1:1 and effectively unreadable. In addition the :focus-visible outline color #f59e0b (line 309) is about 2.1:1 against the white/light dashboard background, below the 3:1 non-text contrast expected for visible focus indicators in Implementation Plan step 4 ('sufficient contrast').",
+                    "suggestedFix": "Add a dedicated hover rule for the unlink button and darken the focus indicator:\n+.unlink-spec-button:hover{background:#fee2e2;color:#991b1b}\n-:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}\n+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}",
+                    "otherLocations": [
+                      "packages/board/src/ui.ts:309",
+                      "packages/board/src/ui.ts:319"
+                    ],
+                    "severity": "info"
+                  }
+                ],
+                "summary": "Reviewed the 00004 dashboard implementation against AC1-AC15 and the spec invariants. The dashboard markup, escaping, REST contract preservation, and structural UI assertions are solid; existing built board and core test suites pass (80 board tests, 45 core tests). Four blocking warnings were found in the inline client script: missing in-flight mutation guards (duplicate submissions), server-rendered card controls becoming enabled and non-functional after an initial-load failure, silently swallowed per-card link-fetch errors during initial load, and stale live-region errors that are never cleared or replaced with success status feedback. Two info findings cover the initial display:none live-region accessibility risk and low contrast in the unlink hover/focus styles. Note: the prompt diff also includes unrelated pre-existing branch commits (.agents/skills v0.23.0 update, AGENTS release workflow) and uncommitted .sdw/config.json changes; the 00004 task commits touch only packages/board/src/ui.ts and packages/board/test/*.ts."
+              },
+              "reportFile": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/step-7-review-round-1.report.json"
+            },
+            {
+              "round": 2,
+              "attempt": 1,
+              "report": {
+                "passed": false,
+                "blockingCount": 1,
+                "findings": [
+                  {
+                    "id": "CR-001",
+                    "defectClass": "disabled-controls-omitted-from-formdata",
+                    "file": "packages/board/src/ui.ts",
+                    "line": 302,
+                    "evidence": "The round-1 in-flight guard calls beginMutation() before constructing FormData in the create-card submit handler (lines 300-302: event.preventDefault(); if (!beginMutation()) return; var formData = new FormData(createForm);). beginMutation() synchronously calls setControlsDisabled(true), which disables every `#create-card-form input` and `select` (line 254). Per the HTML FormData constructor algorithm, disabled controls are omitted from the entry list, so formData.get(\"title\") and formData.get(\"status\") return null and the POST /api/cards body becomes { title: \"\", description: \"\", status: \"\", kind: \"issue\", priority: \"medium\" }. BoardService.createCard rejects the empty title with 400 \"title is required to create a card\" (packages/board/src/service.ts:181), so every create-card submission now fails with an error and AC4 is completely broken. Verified in headless Chromium: disabling the form's inputs/selects before `new FormData(form)` yields zero entries, while a disabled select still retains its .value (so the move/link handlers reading select.value after beginMutation are unaffected). The 39 existing board tests still pass because ui.test.ts asserts script text structurally and never simulates the client runtime with disabled-control FormData semantics.",
+                    "suggestedFix": "     createForm.addEventListener(\"submit\", async function (event) {\n       event.preventDefault();\n+      var formData = new FormData(createForm);\n       if (!beginMutation()) return;\n-      var formData = new FormData(createForm);\n       try {",
+                    "otherLocations": [
+                      "packages/board/src/ui.ts:301",
+                      "packages/board/src/ui.ts:253",
+                      "packages/board/src/ui.ts:258",
+                      "packages/board/src/ui.ts:304"
+                    ],
+                    "severity": "critical"
+                  }
+                ],
+                "summary": "Round 2 review of the 00004 dashboard implementation and round-1 remediation (commit 0749c4e) against AC1-AC15. The round-1 fixes for in-flight mutation guards, load-error control state, link-fetch error propagation, live-region clearing/status announcements, live-region clipping, and unlink/focus contrast are present, and the board suite passes (39/39). However, the in-flight guard introduced a blocking regression: beginMutation() disables the create form controls before `new FormData(createForm)` is constructed, so the browser omits all form fields and every create-card submission posts an empty title/status and fails with HTTP 400, breaking AC4. One critical blocking finding reported; tests remain structurally green because they do not execute the inline client script."
+              },
+              "reportFile": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/step-7-review-round-2.report.json"
+            },
+            {
+              "round": 3,
+              "attempt": 1,
+              "report": {
+                "passed": true,
+                "blockingCount": 0,
+                "findings": [
+                  {
+                    "id": "CR-001",
+                    "defectClass": "unwrapped-long-meta-text-narrow-clipping",
+                    "file": "packages/board/src/ui.ts",
+                    "line": 374,
+                    "evidence": "kind and priority are free-form strings (CreateCardInput accepts any string) and card-meta renders them directly without overflow-wrap, unlike card-title, card-description, spec-link, and spec-item. At a 375px viewport in headless Chromium with a card whose kind and priority are 120-character unbroken strings, .card-meta has scrollWidth 1033 vs clientWidth 293 and #columns has scrollWidth 1058 vs clientWidth 343; the text paints past the card and is clipped by .columns{overflow-x:hidden} in the narrow media query instead of wrapping, leaving the card metadata unreadable. .column-title has the same omitted overflow-wrap for long custom column names. Page-level scrollWidth stays 375px, so AC3's no-page-overflow requirement still passes; this is a non-blocking responsive robustness gap.",
+                    "suggestedFix": "-.column-title{margin:0 0 .75rem;font-size:1.05rem}\n+.column-title{margin:0 0 .75rem;font-size:1.05rem;overflow-wrap:anywhere}\n-.card-meta,.empty-state{color:#52606d;font-size:.875rem}\n+.card-meta,.empty-state{color:#52606d;font-size:.875rem;overflow-wrap:anywhere}",
+                    "otherLocations": [
+                      "packages/board/src/ui.ts:369",
+                      "packages/board/src/ui.ts:380"
+                    ],
+                    "severity": "info"
+                  }
+                ],
+                "summary": "Round 3 review of 00004 against AC1-AC15 after commit ce4d8a7. The round-2 FormData ordering fix is correct: the create handler now captures FormData before beginMutation() disables the form controls. Verified in headless Chromium: initial load shows disabled controls and hides the loading indicator on completion; whitespace-only create failure shows the API error in the live region and preserves the input; create resets the form and refreshes; move, link, and unlink call the expected REST endpoints and refresh; mutation-triggered load failure shows the role=alert panel with Retry while keeping controls disabled, and Retry recovers; rapid double submit creates only one card. Board tests pass (80/80), spec authoring validator passes (15 ACs), and no blocking defects were found. One non-blocking info finding covers long unbroken card kind/priority (and column title) strings overflowing and being clipped at narrow viewports. Note: the prompt diff also includes unrelated branch commits (.agents/skills update, AGENTS.md release workflow) and the uncommitted .sdw/config.json; the 00004 commits touch only packages/board/src/ui.ts, packages/board/test/*.ts, and the 00004 spec/index."
+              },
+              "reportFile": ".sdw/state/00004-create-a-beatiful-dashboard-ui-for-the-b/run-1798188364811-00004-create-a-beatiful-dashbo/step-7-review-round-3.report.json"
+            }
+          ],
+          "attempt": 1,
+          "skillsRoot": ".agents/skills"
+        }
+      },
+      "artifact": null
+    },
+    "8": {
+      "step": 8,
+      "name": "pr_preparation",
+      "status": "failed",
+      "timestamp": "2026-12-26T07:26:20.461Z",
+      "completedAt": "2026-12-26T07:26:20.461Z",
+      "artifact": null,
+      "output": {
+        "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain"
+      },
+      "error": "Pre-PR enforcement refused to push or create a pull request. Security checks failed: Security leak scan detected blocking findings."
+    }
+  },
+  "errors": [
+    {
+      "step": 8,
+      "timestamp": "2026-12-26T07:26:20.535Z",
+      "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
+      "stepFailure": true
+    },
+    {
+      "step": 8,
+      "timestamp": "2026-12-26T07:41:23.578Z",
+      "error": "Pre-PR enforcement refused to push or create a pull request. Security checks failed: Security leak scan detected blocking findings.",
+      "stepFailure": true
+    }
+  ],
+  "enableParallelDAG": true,
+  "parallelDag": {
+    "enabled": true
+  },
+  "worktreeDecision": {
+    "effective": true,
+    "source": "parallel-dag"
+  },
+  "step2": {
+    "advisory": {
+      "signals": [
+        {
+          "kind": "constitution-delivered-feature",
+          "source": "constitution",
+          "area": "project-board",
+          "path": ".sdw/specs/constitution.md",
+          "specSlug": "00002-packages-board-sqlite-store-api-and-sdw-",
+          "snippet": "Product Constitution - project-board"
+        },
+        {
+          "kind": "constitution-delivered-feature",
+          "source": "constitution",
+          "area": "project-board",
+          "path": ".sdw/specs/constitution.md",
+          "specSlug": "00002-packages-board-sqlite-store-api-and-sdw-",
+          "snippet": "00002-packages-board-sqlite-store-api-and-sdw- packages/board SQLite store, API, and .sdw/specs bidirectional linking"
+        },
+        {
+          "kind": "constitution-delivered-feature",
+          "source": "constitution",
+          "area": "board-interfaces",
+          "path": ".sdw/specs/constitution.md",
+          "specSlug": "00003-packages-board-cli-minimal-rest-api-and-",
+          "snippet": "Product Constitution - board-interfaces"
+        },
+        {
+          "kind": "constitution-delivered-feature",
+          "source": "constitution",
+          "area": "board-interfaces",
+          "path": ".sdw/specs/constitution.md",
+          "specSlug": "00003-packages-board-cli-minimal-rest-api-and-",
+          "snippet": "00003-packages-board-cli-minimal-rest-api-and- packages/board CLI, minimal REST API, and lightweight HTML board UI"
+        },
+        {
+          "kind": "constitution-delivered-feature",
+          "source": "constitution",
+          "area": "area",
+          "path": ".sdw/specs/constitution.md",
+          "specSlug": "Slug",
+          "snippet": "Product Constitution - area"
+        },
+        {
+          "kind": "constitution-delivered-feature",
+          "source": "constitution",
+          "area": "area",
+          "path": ".sdw/specs/constitution.md",
+          "specSlug": "Slug",
+          "snippet": "Slug Title"
+        }
+      ]
+    }
+  },
+  "exactFileCoverage": {
+    "exactFiles": [
+      "packages/board/src/ui.ts",
+      "packages/board/src/server.ts",
+      "packages/board/src/index.ts",
+      "packages/board/test/server.test.ts",
+      "packages/board/test/ui.test.ts",
+      "packages/board/package.json"
+    ],
+    "entries": [
+      {
+        "path": "packages/board/src/ui.ts",
+        "tasks": [
+          "task-1-impl"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/board/src/server.ts",
+        "tasks": [
+          "task-1-impl"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/board/src/index.ts",
+        "tasks": [
+          "task-1-impl"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/board/test/server.test.ts",
+        "tasks": [
+          "task-1-test"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/board/test/ui.test.ts",
+        "tasks": [
+          "task-1-test"
+        ],
+        "status": "assigned"
+      },
+      {
+        "path": "packages/board/package.json",
+        "tasks": [
+          "task-2-impl"
+        ],
+        "status": "assigned"
+      }
+    ],
+    "uncovered": []
+  },
+  "orderedStepCoverage": [],
+  "codeReviewSkillsRoot": ".agents/skills",
+  "pullRequest": {
+    "number": "7",
+    "url": "https://github.com/jpolvora/jpolvora-echosystem/pull/7",
+    "head": "feature/00004-create-a-beatiful-dashboard-ui-for-the-b",
+    "base": "develop",
+    "reused": false,
+    "dryRun": false
+  },
+  "shipStatus": "review_pending",
+  "merge": {
+    "requested": true,
+    "attempted": false,
+    "ok": null,
+    "reason": "review did not converge",
+    "branchCleanup": {
+      "enabled": true,
+      "remoteDeleted": false,
+      "localDeleted": false,
+      "skippedReason": "pull request not observed as MERGED"
+    }
+  },
+  "blockedGate": {
+    "gate": "convergence",
+    "step": 8,
+    "detail": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
+    "at": "2026-12-26T07:26:20.585Z"
+  }
+}
