@@ -125,7 +125,7 @@ const CLIENT_JS = `
               endMutation(false);
             } catch (error) {
               showLoadError(error && error.message ? error.message : String(error));
-              endMutation(true);
+              endMutation(false);
             }
           });
           item.appendChild(unlink);
@@ -168,7 +168,7 @@ const CLIENT_JS = `
             endMutation(false);
           } catch (error) {
             showLoadError(error && error.message ? error.message : String(error));
-            endMutation(true);
+            endMutation(false);
           }
         });
         item.appendChild(form);
@@ -209,7 +209,7 @@ const CLIENT_JS = `
             endMutation(false);
           } catch (error) {
             showLoadError(error && error.message ? error.message : String(error));
-            endMutation(true);
+            endMutation(false);
           }
         });
         item.appendChild(linkForm);
@@ -288,9 +288,9 @@ const CLIENT_JS = `
     } finally {
       setLoading(false);
       loadInFlight = false;
+      if (!mutationInFlight) setControlsDisabled(false);
     }
     if (!mutationInFlight) {
-      setControlsDisabled(false);
       announceStatus("Board loaded");
     }
   }
@@ -324,7 +324,7 @@ const CLIENT_JS = `
         endMutation(false);
       } catch (error) {
         showLoadError(error && error.message ? error.message : String(error));
-        endMutation(true);
+        endMutation(false);
       }
     });
   }
