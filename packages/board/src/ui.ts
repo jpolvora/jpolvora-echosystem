@@ -185,22 +185,63 @@ const CLIENT_JS = `
       root.appendChild(section);
     });
   }
+  function setLoading(loading) {
+    var indicator = document.getElementById("board-loading");
+    if (indicator) {
+      if (loading) {
+        indicator.hidden = false;
+        indicator.removeAttribute("hidden");
+        indicator.setAttribute("aria-busy", "true");
+      } else {
+        indicator.hidden = true;
+        indicator.setAttribute("aria-busy", "false");
+      }
+    }
+    var columnsRoot = document.getElementById("columns");
+    if (columnsRoot) columnsRoot.setAttribute("aria-busy", loading ? "true" : "false");
+  }
+  function showLoadError(message) {
+    var text = message ? String(message) : "Failed to load board.";
+    var panel = document.getElementById("load-error");
+    if (panel) {
+      var msg = document.getElementById("load-error-message");
+      if (msg) msg.textContent = text;
+      panel.hidden = false;
+      panel.removeAttribute("hidden");
+    }
+    showError(text);
+  }
+  function hideLoadError() {
+    var panel = document.getElementById("load-error");
+    if (panel) panel.hidden = true;
+  }
+  function setControlsDisabled(disabled) {
+    document.querySelectorAll("#create-card-form button, #create-card-form input, #create-card-form select, .move-card-form button, .move-card-form select, .link-spec-form button, .link-spec-form select, .unlink-spec-button").forEach(function (node) { node.disabled = disabled; });
+  }
   async function load() {
-    var colsData = await requestJson("/api/columns");
-    var columns = Array.isArray(colsData) ? colsData : (colsData.columns || []);
-    var cardsData = await requestJson("/api/cards?includeArchived=true");
-    var cards = Array.isArray(cardsData) ? cardsData : (cardsData.cards || []);
-    var specsData = await requestJson("/api/specs");
-    var specs = Array.isArray(specsData) ? specsData : (specsData.specs || []);
-    var linksByCard = {};
-    var activeCards = cards.filter(function (c) { return !c.archived; });
-    await Promise.all(activeCards.map(async function (card) {
-      try {
-        var data = await requestJson("/api/cards/" + encodeURIComponent(card.id) + "/links");
-        linksByCard[card.id] = Array.isArray(data) ? data : (data.links || []);
-      } catch (e) { linksByCard[card.id] = []; }
-    }));
-    render(columns, cards, linksByCard, specs);
+    setLoading(true);
+    setControlsDisabled(true);
+    hideLoadError();
+    try {
+      var colsData = await requestJson("/api/columns");
+      var columns = Array.isArray(colsData) ? colsData : (colsData.columns || []);
+      var cardsData = await requestJson("/api/cards?includeArchived=true");
+      var cards = Array.isArray(cardsData) ? cardsData : (cardsData.cards || []);
+      var specsData = await requestJson("/api/specs");
+      var specs = Array.isArray(specsData) ? specsData : (specsData.specs || []);
+      var linksByCard = {};
+      var activeCards = cards.filter(function (c) { return !c.archived; });
+      await Promise.all(activeCards.map(async function (card) {
+        try {
+          var data = await requestJson("/api/cards/" + encodeURIComponent(card.id) + "/links");
+          linksByCard[card.id] = Array.isArray(data) ? data : (data.links || []);
+        } catch (e) { linksByCard[card.id] = []; }
+      }));
+      render(columns, cards, linksByCard, specs);
+    } finally {
+      setLoading(false);
+      setControlsDisabled(false);
+    }
   }
   var createForm = document.getElementById("create-card-form");
   if (createForm) {
@@ -227,7 +268,13 @@ const CLIENT_JS = `
       load().catch(function (error) { showError(error && error.message ? error.message : String(error)); });
     });
   }
-  load().catch(function (error) { showError(error && error.message ? error.message : String(error)); });
+  var retryButton = document.getElementById("retry-load");
+  if (retryButton) {
+    retryButton.addEventListener("click", function () {
+      load().catch(function (error) { showLoadError(error && error.message ? error.message : String(error)); });
+    });
+  }
+  load().catch(function (error) { showLoadError(error && error.message ? error.message : String(error)); });
 })();
 `;
 
@@ -243,6 +290,11 @@ body{margin:0;font-family:system-ui,sans-serif;background:#f3f5f7;color:#17202a;
 .stat-value{font-weight:700}
 .live-region{margin:0;padding:.5rem 1rem;color:#b91c1c;font-weight:600}
 .live-region:empty{display:none}
+.loading-indicator{margin:0;padding:.5rem 1rem;font-weight:600;color:#334155}
+.loading-indicator[hidden]{display:none}
+.error-panel{margin:.5rem 1rem;padding:.75rem 1rem;background:#fef2f2;border:1px solid #b91c1c;border-radius:.5rem;color:#991b1b;font-weight:600}
+.error-panel[hidden]{display:none}
+button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 .dashboard-main{padding:1rem}
 .create-card-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;background:#fff;border:1px solid #d5dce3;border-radius:.75rem;padding:1rem;margin-bottom:1rem}
 label{display:flex;flex-direction:column;gap:.25rem;font-weight:600}
@@ -424,6 +476,8 @@ export function renderBoardHtml(
     "</section>",
     "</header>",
     '<p id="status-live" class="live-region" role="status" aria-live="polite"></p>',
+    '<p id="board-loading" class="loading-indicator" aria-busy="true">Loading board...</p>',
+    '<div id="load-error" class="error-panel" role="alert" hidden><span id="load-error-message"></span> <button id="retry-load" class="retry-button" type="button">Retry</button></div>',
     '<main class="dashboard-main">',
     '<form id="create-card-form" class="create-card-form">',
     '<label>Title <input name="title" required></label>',
