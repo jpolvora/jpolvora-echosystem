@@ -1,10 +1,10 @@
 # Product Constitution — jpolvora-echosystem
 <!-- sdw-constitution:managed -->
-- Updated: 2026-12-25 · Specs folded: 3 · Areas: 3
+- Updated: 2026-12-26 · Specs folded: 4 · Areas: 3
 
 ## Project summary
 
-The product is currently delivered by 3 implemented specification(s) across 3 area(s): core-contracts, project-board, board-interfaces.
+The product is currently delivered by 4 implemented specification(s) across 3 area(s): core-contracts, project-board, board-interfaces.
 
 ## Project architecture
 
@@ -288,4 +288,5 @@ The product is currently delivered by 3 implemented specification(s) across 3 ar
 | 1 | 00001 | 00001-monorepo-skeleton-and-packages-core-modu | Monorepo skeleton and packages/core module, event, and adapter contracts | core-contracts |
 | 2 | 00002 | 00002-packages-board-sqlite-store-api-and-sdw- | packages/board SQLite store, API, and .sdw/specs bidirectional linking | project-board |
 | 3 | 00003 | 00003-packages-board-cli-minimal-rest-api-and- | packages/board CLI, minimal REST API, and lightweight HTML board UI | board-interfaces |
+| 4 | 00004 | 00004-create-a-beatiful-dashboard-ui-for-the-b | Beautiful dashboard UI for the board on port 4310 | board-interfaces |
 <!-- /sdw-constitution:managed -->
