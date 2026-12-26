@@ -65,8 +65,20 @@
   - Branch `feature/<spec-slug>` from the configured integration branch; use `feat|fix|chore|test|docs(<spec-slug>): <intent>` subjects.
   - Ship and converge review threads through `node .agents/skills/sdw-ship-pr/scripts/sdw_ship_pr.cjs --spec <slug> --push --poll-pr` (add `--run-id <runId>` for orchestrator runs). Do not duplicate its gates by hand or bypass failing gates.
   - Read PR numbers, branches, and run IDs from command JSON output; never infer them.
-  - Never pass `--force`, `--admin`, or `--delete-branch` to `gh`, and never run `gh pr merge` unless `--merge` was explicitly requested.
+  - Never pass `--force`, `--admin`, or `--delete-branch` to `gh`, and never run `gh pr merge` unless `--merge` was explicitly requested (or the user explicitly requested the release workflow below).
   - When CI adopts `agentic-code-reviewers`, keep a matching local dry-run script (`npm run review:dry`) so reviews run locally without publishing PR threads.
+
+## Release workflow (develop -> master)
+
+Run this workflow only when the user explicitly requests a release. Every GitHub operation (PR, checks, reviews, approval, merge, release) must use an authenticated `gh` CLI. Confirm `gh auth status` succeeds before starting; if authentication is missing, stop and ask the user to authenticate with `gh auth login`. Never bypass `gh` with unauthenticated API calls or raw tokens.
+
+1. **Prepare:** Ensure the release content is integrated on `develop` and `origin/develop` is current. Preserve any unowned working-tree changes; never discard them.
+2. **Open promotion PR:** Create or reuse the `develop` -> `master` pull request with `gh pr create --base master --head develop ...`. Read the PR number from `gh` output; never infer it or open a duplicate.
+3. **Converge:** Watch required checks with `gh pr checks <pr> --watch` (expect `test (22)`, `test (24)`, `test (26)`, `review`, and `promotion-guard` on `master`). Inspect unresolved review threads with `gh` and fix them before proceeding.
+4. **Approve and merge:** Ensure required approvals are recorded using `gh` (use `gh pr review <pr> --approve` only when eligible and the change is verified). Merge only when all required checks pass and unresolved review threads are zero, using `gh pr merge <pr> --merge`. Never pass `--admin`, `--force`, or `--delete-branch`.
+5. **Release:** Fast-forward local `master` to `origin/master` (`git switch master`, `git merge --ff-only origin/master`), create and push the release tag `v<version>`, then publish the GitHub Release with `gh release create v<version> --target master --title "v<version>" --generate-notes`. Verify with `gh release view v<version>` and return to `develop` updated to `origin/develop`.
+
+Stop and report without tagging or publishing when authentication fails, a required check fails, an unresolved review thread remains, required approval is missing, or the merge or release is refused.
 
 ## Verification commands
 
