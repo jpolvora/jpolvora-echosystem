@@ -4,11 +4,11 @@
   "specSlug": "00004-create-a-beatiful-dashboard-ui-for-the-b",
   "specPath": ".sdw/specs/00004-create-a-beatiful-dashboard-ui-for-the-b.md",
   "projectRoot": "{projectRoot}",
-  "status": "paused",
+  "status": "failed",
   "currentStep": 8,
   "totalSteps": 8,
   "createdAt": "2026-12-25T08:46:04.825Z",
-  "updatedAt": "2026-12-26T07:24:35.573Z",
+  "updatedAt": "2026-12-26T07:26:20.586Z",
   "baseCommit": "ebc42a5fff15ebe1710b0add097871af463c3a8d",
   "refineMode": false,
   "mode": "full",
@@ -40,7 +40,13 @@
     "syncWorkBranchAfterMerge": true,
     "pushSyncedWorkBranch": false
   },
-  "branchingSync": null,
+  "branchingSync": {
+    "status": "skipped",
+    "reason": "pull request not observed as MERGED",
+    "integrationBranch": "develop",
+    "workBranch": "develop",
+    "at": "2026-12-26T07:26:20.457Z"
+  },
   "worktrees": [
     {
       "taskId": "task-1-test",
@@ -2367,15 +2373,32 @@
       "artifact": null
     },
     "8": {
+      "step": 8,
       "name": "pr_preparation",
-      "status": "in_progress",
-      "startedAt": "2026-12-26T07:24:34.633Z",
-      "completedAt": null,
-      "output": null,
-      "artifact": null
+      "status": "failed",
+      "timestamp": "2026-12-26T07:26:20.461Z",
+      "completedAt": "2026-12-26T07:26:20.461Z",
+      "artifact": null,
+      "output": {
+        "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain"
+      },
+      "error": "Pre-PR enforcement refused to push or create a pull request. Security checks failed: Security leak scan detected blocking findings."
     }
   },
-  "errors": [],
+  "errors": [
+    {
+      "step": 8,
+      "timestamp": "2026-12-26T07:26:20.535Z",
+      "error": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
+      "stepFailure": true
+    },
+    {
+      "step": 8,
+      "timestamp": "2026-12-26T07:41:23.578Z",
+      "error": "Pre-PR enforcement refused to push or create a pull request. Security checks failed: Security leak scan detected blocking findings.",
+      "stepFailure": true
+    }
+  ],
   "enableParallelDAG": true,
   "parallelDag": {
     "enabled": true
@@ -2494,5 +2517,32 @@
     "uncovered": []
   },
   "orderedStepCoverage": [],
-  "codeReviewSkillsRoot": ".agents/skills"
+  "codeReviewSkillsRoot": ".agents/skills",
+  "pullRequest": {
+    "number": "7",
+    "url": "https://github.com/jpolvora/jpolvora-echosystem/pull/7",
+    "head": "feature/00004-create-a-beatiful-dashboard-ui-for-the-b",
+    "base": "develop",
+    "reused": false,
+    "dryRun": false
+  },
+  "shipStatus": "review_pending",
+  "merge": {
+    "requested": true,
+    "attempted": false,
+    "ok": null,
+    "reason": "review did not converge",
+    "branchCleanup": {
+      "enabled": true,
+      "remoteDeleted": false,
+      "localDeleted": false,
+      "skippedReason": "pull request not observed as MERGED"
+    }
+  },
+  "blockedGate": {
+    "gate": "convergence",
+    "step": 8,
+    "detail": "Pull request did not converge: 1 failing check(s), 0 active thread(s) remain",
+    "at": "2026-12-26T07:26:20.585Z"
+  }
 }
