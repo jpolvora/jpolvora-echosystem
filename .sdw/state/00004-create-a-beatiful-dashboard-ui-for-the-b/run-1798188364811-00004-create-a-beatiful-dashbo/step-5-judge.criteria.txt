@@ -1,0 +1,15 @@
+- AC1: The `GET /` board dashboard shall be served by `renderBoardHtml` as a self-contained `200 text/html` document with inline CSS and vanilla JavaScript and no external network assets.
+- AC2: The board dashboard shall display a header with the board title and summary statistics for total active cards, per-column card counts, and the number of discovered specs.
+- AC3: When the viewport width is narrow, the board dashboard shall reflow its columns and cards into a responsive horizontally scrollable or stacked layout with no page-level horizontal overflow.
+- AC4: When a user submits the create-card form with a title, the dashboard shall send `POST /api/cards` with the selected status, kind, and priority, reset the form on success, and refresh the board.
+- AC5: If a create, move, link, or unlink request fails, then the dashboard shall show the API error message in an accessible live region without clearing the user's form input.
+- AC6: When a user submits a card's move form, the dashboard shall call `POST /api/cards/:id/move` with the selected status and refresh the board on success.
+- AC7: When a user links a spec on a card or unlinks a linked spec badge, the dashboard shall call the existing card link REST endpoints and refresh the board on success.
+- AC8: While board data is loading from `/api/*`, the dashboard shall display a visible loading state and disable create, move, link, and unlink controls until loading completes.
+- AC9: When a board column contains no active cards, the dashboard shall display an empty-state placeholder inside that column.
+- AC10: If the initial `/api/*` load fails, then the dashboard shall display an accessible error message with a retry control instead of a blank or stale board.
+- AC11: The board dashboard shall provide semantic landmarks and headings, labeled form controls, keyboard-operable actions, visible focus styles, and an ARIA live region for status announcements.
+- AC12: The board dashboard shall escape untrusted card, link, and spec strings via `escapeHtml` in server-rendered HTML and render client-fetched strings with `textContent` or equivalent safe DOM APIs.
+- AC13: The board dashboard shall keep existing `/api/*` routes, response shapes, HTTP status codes, the `127.0.0.1` default bind host, the `4310` default port, and zero runtime npm dependencies unchanged.
+- AC14: When `npm run build && npm test` runs from the repository root, the board suite shall pass with UI assertions for dashboard structure, escaping, and absence of external assets.
+- AC15: The board dashboard shall retain the `create-card-form`, `Create card`, `move-card-form`, `Move`, column `data-status`, and linked spec badge markers expected by existing board UI tests.

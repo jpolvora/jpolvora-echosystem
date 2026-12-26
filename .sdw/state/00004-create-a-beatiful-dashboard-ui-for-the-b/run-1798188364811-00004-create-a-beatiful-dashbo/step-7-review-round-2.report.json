@@ -1,0 +1,22 @@
+{
+  "passed": false,
+  "blockingCount": 1,
+  "findings": [
+    {
+      "id": "CR-001",
+      "defectClass": "disabled-controls-omitted-from-formdata",
+      "file": "packages/board/src/ui.ts",
+      "line": 302,
+      "evidence": "The round-1 in-flight guard calls beginMutation() before constructing FormData in the create-card submit handler (lines 300-302: event.preventDefault(); if (!beginMutation()) return; var formData = new FormData(createForm);). beginMutation() synchronously calls setControlsDisabled(true), which disables every `#create-card-form input` and `select` (line 254). Per the HTML FormData constructor algorithm, disabled controls are omitted from the entry list, so formData.get(\"title\") and formData.get(\"status\") return null and the POST /api/cards body becomes { title: \"\", description: \"\", status: \"\", kind: \"issue\", priority: \"medium\" }. BoardService.createCard rejects the empty title with 400 \"title is required to create a card\" (packages/board/src/service.ts:181), so every create-card submission now fails with an error and AC4 is completely broken. Verified in headless Chromium: disabling the form's inputs/selects before `new FormData(form)` yields zero entries, while a disabled select still retains its .value (so the move/link handlers reading select.value after beginMutation are unaffected). The 39 existing board tests still pass because ui.test.ts asserts script text structurally and never simulates the client runtime with disabled-control FormData semantics.",
+      "suggestedFix": "     createForm.addEventListener(\"submit\", async function (event) {\n       event.preventDefault();\n+      var formData = new FormData(createForm);\n       if (!beginMutation()) return;\n-      var formData = new FormData(createForm);\n       try {",
+      "otherLocations": [
+        "packages/board/src/ui.ts:301",
+        "packages/board/src/ui.ts:253",
+        "packages/board/src/ui.ts:258",
+        "packages/board/src/ui.ts:304"
+      ],
+      "severity": "critical"
+    }
+  ],
+  "summary": "Round 2 review of the 00004 dashboard implementation and round-1 remediation (commit 0749c4e) against AC1-AC15. The round-1 fixes for in-flight mutation guards, load-error control state, link-fetch error propagation, live-region clearing/status announcements, live-region clipping, and unlink/focus contrast are present, and the board suite passes (39/39). However, the in-flight guard introduced a blocking regression: beginMutation() disables the create form controls before `new FormData(createForm)` is constructed, so the browser omits all form fields and every create-card submission posts an empty title/status and fails with HTTP 400, breaking AC4. One critical blocking finding reported; tests remain structurally green because they do not execute the inline client script."
+}

@@ -1,0 +1,90 @@
+{
+  "passed": false,
+  "blockingCount": 4,
+  "findings": [
+    {
+      "id": "CR-001",
+      "defectClass": "missing-in-flight-mutation-guard",
+      "file": "packages/board/src/ui.ts",
+      "line": 252,
+      "evidence": "The create, move, link, and unlink handlers await their POST/DELETE request before any control is disabled or guarded; setControlsDisabled(true) is only called inside load() (line 227), after the mutation resolves. Double-clicking Create card sends duplicate POST /api/cards requests (duplicate cards), and repeated Move/Link/Unlink clicks race concurrent requests. This violates the spec invariant 'duplicate submissions while a request is in flight are prevented by disabling or guarding controls' and Implementation Plan step 3 ('mutating controls are disabled or guarded while loading or in flight').",
+      "suggestedFix": "+ var mutationInFlight = false;\n+ async function runMutation(request) {\n+   if (mutationInFlight) return;\n+   mutationInFlight = true;\n+   setControlsDisabled(true);\n+   try { await request(); await load(); }\n+   finally { mutationInFlight = false; setControlsDisabled(false); }\n+ }\n- await requestJson(\"/api/cards\", { ... });\n+ await runMutation(function () { return requestJson(\"/api/cards\", { ... }); });\nApply the same guard to the move, link, and unlink handlers (or disable the submitting controls before awaiting each request and re-enable them in a finally block).",
+      "otherLocations": [
+        "packages/board/src/ui.ts:110",
+        "packages/board/src/ui.ts:139",
+        "packages/board/src/ui.ts:171",
+        "packages/board/src/ui.ts:227"
+      ],
+      "severity": "warning"
+    },
+    {
+      "id": "CR-002",
+      "defectClass": "stale-unwired-controls-on-load-error",
+      "file": "packages/board/src/ui.ts",
+      "line": 247,
+      "evidence": "load()'s finally block always calls setControlsDisabled(false), including when the initial /api/* load rejects. The server-rendered .move-card-form/.link-spec-form forms (lines 430-431) and .unlink-spec-button (line 412) have no event listeners: handlers are attached only to nodes created inside render() (lines 104-185); only #create-card-form is wired directly (lines 250-274). After an AC10 initial-load failure, Retry/error appears but card controls become enabled and dead: SSR Unlink does nothing and SSR Move/Link submit native GET page reloads instead of calling the REST endpoints, breaking AC6/AC7 on the recovery screen.",
+      "suggestedFix": "Move setControlsDisabled(false) out of finally into the successful-load path so SSR card controls stay disabled while the error state is active, and/or attach delegated submit/click listeners on #columns for .move-card-form, .link-spec-form, and .unlink-spec-button so the server-rendered controls are wired before and after a failed load.\n-    } finally {\n-      setLoading(false);\n-      setControlsDisabled(false);\n-    }\n+    } finally {\n+      setLoading(false);\n+    }\n-  load().catch(function (error) { showLoadError(...); });\n+  load().then(function () { setControlsDisabled(false); }).catch(function (error) { showLoadError(...); });",
+      "otherLocations": [
+        "packages/board/src/ui.ts:245",
+        "packages/board/src/ui.ts:412",
+        "packages/board/src/ui.ts:430",
+        "packages/board/src/ui.ts:431"
+      ],
+      "severity": "warning"
+    },
+    {
+      "id": "CR-003",
+      "defectClass": "swallowed-initial-load-error",
+      "file": "packages/board/src/ui.ts",
+      "line": 242,
+      "evidence": "load() wraps every per-card GET /api/cards/:id/links call in try/catch and silently assigns linksByCard[card.id] = [], discarding any non-OK JSON { error } body. /api/cards/:id/links is one of the four endpoints in the initial client load (spec Consumers and Implementation Plan step 2), so a failed link request makes linked cards appear unlinked with no error announcement and no Retry state, violating AC10 ('If the initial /api/* load fails ... accessible error message with a retry control') and step 2 ('handles non-OK JSON error responses by reading the { error } body').",
+      "suggestedFix": "Remove the inner try/catch so requestJson failures reject the Promise.all and reach load()'s error handling (showLoadError on initial/retry load), or collect per-card failures and surface them in the error panel/live region:\n       await Promise.all(activeCards.map(async function (card) {\n-        try {\n-          var data = await requestJson(\"/api/cards/\" + encodeURIComponent(card.id) + \"/links\");\n-          linksByCard[card.id] = Array.isArray(data) ? data : (data.links || []);\n-        } catch (e) { linksByCard[card.id] = []; }\n+        var data = await requestJson(\"/api/cards/\" + encodeURIComponent(card.id) + \"/links\");\n+        linksByCard[card.id] = Array.isArray(data) ? data : (data.links || []);\n       }));",
+      "otherLocations": [
+        "packages/board/src/ui.ts:238",
+        "packages/board/src/ui.ts:241"
+      ],
+      "severity": "warning"
+    },
+    {
+      "id": "CR-004",
+      "defectClass": "stale-status-error-not-cleared",
+      "file": "packages/board/src/ui.ts",
+      "line": 218,
+      "evidence": "showError (lines 45-48) writes errors into #status-live, but hideLoadError (lines 218-221) only hides #load-error and load() never clears #status-live on a successful retry or successful later mutation. After a failure then successful recovery, the old red error text remains visible and in the aria-live region (role=status) indefinitely. The live region is also error-only: successful create/move/link/unlink and loading completion never announce status feedback, despite Implementation Plan steps 3-4 ('status feedback through an ARIA live region', 'empty, loading, failure, and retry paths are rendered and announced accessibly').",
+      "suggestedFix": "- function hideLoadError() {\n-   var panel = document.getElementById(\"load-error\");\n-   if (panel) panel.hidden = true;\n- }\n+ function hideLoadError() {\n+   var panel = document.getElementById(\"load-error\");\n+   if (panel) panel.hidden = true;\n+   var live = document.getElementById(\"status-live\");\n+   if (live) live.textContent = \"\";\n+ }\nAlso set a concise success status (for example 'Card created', 'Card moved', 'Card linked', 'Card unlinked', 'Board loaded') via #status-live after successful mutations/loads.",
+      "otherLocations": [
+        "packages/board/src/ui.ts:45",
+        "packages/board/src/ui.ts:248",
+        "packages/board/src/ui.ts:267",
+        "packages/board/src/ui.ts:272"
+      ],
+      "severity": "warning"
+    },
+    {
+      "id": "CR-005",
+      "defectClass": "hidden-live-region-initial-state",
+      "file": "packages/board/src/ui.ts",
+      "line": 296,
+      "evidence": "The only status live region is <p id=\"status-live\" role=\"status\" aria-live=\"polite\"> (line 482), but .live-region:empty{display:none} removes it from the accessibility tree while empty. The first showError assignment changes display from none to block and inserts text in the same tick, which many screen readers do not announce reliably; the alert panel (line 484 role=alert) also duplicates the same message.",
+      "suggestedFix": "Keep the live region rendered for assistive technology in its empty state using a visually-hidden clip pattern rather than display:none:\n-.live-region:empty{display:none}\n+.live-region:empty{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
+      "otherLocations": [
+        "packages/board/src/ui.ts:482"
+      ],
+      "severity": "info"
+    },
+    {
+      "id": "CR-006",
+      "defectClass": "interactive-state-contrast",
+      "file": "packages/board/src/ui.ts",
+      "line": 308,
+      "evidence": "button:hover{background:#1d4ed8} has higher specificity (0,1,1) than .unlink-spec-button{background:#fff;color:#b91c1c} (line 319, specificity 0,1,0), so hovering an Unlink button leaves #b91c1c text on #1d4ed8 background, a contrast ratio near 1:1 and effectively unreadable. In addition the :focus-visible outline color #f59e0b (line 309) is about 2.1:1 against the white/light dashboard background, below the 3:1 non-text contrast expected for visible focus indicators in Implementation Plan step 4 ('sufficient contrast').",
+      "suggestedFix": "Add a dedicated hover rule for the unlink button and darken the focus indicator:\n+.unlink-spec-button:hover{background:#fee2e2;color:#991b1b}\n-:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}\n+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}",
+      "otherLocations": [
+        "packages/board/src/ui.ts:309",
+        "packages/board/src/ui.ts:319"
+      ],
+      "severity": "info"
+    }
+  ],
+  "summary": "Reviewed the 00004 dashboard implementation against AC1-AC15 and the spec invariants. The dashboard markup, escaping, REST contract preservation, and structural UI assertions are solid; existing built board and core test suites pass (80 board tests, 45 core tests). Four blocking warnings were found in the inline client script: missing in-flight mutation guards (duplicate submissions), server-rendered card controls becoming enabled and non-functional after an initial-load failure, silently swallowed per-card link-fetch errors during initial load, and stale live-region errors that are never cleared or replaced with success status feedback. Two info findings cover the initial display:none live-region accessibility risk and low contrast in the unlink hover/focus styles. Note: the prompt diff also includes unrelated pre-existing branch commits (.agents/skills v0.23.0 update, AGENTS release workflow) and uncommitted .sdw/config.json changes; the 00004 task commits touch only packages/board/src/ui.ts and packages/board/test/*.ts."
+}

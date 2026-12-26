@@ -1,0 +1,51 @@
+{
+  "taskId": "task-3-test",
+  "status": "success",
+  "acIds": [
+    "AC11",
+    "AC12",
+    "AC13",
+    "AC14",
+    "AC15"
+  ],
+  "filesChanged": [
+    "packages/board/test/ui.test.ts",
+    "packages/board/test/server.test.ts"
+  ],
+  "exactFileWaivers": [],
+  "writeSetDeclarations": [],
+  "noChange": false,
+  "tests": [
+    {
+      "name": "root build of packages/core + packages/board test sources",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT npm run build",
+      "result": "exit 0; tsc -b packages/core packages/board completed (node_modules was symlinked from the primary checkout inside the worktree for tsc/@types resolution; the symlink and generated dist artifacts were removed afterward, leaving only the two test files changed)"
+    },
+    {
+      "name": "packages/board/test/ui.test.ts + packages/board/test/server.test.ts (00004 AC11-AC15 focused red phase)",
+      "status": "failed",
+      "command": "env -u NODE_TEST_CONTEXT node --test --test-name-pattern \"AC11|AC12|AC13|AC14|AC15\" packages/board/dist/test/ui.test.js packages/board/dist/test/server.test.js",
+      "result": "12 tests, 11 pass, 1 fail (node --test exit 1). The only failure is the intended AC11 red test: client-rendered move-card-form select[name=status] and link-spec-form select[name=specRef] have no label, aria-label, or htmlFor association. New AC12 (escapeHtml unit values, server escaping of card/link/spec/column strings across attributes and text, client textContent/no-innerHTML sink assertions), AC13 (exact 127.0.0.1:4310 defaults, zero external runtime dependencies, API status/shape matrix), AC14 (combined structure/escaping/no-external-assets) and AC15 (retained UI markers, server and producer-derived GET /) tests pass against the baseline."
+    },
+    {
+      "name": "packages/board/test/ui.test.ts + packages/board/test/server.test.ts (00004 full board UI/server focused run)",
+      "status": "failed",
+      "command": "env -u NODE_TEST_CONTEXT node --test packages/board/dist/test/ui.test.js packages/board/dist/test/server.test.js",
+      "result": "39 tests, 38 pass, 1 fail (node --test exit 1). The only failure is the intended AC11 client-rendered select label test; all pre-existing AC1-AC10 tests and all other new AC11-AC15 tests pass."
+    },
+    {
+      "name": "packages/board/test/server.test.ts (declared regression file passing run)",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT node --test packages/board/dist/test/server.test.js",
+      "result": "exit 0; 13 tests, 13 pass, 0 fail, including pre-existing server tests plus new AC13 REST/default/dependency contract tests and AC15 producer-derived GET / marker test."
+    },
+    {
+      "name": "packages/board/test/ui.test.ts (declared regression file passing run excluding AC11 suite)",
+      "status": "passed",
+      "command": "env -u NODE_TEST_CONTEXT node --test --test-name-pattern \"AC[1-9]:|AC10:|AC12:|AC13:|AC14:|AC15:\" packages/board/dist/test/ui.test.js",
+      "result": "exit 0; 23 tests, 23 pass, 0 fail (all ui.test.ts tests except the 3 AC11 tests; includes new AC12, AC14, and AC15 tests)."
+    }
+  ],
+  "summary": "Authored failing-first tests pinning AC11-AC15 in packages/board/test/ui.test.ts and packages/board/test/server.test.ts: semantic landmarks/heading hierarchy/labeled controls/keyboard actions/focus-visible styles/live region (with the intended red test that client-rendered move and link selects are unlabeled), escapeHtml and safe textContent rendering, unchanged 127.0.0.1:4310 REST contract and zero external runtime dependencies, combined structure/escaping/no-external-assets assertions, and retained UI markers plus a producer-derived GET / marker test. No production code was modified; 38 of 39 focused board tests pass and the single new red test fails for the intended missing client-side label associations."
+}
