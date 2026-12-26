@@ -298,8 +298,8 @@ const CLIENT_JS = `
   if (createForm) {
     createForm.addEventListener("submit", async function (event) {
       event.preventDefault();
-      if (!beginMutation()) return;
       var formData = new FormData(createForm);
+      if (!beginMutation()) return;
       try {
         await requestJson("/api/cards", {
           method: "POST",
