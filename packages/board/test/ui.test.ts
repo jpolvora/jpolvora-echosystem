@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import {
+  escapeHtml,
   renderBoardHtml,
   type Card,
+  type SpecLink,
   type SpecSummary,
 } from "../src/index.js";
 
@@ -929,5 +931,420 @@ describe("00004 AC10: a failed initial /api/* load shows an accessible error wit
       "initial-load failure must not be swallowed in an empty catch",
     );
     assertErrorHandling(initialSegment, Math.min(200, initialIdx), "initial load");
+  });
+});
+
+// 00004 AC11-AC15 tests. Same structural style: no DOM library exists in
+// this zero-dependency suite, so accessibility, safe rendering, contract
+// retention, and preserved UI anchors are pinned from exact markup, CSS,
+// and inline script text.
+
+function makeLink(cardId: string, specSlug: string, title = "Example Spec"): SpecLink {
+  return {
+    cardId,
+    specSlug,
+    slug: specSlug,
+    specPath: `${specSlug}.md`,
+    path: `${specSlug}.md`,
+    title,
+    status: "ready",
+    createdAt: "2026-01-01T00:00:00.000Z",
+    updatedAt: "2026-01-01T00:00:00.000Z",
+  };
+}
+
+interface FormControlTag {
+  tag: string;
+  attrs: string;
+  index: number;
+}
+
+function formControlTags(html: string): FormControlTag[] {
+  const out: FormControlTag[] = [];
+  const re = /<(input|select|textarea)\b([^>]*)>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(html)) !== null) {
+    out.push({ tag: match[1], attrs: match[2] ?? "", index: match.index });
+  }
+  return out;
+}
+
+function isInsideLabel(html: string, index: number): boolean {
+  const lower = html.toLowerCase();
+  const openIdx = lower.lastIndexOf("<label", index);
+  if (openIdx < 0) return false;
+  const closeBefore = lower.lastIndexOf("</label>", index);
+  if (closeBefore > openIdx) return false;
+  return lower.indexOf("</label>", index) >= 0;
+}
+
+function hasAccessibleLabel(html: string, control: FormControlTag): boolean {
+  if (/\baria-label\s*=\s*["'][^"']+["']/i.test(control.attrs)) return true;
+  if (/\baria-labelledby\s*=\s*["'][^"']+["']/i.test(control.attrs)) return true;
+  if (/\btitle\s*=\s*["'][^"']+["']/i.test(control.attrs)) return true;
+  const id = control.attrs.match(/\bid\s*=\s*["']([^"']+)["']/i)?.[1];
+  if (id !== undefined) {
+    const forLabel = new RegExp(
+      `<label\\b[^>]*\\bfor\\s*=\\s*["']${escapeRegExp(id)}["']`,
+      "i",
+    );
+    if (forLabel.test(html)) return true;
+  }
+  return isInsideLabel(html, control.index);
+}
+
+function clientFormControlHasLabel(
+  script: string,
+  formClass: string,
+  controlName: string,
+): boolean {
+  const controlRefs = [
+    script.search(new RegExp(`\\.name\\s*=\\s*["']${controlName}["']`)),
+    script.search(new RegExp(`setAttribute\\(\\s*["']name["']\\s*,\\s*["']${controlName}["']`)),
+    script.search(new RegExp(`["']${controlName}["']`)),
+  ].filter((idx) => idx >= 0);
+  const formIdx = script.search(new RegExp(`["']${formClass}["']`));
+  const starts = [...controlRefs, ...(formIdx >= 0 ? [formIdx] : [])];
+  if (starts.length === 0) return false;
+  const labelPattern = /label|aria-labelledby|htmlFor/i;
+  return starts.some((idx) => {
+    const window = script.slice(Math.max(0, idx - 1200), idx + 1200);
+    return labelPattern.test(window);
+  });
+}
+
+describe("00004 AC11: landmarks, headings, labeled controls, keyboard actions, focus styles, and live region", () => {
+  test("semantic landmarks, heading hierarchy, and every server-rendered form control are accessible", () => {
+    const html = renderBoardHtml({
+      columns: [...COLUMNS],
+      cards: [
+        makeCard({ id: "card-1", status: "backlog" }),
+        makeCard({ id: "card-2", status: "ready", title: "Second card" }),
+      ],
+      specs: [makeSpec("00001-example-spec", "Example Spec")],
+      linksByCardId: { "card-1": [makeLink("card-1", "00001-example-spec")] },
+    });
+    const clean = withoutScriptStyle(html);
+
+    assert.match(
+      html,
+      /<html\b[^>]*\blang\s*=\s*["'][A-Za-z]{2,}(?:-[A-Za-z]+)*["']/i,
+      "document must declare a language",
+    );
+    assert.match(clean, /<title\b[^>]*>\s*\S[\s\S]*?<\/title>/i, "document must have a non-empty title");
+
+    assert.match(clean, /<header\b[^>]*>[\s\S]*?<\/header>/i, "dashboard must have a header landmark");
+    assert.match(clean, /<main\b[^>]*>[\s\S]*?<\/main>/i, "dashboard must have a main landmark");
+    const header = clean.match(/<header\b[^>]*>([\s\S]*?)<\/header>/i);
+    assert.ok(header, "header landmark must exist");
+    assert.match(header[1], /<h1\b[^>]*>\s*Board\s*<\/h1>/i, "header must contain the h1 board title");
+
+    const headings = [...clean.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].map((m) => ({
+      level: Number(m[1]),
+      text: stripTags(m[2]),
+    }));
+    assert.ok(headings.length >= 2, "dashboard must provide multiple heading levels");
+    assert.equal(headings[0]?.level, 1, "first heading must be the h1");
+    assert.equal(
+      headings.filter((h) => h.level === 1).length,
+      1,
+      "dashboard must have exactly one h1",
+    );
+    let previousLevel = headings[0]?.level ?? 1;
+    for (const heading of headings.slice(1)) {
+      assert.ok(
+        heading.level <= previousLevel + 1,
+        `heading level must not jump from h${previousLevel} to h${heading.level} (${heading.text})`,
+      );
+      assert.ok(heading.text.length > 0, `h${heading.level} must have accessible text`);
+      previousLevel = heading.level;
+    }
+    const main = clean.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+    assert.ok(main, "main landmark must exist");
+    for (const column of COLUMNS) {
+      assert.match(
+        main[1],
+        new RegExp(`data-status\\s*=\\s*["']${column}["'][^>]*>[\\s\\S]*?<h[1-6]\\b`, "i"),
+        `${column} column must contain a heading`,
+      );
+    }
+    assert.match(main[1], /<h[1-6]\b[^>]*>\s*Specs\s*<\/h[1-6]>/i, "specs panel must have a heading");
+
+    const controls = formControlTags(clean);
+    assert.ok(controls.length >= 5, "dashboard must render form controls");
+    const unlabeled = controls
+      .filter((control) => !/\btype\s*=\s*["']hidden["']/i.test(control.attrs))
+      .filter((control) => !hasAccessibleLabel(clean, control));
+    assert.deepEqual(
+      unlabeled.map((control) => `${control.tag}[${control.attrs.trim()}]`),
+      [],
+      "every server-rendered form control must have an associated label, aria-label, or aria-labelledby",
+    );
+  });
+
+  test("client-rendered move and link form selects are labeled for assistive technology", () => {
+    const html = renderBoardHtml({
+      columns: [...COLUMNS],
+      cards: [makeCard({ id: "card-1" })],
+      specs: [makeSpec("00001-example-spec", "Example Spec")],
+    });
+    const script = scriptOf(html);
+    const missing: string[] = [];
+    for (const [formClass, controlName] of [
+      ["move-card-form", "status"],
+      ["link-spec-form", "specRef"],
+    ] as const) {
+      if (!clientFormControlHasLabel(script, formClass, controlName)) {
+        missing.push(`${formClass} select[name=${controlName}]`);
+      }
+    }
+    assert.deepEqual(
+      missing,
+      [],
+      "client-created move/link selects must be labeled (label element, htmlFor, or aria-label)",
+    );
+  });
+
+  test("actions are keyboard-operable native controls, focus is visibly styled, and status has a live region", () => {
+    const html = renderBoardHtml({ columns: [...COLUMNS], cards: [makeCard()], specs: [] });
+    const clean = withoutScriptStyle(html);
+    const css = styleOf(html);
+    const script = scriptOf(html);
+
+    assert.ok(
+      !/\bon(?:click|mousedown|mouseup|dblclick|keydown|keyup)\s*=/i.test(clean),
+      "markup must not use inline mouse/key handlers",
+    );
+    assert.ok(
+      !/<(?:div|span|li)\b[^>]*\b(?:role\s*=\s*["']button["']|onclick\s*=)/i.test(clean),
+      "actions must be native controls, not clickable div/span/li elements",
+    );
+
+    const buttons = [...clean.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)];
+    assert.ok(buttons.length >= 4, "dashboard must render native action buttons");
+    for (const [, attrs, body] of buttons) {
+      assert.match(
+        attrs,
+        /\btype\s*=\s*["'](?:button|submit|reset)["']/i,
+        `button must declare an explicit type: <button${attrs}>`,
+      );
+      const ariaLabel = attrs.match(/\baria-label\s*=\s*["']([^"']+)["']/i)?.[1];
+      assert.ok(
+        stripTags(body).length > 0 || (ariaLabel !== undefined && ariaLabel.trim().length > 0),
+        `button must have an accessible name: <button${attrs}>${body}</button>`,
+      );
+    }
+
+    assert.match(script, /addEventListener\(\s*["']submit["']/i, "forms must handle keyboard submit");
+    assert.match(script, /addEventListener\(\s*["']click["']/i, "buttons must handle click/keyboard activation");
+    assert.ok(
+      !/addEventListener\(\s*["'](?:mousedown|mouseover|dblclick)["']/i.test(script),
+      "actions must not rely on mouse-only event listeners",
+    );
+
+    assert.match(
+      css,
+      /:focus-visible\b[^{]*\{[^}]*outline\s*:\s*(?!none\b|0(?:px)?\b)[^;}]+/i,
+      "CSS must provide a visible :focus-visible outline",
+    );
+    assert.ok(
+      !/:focus(?:-visible)?\b[^{]*\{[^}]*outline\s*:\s*(?:none|0(?:px)?)\b/i.test(css),
+      "CSS must not remove focus outlines",
+    );
+
+    const liveTag = clean.match(
+      /<([a-zA-Z][\w-]*)\b[^>]*(?:aria-live\s*=\s*["'](?:polite|assertive)["']|role\s*=\s*["']status["'])[^>]*>/i,
+    );
+    assert.ok(liveTag, "dashboard must include a status live region (aria-live or role=status)");
+    assert.ok(
+      !/\bhidden\b/i.test(liveTag[0]) && !/display\s*:\s*none/i.test(liveTag[0]),
+      "status live region must not be hidden",
+    );
+    const liveId = liveTag[0].match(/\bid\s*=\s*["']([^"']+)["']/i)?.[1];
+    assert.ok(
+      liveId !== undefined && script.includes(liveId),
+      "client script must reference the status live region element",
+    );
+    const liveIdx = script.indexOf(liveId ?? "");
+    const liveWindow = script.slice(Math.max(0, liveIdx - 600), liveIdx + 1200);
+    assert.ok(
+      /\btextContent\s*\+?=|\bcreateTextNode\s*\(/.test(liveWindow),
+      "client must announce status text through the live region text API",
+    );
+  });
+});
+
+describe("00004 AC12: untrusted strings are escaped server-side and rendered via safe DOM APIs client-side", () => {
+  test("escapeHtml escapes &, <, >, quotes, apostrophes, and nullish values", () => {
+    assert.equal(
+      escapeHtml(`<script>alert("x") & 'y'</script>`),
+      "&lt;script&gt;alert(&quot;x&quot;) &amp; &#39;y&#39;&lt;/script&gt;",
+    );
+    assert.equal(escapeHtml(null), "");
+    assert.equal(escapeHtml(undefined), "");
+    assert.equal(escapeHtml(0), "0");
+  });
+
+  test("server-rendered card, link, spec, and column strings are escaped in every context", () => {
+    const evilStatus = 'evil"><img src=y onerror=alert(6)>';
+    const evilId = 'card"><script>alert("id")</script>';
+    const evilLinkSlug = 'link"><img src=z onerror=alert(8)>';
+    const evilSpecSlug = 'spec"><script>alert(7)</script>';
+    const evilSpecTitle = 'Spec <b>bold</b> & "q"';
+    const html = renderBoardHtml({
+      columns: [...COLUMNS, evilStatus],
+      cards: [
+        makeCard({
+          id: evilId,
+          title: "<script>alert(1)</script>",
+          description: `<img src=x onerror=alert(2)> & "quoted" 'single'`,
+          status: evilStatus,
+          kind: "issue\"><svg onload=alert(3)>",
+          priority: "high' onmouseover='alert(4)",
+        }),
+      ],
+      specs: [makeSpec(evilSpecSlug, evilSpecTitle)],
+      linksByCardId: { [evilId]: [makeLink(evilId, evilLinkSlug)] },
+    });
+    const clean = withoutScriptStyle(html);
+
+    assert.ok(!clean.includes("<script>alert(1)</script>"), "raw script title must not render");
+    assert.ok(!clean.includes("<img src=x onerror=alert(2)>"), "raw description img must not render");
+    assert.ok(!clean.includes(evilId), "raw card id must not render");
+    assert.ok(!clean.includes(evilStatus), "raw status/column must not render");
+    assert.ok(!clean.includes(evilLinkSlug), "raw link slug must not render");
+    assert.ok(!clean.includes(evilSpecSlug), "raw spec slug must not render");
+    assert.ok(!clean.includes("<b>bold</b>"), "raw spec title markup must not render");
+    assert.ok(!/<(?:img|svg)\b[^>]*\bon(?:error|load|mouseover)\s*=/i.test(clean), "no injected event-handler markup may render");
+
+    assert.ok(clean.includes("&lt;script&gt;alert(1)&lt;/script&gt;"), "card title must be escaped");
+    assert.ok(
+      clean.includes("&lt;img src=x onerror=alert(2)&gt; &amp; &quot;quoted&quot; &#39;single&#39;"),
+      "card description must be escaped",
+    );
+    assert.ok(clean.includes("&lt;svg onload=alert(3)&gt;"), "card kind must be escaped");
+    assert.ok(clean.includes("high&#39; onmouseover=&#39;alert(4)"), "card priority must be escaped");
+    assert.ok(clean.includes(escapeHtml(evilStatus)), "column status must be escaped");
+    assert.ok(clean.includes(`data-card-id="${escapeHtml(evilId)}"`), "card id attribute must be escaped");
+    assert.ok(clean.includes(escapeHtml(evilLinkSlug)), "link slug must be escaped");
+    assert.ok(clean.includes(`data-spec-slug="${escapeHtml(evilLinkSlug)}"`), "link attribute must be escaped");
+    assert.ok(clean.includes(escapeHtml(evilSpecSlug)), "spec slug must be escaped");
+    assert.ok(clean.includes(escapeHtml(evilSpecTitle)), "spec title must be escaped");
+  });
+
+  test("client script renders fetched strings with textContent/DOM APIs and never raw HTML sinks", () => {
+    const html = renderBoardHtml({
+      columns: [...COLUMNS],
+      cards: [makeCard()],
+      specs: [makeSpec("00001-example-spec", "Example Spec")],
+    });
+    const script = scriptOf(html);
+
+    assert.ok(
+      !/\.(?:innerHTML|outerHTML)\s*\+?=/.test(script),
+      "client must not assign untrusted strings through innerHTML/outerHTML",
+    );
+    assert.ok(!/insertAdjacentHTML\s*\(/.test(script), "client must not use insertAdjacentHTML");
+    assert.ok(!/document\.write\s*\(/.test(script), "client must not use document.write");
+    assert.ok(/\btextContent\s*\+?=/.test(script) || /\bcreateTextNode\s*\(/.test(script), "client must render fetched text through textContent/createTextNode");
+    assert.ok(/\bcreateElement\s*\(/.test(script), "client must build DOM nodes with createElement");
+    assert.match(
+      script,
+      /function\s+el\s*\([\s\S]{0,400}?\.textContent\s*=/,
+      "client text helper must assign text via textContent",
+    );
+  });
+});
+
+describe("00004 AC14: UI assertions cover dashboard structure, escaping, and absence of external assets", () => {
+  test("the rendered dashboard combines structure, escaped untrusted content, and zero external assets", () => {
+    const rawTitle = `<script>alert("xss")</script>`;
+    const html = renderBoardHtml({
+      columns: [...COLUMNS],
+      cards: [
+        makeCard({
+          title: rawTitle,
+          description: `<img src=x onerror=alert(2)> & "quoted"`,
+        }),
+      ],
+      specs: [makeSpec("00001-example-spec", "Example Spec")],
+    });
+    const clean = withoutScriptStyle(html);
+    const css = styleOf(html);
+
+    assert.match(clean, /<header\b[^>]*>[\s\S]*?<\/header>/i, "structure: header landmark");
+    assert.match(clean, /<main\b[^>]*>[\s\S]*?<\/main>/i, "structure: main landmark");
+    assert.match(clean, /id\s*=\s*["']create-card-form["']/, "structure: create form");
+    assert.match(clean, /id\s*=\s*["']columns["']/, "structure: columns region");
+    assert.match(clean, /id\s*=\s*["']specs["']/, "structure: specs panel");
+    for (const column of COLUMNS) {
+      assert.match(clean, new RegExp(`data-status\\s*=\\s*["']${column}["']`), `structure: column ${column}`);
+    }
+
+    assert.ok(!clean.includes(rawTitle), "escaping: raw script title must not appear");
+    assert.ok(clean.includes("&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;"), "escaping: title must be escaped");
+    assert.ok(!clean.includes("<img src=x onerror=alert(2)>"), "escaping: raw description img must not appear");
+    assert.ok(
+      clean.includes("&lt;img src=x onerror=alert(2)&gt; &amp; &quot;quoted&quot;"),
+      "escaping: description must be escaped",
+    );
+
+    assert.ok(!/https?:\/\//i.test(html), "external assets: no http(s):// URLs");
+    assert.ok(!/<link\b/i.test(html), "external assets: no <link> tags");
+    assert.ok(!/<script\b[^>]*\bsrc\s*=/i.test(html), "external assets: no external <script src>");
+    assert.ok(!/@import\b/i.test(css), "external assets: no CSS @import");
+    assert.ok(!/url\(\s*["']?\s*https?:/i.test(css), "external assets: no external CSS url()");
+  });
+});
+
+describe("00004 AC15: existing board UI test markers are retained", () => {
+  test("create/move forms, Create card/Move labels, data-status columns, and linked spec badge markers remain", () => {
+    const html = renderBoardHtml({
+      columns: [...COLUMNS],
+      cards: [makeCard({ id: "card-1", title: "Card one", status: "backlog" })],
+      specs: [makeSpec("00001-example-spec", "Example Spec")],
+      linksByCardId: { "card-1": [makeLink("card-1", "00001-example-spec")] },
+    });
+    const clean = withoutScriptStyle(html);
+    const script = scriptOf(html);
+
+    assert.match(
+      clean,
+      /<form\b[^>]*\bid\s*=\s*["']create-card-form["'][\s\S]*?<\/form>/i,
+      "create-card-form marker must remain",
+    );
+    assert.match(clean, /<button\b[^>]*>\s*Create card\s*<\/button>/i, "Create card label must remain");
+    assert.match(
+      clean,
+      /<form\b[^>]*\bclass\s*=\s*["'][^"']*\bmove-card-form\b[^"']*["'][\s\S]*?<\/form>/i,
+      "move-card-form marker must remain",
+    );
+    assert.match(clean, /<button\b[^>]*>\s*Move\s*<\/button>/i, "Move label must remain");
+
+    const sections = columnSections(html);
+    assert.deepEqual(
+      sections.map((section) => section.status),
+      [...COLUMNS],
+      "column data-status markers must remain in order",
+    );
+
+    const badge = clean.match(
+      /<span\b([^>]*\bclass\s*=\s*["'][^"']*\bspec-link\b[^"']*["'][^>]*)>\s*00001-example-spec\s*<\/span>/i,
+    );
+    assert.ok(badge, "linked spec badge must keep the spec-link class and spec slug");
+    const unlink = clean.match(
+      /<button\b([^>]*\bclass\s*=\s*["'][^"']*\bunlink-spec-button\b[^"']*["'][^>]*)>([\s\S]*?)<\/button>/i,
+    );
+    assert.ok(unlink, "linked spec badge must keep the unlink-spec-button control");
+    assert.match(unlink[1], /\bdata-card-id\s*=\s*["']card-1["']/);
+    assert.match(unlink[1], /\bdata-spec-slug\s*=\s*["']00001-example-spec["']/);
+    assert.equal(stripTags(unlink[2]), "Unlink");
+
+    assert.ok(script.includes("create-card-form"), "client must retain create-card-form lookup");
+    assert.ok(script.includes("move-card-form"), "client render must retain move-card-form marker");
+    assert.ok(script.includes("spec-link"), "client render must retain spec-link badge class");
+    assert.ok(script.includes("unlink-spec-button"), "client render must retain unlink-spec-button marker");
+    assert.match(script, /setAttribute\(\s*["']data-status["']/, "client render must retain data-status column marker");
+    assert.match(script, /["']Move["']/, "client render must retain the Move button label");
   });
 });
