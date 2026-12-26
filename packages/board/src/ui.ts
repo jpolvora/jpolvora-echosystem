@@ -121,6 +121,7 @@ const CLIENT_JS = `
         var form = document.createElement("form");
         form.className = "move-card-form";
         form.setAttribute("data-card-id", card.id);
+        var moveLabel = el("label", "field-label", "Move to ");
         var select = document.createElement("select");
         select.name = "status";
         columns.forEach(function (col) {
@@ -130,9 +131,10 @@ const CLIENT_JS = `
           if (col === card.status) opt.selected = true;
           select.appendChild(opt);
         });
+        moveLabel.appendChild(select);
         var button = el("button", "move-card-button", "Move");
         button.type = "submit";
-        form.appendChild(select);
+        form.appendChild(moveLabel);
         form.appendChild(button);
         form.addEventListener("submit", async function (event) {
           event.preventDefault();
@@ -152,6 +154,7 @@ const CLIENT_JS = `
         var linkForm = document.createElement("form");
         linkForm.className = "link-spec-form";
         linkForm.setAttribute("data-card-id", card.id);
+        var linkLabel = el("label", "field-label", "Link spec ");
         var linkSelect = document.createElement("select");
         linkSelect.name = "specRef";
         (specs || []).forEach(function (spec) {
@@ -160,9 +163,10 @@ const CLIENT_JS = `
           specOpt.textContent = spec.slug;
           linkSelect.appendChild(specOpt);
         });
+        linkLabel.appendChild(linkSelect);
         var linkButton = el("button", "link-spec-button", "Link spec");
         linkButton.type = "submit";
-        linkForm.appendChild(linkSelect);
+        linkForm.appendChild(linkLabel);
         linkForm.appendChild(linkButton);
         linkForm.addEventListener("submit", async function (event) {
           event.preventDefault();
