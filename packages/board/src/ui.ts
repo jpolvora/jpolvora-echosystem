@@ -42,9 +42,12 @@ const CLIENT_JS = `
     if (text !== undefined) node.textContent = text;
     return node;
   }
-  function showError(message) {
+  function announceStatus(message) {
     var live = document.getElementById("status-live");
-    if (live) live.textContent = message ? String(message) : "Request failed.";
+    if (live) live.textContent = message ? String(message) : "";
+  }
+  function showError(message) {
+    announceStatus(message ? String(message) : "Request failed.");
   }
   async function requestJson(url, options) {
     var res = await fetch(url, options);
@@ -108,13 +111,22 @@ const CLIENT_JS = `
           unlink.setAttribute("data-card-id", card.id);
           unlink.setAttribute("data-spec-slug", slug);
           unlink.addEventListener("click", async function () {
+            if (!beginMutation()) return;
             try {
               await requestJson("/api/cards/" + encodeURIComponent(card.id) + "/links/" + encodeURIComponent(slug), { method: "DELETE" });
             } catch (error) {
               showError(error && error.message ? error.message : String(error));
+              endMutation(false);
               return;
             }
-            load().catch(function (error) { showError(error && error.message ? error.message : String(error)); });
+            try {
+              await load();
+              announceStatus("Card unlinked");
+              endMutation(false);
+            } catch (error) {
+              showLoadError(error && error.message ? error.message : String(error));
+              endMutation(true);
+            }
           });
           item.appendChild(unlink);
         });
@@ -138,6 +150,7 @@ const CLIENT_JS = `
         form.appendChild(button);
         form.addEventListener("submit", async function (event) {
           event.preventDefault();
+          if (!beginMutation()) return;
           try {
             await requestJson("/api/cards/" + encodeURIComponent(card.id) + "/move", {
               method: "POST",
@@ -146,9 +159,17 @@ const CLIENT_JS = `
             });
           } catch (error) {
             showError(error && error.message ? error.message : String(error));
+            endMutation(false);
             return;
           }
-          load().catch(function (error) { showError(error && error.message ? error.message : String(error)); });
+          try {
+            await load();
+            announceStatus("Card moved");
+            endMutation(false);
+          } catch (error) {
+            showLoadError(error && error.message ? error.message : String(error));
+            endMutation(true);
+          }
         });
         item.appendChild(form);
         var linkForm = document.createElement("form");
@@ -170,6 +191,7 @@ const CLIENT_JS = `
         linkForm.appendChild(linkButton);
         linkForm.addEventListener("submit", async function (event) {
           event.preventDefault();
+          if (!beginMutation()) return;
           try {
             await requestJson("/api/cards/" + encodeURIComponent(card.id) + "/links", {
               method: "POST",
@@ -178,9 +200,17 @@ const CLIENT_JS = `
             });
           } catch (error) {
             showError(error && error.message ? error.message : String(error));
+            endMutation(false);
             return;
           }
-          load().catch(function (error) { showError(error && error.message ? error.message : String(error)); });
+          try {
+            await load();
+            announceStatus("Card linked");
+            endMutation(false);
+          } catch (error) {
+            showLoadError(error && error.message ? error.message : String(error));
+            endMutation(true);
+          }
         });
         item.appendChild(linkForm);
         list.appendChild(item);
@@ -218,11 +248,26 @@ const CLIENT_JS = `
   function hideLoadError() {
     var panel = document.getElementById("load-error");
     if (panel) panel.hidden = true;
+    announceStatus("");
   }
   function setControlsDisabled(disabled) {
     document.querySelectorAll("#create-card-form button, #create-card-form input, #create-card-form select, .move-card-form button, .move-card-form select, .link-spec-form button, .link-spec-form select, .unlink-spec-button").forEach(function (node) { node.disabled = disabled; });
   }
+  var mutationInFlight = false;
+  var loadInFlight = false;
+  function beginMutation() {
+    if (mutationInFlight || loadInFlight) return false;
+    mutationInFlight = true;
+    setControlsDisabled(true);
+    return true;
+  }
+  function endMutation(keepDisabled) {
+    mutationInFlight = false;
+    if (!keepDisabled) setControlsDisabled(false);
+  }
   async function load() {
+    if (loadInFlight) return;
+    loadInFlight = true;
     setLoading(true);
     setControlsDisabled(true);
     hideLoadError();
@@ -236,21 +281,24 @@ const CLIENT_JS = `
       var linksByCard = {};
       var activeCards = cards.filter(function (c) { return !c.archived; });
       await Promise.all(activeCards.map(async function (card) {
-        try {
-          var data = await requestJson("/api/cards/" + encodeURIComponent(card.id) + "/links");
-          linksByCard[card.id] = Array.isArray(data) ? data : (data.links || []);
-        } catch (e) { linksByCard[card.id] = []; }
+        var data = await requestJson("/api/cards/" + encodeURIComponent(card.id) + "/links");
+        linksByCard[card.id] = Array.isArray(data) ? data : (data.links || []);
       }));
       render(columns, cards, linksByCard, specs);
     } finally {
       setLoading(false);
+      loadInFlight = false;
+    }
+    if (!mutationInFlight) {
       setControlsDisabled(false);
+      announceStatus("Board loaded");
     }
   }
   var createForm = document.getElementById("create-card-form");
   if (createForm) {
     createForm.addEventListener("submit", async function (event) {
       event.preventDefault();
+      if (!beginMutation()) return;
       var formData = new FormData(createForm);
       try {
         await requestJson("/api/cards", {
@@ -267,14 +315,23 @@ const CLIENT_JS = `
         createForm.reset();
       } catch (error) {
         showError(error && error.message ? error.message : String(error));
+        endMutation(false);
         return;
       }
-      load().catch(function (error) { showError(error && error.message ? error.message : String(error)); });
+      try {
+        await load();
+        announceStatus("Card created");
+        endMutation(false);
+      } catch (error) {
+        showLoadError(error && error.message ? error.message : String(error));
+        endMutation(true);
+      }
     });
   }
   var retryButton = document.getElementById("retry-load");
   if (retryButton) {
     retryButton.addEventListener("click", function () {
+      if (loadInFlight || mutationInFlight) return;
       load().catch(function (error) { showLoadError(error && error.message ? error.message : String(error)); });
     });
   }
@@ -293,7 +350,7 @@ body{margin:0;font-family:system-ui,sans-serif;background:#f3f5f7;color:#17202a;
 .summary-list li{background:#243447;border-radius:.5rem;padding:.5rem .75rem}
 .stat-value{font-weight:700}
 .live-region{margin:0;padding:.5rem 1rem;color:#b91c1c;font-weight:600}
-.live-region:empty{display:none}
+.live-region:empty{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .loading-indicator{margin:0;padding:.5rem 1rem;font-weight:600;color:#334155}
 .loading-indicator[hidden]{display:none}
 .error-panel{margin:.5rem 1rem;padding:.75rem 1rem;background:#fef2f2;border:1px solid #b91c1c;border-radius:.5rem;color:#991b1b;font-weight:600}
@@ -306,7 +363,7 @@ input,select,button{font:inherit}
 input,select{max-width:100%;padding:.4rem;border:1px solid #9aa8b5;border-radius:.375rem;background:#fff;color:inherit}
 button{cursor:pointer;border:1px solid #2563eb;background:#2563eb;color:#fff;border-radius:.375rem;padding:.4rem .75rem}
 button:hover{background:#1d4ed8}
-:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
 .columns{display:flex;gap:1rem;align-items:flex-start;overflow-x:auto;padding-bottom:1rem}
 .column{flex:0 0 17rem;min-width:16rem;background:#e9eef2;border-radius:.75rem;padding:.75rem}
 .column-title{margin:0 0 .75rem;font-size:1.05rem}
@@ -317,6 +374,7 @@ button:hover{background:#1d4ed8}
 .card-meta,.empty-state{color:#52606d;font-size:.875rem}
 .spec-link{background:#dbeafe;padding:0 .25rem;border-radius:.25rem;overflow-wrap:anywhere}
 .unlink-spec-button{background:#fff;color:#b91c1c;border-color:#b91c1c;padding:.15rem .5rem}
+.unlink-spec-button:hover{background:#fee2e2;color:#991b1b}
 .specs-panel{margin-top:1rem}
 .spec-item{overflow-wrap:anywhere}
 @media (max-width:640px){
